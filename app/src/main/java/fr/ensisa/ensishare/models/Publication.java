@@ -1,5 +1,6 @@
 package fr.ensisa.ensishare.models;
 
+import java.util.ArrayList;
 public class Publication {
 
     private String id;
@@ -8,16 +9,16 @@ public class Publication {
     private String description;
     private String type;
     private String datePublication;
-    private String status;
+    private String status; //a_verifier, verifie, refuse
     private String evaluation;
-    private String categorie;
+    private ArrayList categorie;
 
     public Publication() {
         // Obligatoire pour Firestore
     }
 
     public Publication(String auteurId, String titre, String description, String type,
-                       String datePublication, String status, String evaluation, String categorie) {
+                       String datePublication, String status, String evaluation, ArrayList categorie) {
         this.auteurId = auteurId;
         this.titre = titre;
         this.description = description;
@@ -26,6 +27,38 @@ public class Publication {
         this.status = status;
         this.evaluation = evaluation;
         this.categorie = categorie;
+    }
+
+    public void setAuteurId(String auteurId) {
+         this.auteurId = auteurId;
+    }
+
+    public void setTitre(String titre) {
+         this.titre = titre;
+    }
+
+    public void setDescription(String description) {
+        this.description=description;
+    }
+
+    public void setType(String type) {
+        this.type=type;
+    }
+
+    public void setDatePublication(String datePublication) {
+        this.datePublication=datePublication;
+    }
+
+    public void setStatus(String status) {
+        this.status=status;
+    }
+
+    public void setEvaluation(String evaluation) {
+        this.evaluation = evaluation;
+    }
+
+    public void setCategorie(ArrayList categorie) {
+        this.categorie=categorie;
     }
 
     public String getAuteurId() {
@@ -56,7 +89,7 @@ public class Publication {
         return evaluation;
     }
 
-    public String getCategorie() {
+    public ArrayList getCategorie() {
         return categorie;
     }
 }
