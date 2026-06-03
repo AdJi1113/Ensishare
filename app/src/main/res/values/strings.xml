@@ -1,7 +1,10 @@
 <resources>
-    <string name="app_name">Ensishare</string>
-    <string name="tutorat">Tutorat!</string>
-    <string name="ensishare">Ensishare!</string>
-    <string name="tutorats">tutorat</string>
-    <string name="Stage">Stage</string>
+    <string name="app_name">CampusConnect</string>
+    <string name="title_ensiconnect">EnsiShare</string>
+    <string name="subtitle_ensiconnect">Partage, entraide et réussite étudiante</string>
+    <string name="btn_actualites">Actualités</string>
+    <string name="btn_aide">Aide</string>
+    <string name="btn_ressources">Ressources</string>
+    <string name="btn_connexion">Se connecter</string>
+    <string name="copyright">© 2024 EnsiConnect</string>
 </resources>
