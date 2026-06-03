@@ -43,13 +43,16 @@
             app:cardCornerRadius="24dp"
             app:cardElevation="8dp"
             android:layout_marginBottom="20dp"
-            android:backgroundTint="#F8FFFFFF">
+            android:backgroundTint="#F8FFFFFF"
+            app:strokeWidth="2dp"
+            app:strokeColor="#9F90CB">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="24dp">
+                android:padding="24dp"
+                >
 
                 <TextView
                     android:layout_width="wrap_content"
