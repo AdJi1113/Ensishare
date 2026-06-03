@@ -1,0 +1,53 @@
+Ajout d'utilisateur
+FirebaseAuth auth = FirebaseAuth.getInstance();
+
+auth.createUserWithEmailAndPassword("test@email.com","motdepasse123")
+    .addOnCompleteListener(task -> {
+        if (task.isSuccessful()) {
+            Log.d("AUTH", "Compte créé");
+        }
+    });
+
+---------------------------------------------------------------
+Connexion
+FirebaseAuth auth = FirebaseAuth.getInstance();
+auth.signInWithEmailAndPassword("test@email.com","motdepasse123")
+    .addOnCompleteListener(task -> {
+        if (task.isSuccessful()) {
+            Log.d("AUTH", "Connecté");
+        }
+    });
+
+---------------------------------------------------------------
+Ajout de document
+Map<String, Object> item = new HashMap<>();
+item.put("nom", "Jean");
+item.put("age", 25);
+
+db.collection("users")
+        .document("titre")
+        .set(item)
+        .addOnSuccessListener(documentReference -> {
+            Log.d("FIREBASE", "Ajout réussi");
+        })
+        .addOnFailureListener(e -> {
+            Log.e("FIREBASE", "Erreur", e);
+        });
+
+----------------------------------------------------------------
+Supprimer un document dans un dossier
+
+db.collection("users")
+        .document("titre")
+        .delete()
+        .addOnSuccessListener(aVoid -> {
+            Log.d("FIREBASE", "Suppression OK");
+        });
+-------------------------------------------------
+Modifier une valeur dans un document
+db.collection("users")
+        .document("titre")
+        .update("age", 30) //l'âge passe de 25  à 30
+        .addOnSuccessListener(aVoid -> {
+            Log.d("FIREBASE", "Mise à jour OK");
+        });
