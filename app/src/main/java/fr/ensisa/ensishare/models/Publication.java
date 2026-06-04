@@ -8,25 +8,27 @@ public class Publication {
     private String titre;
     private String description;
     private String type;
+    private String matiere;
     private String datePublication;
     private String status; //a_verifier, verifie, refuse
     private String evaluation;
-    private ArrayList categorie;
+    private ArrayList filtre;
 
     public Publication() {
         // Obligatoire pour Firestore
     }
 
     public Publication(String auteurId, String titre, String description, String type,
-                       String datePublication, String status, String evaluation, ArrayList categorie) {
+                       String datePublication,String matiere, String status, String evaluation, ArrayList filtre) {
         this.auteurId = auteurId;
         this.titre = titre;
         this.description = description;
         this.type = type;
         this.datePublication = datePublication;
+        this.matiere = matiere;
         this.status = status;
         this.evaluation = evaluation;
-        this.categorie = categorie;
+        this.filtre = filtre;
     }
 
     public void setAuteurId(String auteurId) {
@@ -49,6 +51,10 @@ public class Publication {
         this.datePublication=datePublication;
     }
 
+    public void setMatiere(String matiere) {
+        this.matiere= matiere;
+    }
+
     public void setStatus(String status) {
         this.status=status;
     }
@@ -57,8 +63,8 @@ public class Publication {
         this.evaluation = evaluation;
     }
 
-    public void setCategorie(ArrayList categorie) {
-        this.categorie=categorie;
+    public void setFiltre(ArrayList filtre) {
+        this.filtre=filtre;
     }
 
     public String getAuteurId() {
@@ -80,6 +86,9 @@ public class Publication {
     public String getDatePublication() {
         return datePublication;
     }
+    public String getMatiere() {
+        return matiere;
+    }
 
     public String getStatus() {
         return status;
@@ -89,7 +98,7 @@ public class Publication {
         return evaluation;
     }
 
-    public ArrayList getCategorie() {
-        return categorie;
+    public ArrayList getFiltre() {
+        return filtre;
     }
 }

@@ -14,17 +14,19 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.Locale;
-/*
-public class PublicationActivity0 extends AppCompatActivity {
+
+public class PublicationActivity extends AppCompatActivity {
 
     private EditText etTitre;
     private EditText etDescription;
-    private EditText etCategorie;
-    private EditText etAnnee;
+    private ArrayList filtre;
+    private EditText etAnnee; //1A, 2A, 3A, CPB1, CPB2
     private EditText etFiliere;
+    private EditText etMatiere;
     private EditText etType;
     private Button btnPublier;
 
@@ -40,13 +42,14 @@ public class PublicationActivity0 extends AppCompatActivity {
         auth = FirebaseAuth.getInstance();
 
 
-        etTitre = findViewById(R.id.etTitre);
-        etDescription = findViewById(R.id.etDescription);
-        etCategorie = findViewById(R.id.etCategorie);
-        etAnnee = findViewById(R.id.etAnnee);
+        //recupere l'id de chaque element dans le xml
+        etTitre = findViewById(R.id.editTitre);
+        /*etDescription = findViewById(R.id.etDescription);
+        etAnnee= findViewById(R.id.etAnnee);
         etFiliere = findViewById(R.id.etFiliere);
+        etMatiere = findViewById(R.id.etMatiere);
         etType = findViewById(R.id.etType);
-        btnPublier = findViewById(R.id.btnPublier);
+        btnPublier = findViewById(R.id.btnPublier);*/
 
         btnPublier.setOnClickListener(v -> publier());
     }
@@ -57,8 +60,11 @@ public class PublicationActivity0 extends AppCompatActivity {
         String description = etDescription.getText().toString().trim();
         String annee = etAnnee.getText().toString().trim();
         String filiere = etFiliere.getText().toString().trim();
-        ArrayList categorie = etCategorie.getText().toString().trim();
-        String type = etType.getText().toString().trim(); // .trim pour supprimer les espaces aux extremitées
+        String matiere = etMatiere.getText().toString().trim();
+        filtre.add(annee);
+        filtre.add(filiere);
+        filtre.add(matiere);
+        String type = etType.getText().toString().trim(); // .trim pour supprimer les espaces aux extremités
 
         if (TextUtils.isEmpty(titre)) {
             etTitre.setError("Veuillez saisir un titre");
@@ -72,7 +78,7 @@ public class PublicationActivity0 extends AppCompatActivity {
             return;
         }
 
-        // categorie a faire
+
 
         if (TextUtils.isEmpty(type)) {
             etType.setError("Veuillez saisir un type");
@@ -95,7 +101,7 @@ public class PublicationActivity0 extends AppCompatActivity {
         publication.setAuteurId(auteurId);
         publication.setTitre(titre);
         publication.setDescription(description);
-        publication.setCategorie(categorie);
+        publication.setFiltre(filtre);
         publication.setDatePublication(datePublication);
         publication.setEvaluation("5/5");
         publication.setStatus("en attente de publication");
@@ -108,7 +114,7 @@ public class PublicationActivity0 extends AppCompatActivity {
                 .addOnSuccessListener(documentReference -> {
                     // en cas de succes de l'ajout
                     Toast.makeText(
-                            com.example.projetmobile.activities.PublicationActivity0.this,
+                            fr.ensisa.ensishare.PublicationActivity.this,
                             "Publication ajoutée avec succès",
                             Toast.LENGTH_LONG
                     ).show();
@@ -120,7 +126,7 @@ public class PublicationActivity0 extends AppCompatActivity {
                 .addOnFailureListener(e -> {
                     // en cas d'echec de l'ajout
                     Toast.makeText(
-                            com.example.projetmobile.activities.PublicationActivity0.this,
+                            fr.ensisa.ensishare.PublicationActivity.this,
                             "Erreur : " + e.getMessage(),
                             Toast.LENGTH_LONG
                     ).show();
@@ -132,9 +138,7 @@ public class PublicationActivity0 extends AppCompatActivity {
     private void viderChamps() {
         etTitre.setText("");
         etDescription.setText("");
-        etCategorie.setText("");
         etType.setText("");
     }
 
 }
-*/
