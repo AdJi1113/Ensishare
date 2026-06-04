@@ -14,7 +14,7 @@ import java.util.Map;
 
 public class User {
     public User(){}
-    public void create(String annee,String filiere, String mail, String phone, String nom, String prenom, String pwd){
+    public void create(String annee,String filiere, String mail, String nom, String prenom, String pwd){
 
         List<String> verif= Arrays.asList(mail.split("@"));
         FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -30,9 +30,9 @@ public class User {
             item.put("1.Nom", nom);
             item.put("2.Prénom", prenom);
             item.put("3.mail", mail);
-            item.put("4.Numéro de téléphone", phone);
+            //item.put("4.Numéro de téléphone", phone); pas nécessaire
             item.put("5.Année", annee);
-            item.put("6.Filière", filiere);
+            item.put("4.Filière", filiere);
 
             db.collection("users")
                     .document(mail)
@@ -100,10 +100,12 @@ public class User {
         }
     }*/
     /*
+    boolean connecte =FirebaseAuth.getInstance().getCurrentUser() != null;
+    true si connecté,false sinon
     tests
 
         User a = new User();
-        a.create("1A","IR","moi@uha.fr","1234567","pas moi","moi","azerty123");
+        a.create("1A","IR","moi@uha.fr","pas moi","moi","azerty123");
         a.login("moi@uha.fr","azerty123");
         a.update_info("2A","ASE","2");
      */
