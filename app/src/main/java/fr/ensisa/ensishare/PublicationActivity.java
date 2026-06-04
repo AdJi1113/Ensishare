@@ -17,7 +17,7 @@ import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.Locale;
-
+/*
 public class PublicationActivity0 extends AppCompatActivity {
 
     private EditText etTitre;
@@ -38,6 +38,7 @@ public class PublicationActivity0 extends AppCompatActivity {
 
         db = FirebaseFirestore.getInstance();
         auth = FirebaseAuth.getInstance();
+
 
         etTitre = findViewById(R.id.etTitre);
         etDescription = findViewById(R.id.etDescription);
@@ -112,7 +113,7 @@ public class PublicationActivity0 extends AppCompatActivity {
                             Toast.LENGTH_LONG
                     ).show();
 
-                    viderChamps()
+                    viderChamps();
 
                     btnPublier.setEnabled(true);
                 })
@@ -134,4 +135,6 @@ public class PublicationActivity0 extends AppCompatActivity {
         etCategorie.setText("");
         etType.setText("");
     }
+
 }
+*/
