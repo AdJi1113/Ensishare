@@ -19,6 +19,7 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.Locale;
 
+/*
 public class PublicationActivity extends AppCompatActivity {
 
     private EditText etTitre;
@@ -35,6 +36,7 @@ public class PublicationActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_publication);
 
@@ -44,12 +46,13 @@ public class PublicationActivity extends AppCompatActivity {
 
         //recupere l'id de chaque element dans le xml
         etTitre = findViewById(R.id.editTitre);
-        /*etDescription = findViewById(R.id.etDescription);
+        /*
+        etDescription = findViewById(R.id.etDescription);
         etAnnee= findViewById(R.id.etAnnee);
         etFiliere = findViewById(R.id.etFiliere);
         etMatiere = findViewById(R.id.etMatiere);
         etType = findViewById(R.id.etType);
-        btnPublier = findViewById(R.id.btnPublier);*/
+        btnPublier = findViewById(R.id.btnPublier);
 
         btnPublier.setOnClickListener(v -> publier());
     }
@@ -57,6 +60,7 @@ public class PublicationActivity extends AppCompatActivity {
     private void publier() {
 
         String titre = etTitre.getText().toString().trim();
+        /*
         String description = etDescription.getText().toString().trim();
         String annee = etAnnee.getText().toString().trim();
         String filiere = etFiliere.getText().toString().trim();
@@ -66,11 +70,13 @@ public class PublicationActivity extends AppCompatActivity {
         filtre.add(matiere);
         String type = etType.getText().toString().trim(); // .trim pour supprimer les espaces aux extremités
 
+
         if (TextUtils.isEmpty(titre)) {
             etTitre.setError("Veuillez saisir un titre");
             etTitre.requestFocus();
             return;
         }
+
 
         if (TextUtils.isEmpty(description)) {
             etDescription.setError("Veuillez saisir une description");
@@ -99,13 +105,16 @@ public class PublicationActivity extends AppCompatActivity {
         Publication publication = new Publication();
 
         publication.setAuteurId(auteurId);
+
         publication.setTitre(titre);
+
         publication.setDescription(description);
         publication.setFiltre(filtre);
         publication.setDatePublication(datePublication);
         publication.setEvaluation("5/5");
         publication.setStatus("en attente de publication");
         publication.setType(type);
+
 
         btnPublier.setEnabled(false);   // evite de cliquer plusieurs fois pendant le temps de chargement
 
@@ -137,8 +146,12 @@ public class PublicationActivity extends AppCompatActivity {
 
     private void viderChamps() {
         etTitre.setText("");
+
         etDescription.setText("");
         etType.setText("");
+
     }
 
 }
+
+*/

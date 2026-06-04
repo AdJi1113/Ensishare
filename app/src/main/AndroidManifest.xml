@@ -12,9 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CampusConnect">
         <activity android:name=".AideActivity"/>
+        <activity android:name=".ActualitesActivity"/>
+        <activity android:name=".ConnectionActivity"/>
+        <!--
         <activity
             android:name=".ProfileActivity"
-            android:exported="false" />
+            android:exported="false" />  -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
