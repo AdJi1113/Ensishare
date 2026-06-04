@@ -1,6 +1,7 @@
 package fr.ensisa.ensishare;
 
 import android.os.Bundle;
+import android.graphics.Color;
 import android.view.View;
 import android.widget.TextView;
 
@@ -49,6 +50,6 @@ public class AnnoncesActivity extends AppCompatActivity {
 
     private void updateFilterStyle(TextView filter, boolean selected) {
         filter.setBackgroundResource(selected ? R.drawable.bg_filter_option_selected : R.drawable.bg_filter_option);
-        filter.setTextColor(getColor(selected ? android.R.color.white : R.color.textColorPrimary));
+        filter.setTextColor(selected ? Color.WHITE : Color.parseColor("#5B4FCF"));
     }
 }
