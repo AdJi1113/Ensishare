@@ -17,7 +17,7 @@
         <activity android:name=".ConnectionActivity" />
 
         <activity
-            android:name=".RegisterActivity"
+            android:name=".AnnoncesActivity"
             android:exported="true">
 
             <intent-filter>
