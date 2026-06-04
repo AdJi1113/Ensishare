@@ -39,6 +39,10 @@ public class MainActivity extends AppCompatActivity {
             startActivity(new Intent(this, ActualitesActivity.class));
         });
 
+        cardRessources.setOnClickListener(v -> {
+            startActivity(new Intent(this, AnnoncesActivity.class));
+        });
+
         btnConnexion.setOnClickListener(v -> {
             startActivity(new Intent(this, ConnectionActivity.class));
         });

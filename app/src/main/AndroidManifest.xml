@@ -13,13 +13,8 @@
         android:theme="@style/Theme.CampusConnect">
         <activity android:name=".AideActivity"/>
         <activity android:name=".ActualitesActivity"/>
-        <activity android:name=".ConnectionActivity"/>
-        <!--
         <activity
-            android:name=".ProfileActivity"
-            android:exported="false" />  -->
-        <activity
-            android:name=".MainActivity"
+            android:name=".RegisterActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -27,6 +22,17 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity android:name=".ConnectionActivity"/>
+        <!--
+        <activity android:name=".RegisterActivity"/> -->
+        <!--
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false" />  -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
         <!--<activity android:name=".PublicationActivity" /> -->
     </application>
 

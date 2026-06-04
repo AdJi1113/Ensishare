@@ -54,6 +54,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Nom complet"
+                    android:textColor="#1E293B"
                     android:textStyle="bold" />
 
                 <EditText
@@ -69,6 +70,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Email"
+                    android:textColor="#1E293B"
                     android:textStyle="bold"
                     android:layout_marginTop="14dp" />
 
@@ -86,6 +88,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Mot de passe"
+                    android:textColor="#1E293B"
                     android:textStyle="bold"
                     android:layout_marginTop="14dp" />
 
@@ -104,6 +107,7 @@
                     android:layout_height="wrap_content"
                     android:text="Année"
                     android:textStyle="bold"
+                    android:textColor="#1E293B"
                     android:layout_marginTop="14dp" />
 
                 <Spinner
@@ -118,6 +122,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Spécialité"
+                    android:textColor="#1E293B"
                     android:textStyle="bold"
                     android:layout_marginTop="14dp" />
 
@@ -129,16 +134,26 @@
                     android:background="@drawable/edittext_bg"
                     android:padding="10dp" />
 
-                <Button
+                <LinearLayout
                     android:id="@+id/btnRegister"
                     android:layout_width="match_parent"
                     android:layout_height="60dp"
                     android:layout_marginTop="24dp"
-                    android:text="Créer mon compte"
-                    android:textAllCaps="false"
-                    android:textSize="18sp"
-                    android:textColor="@android:color/white"
-                    android:background="@drawable/bg_btn_connexion" />
+                    android:background="@drawable/bg_btn_connexion"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Créer mon compte"
+                        android:textColor="@android:color/white"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
 
             </LinearLayout>
 
