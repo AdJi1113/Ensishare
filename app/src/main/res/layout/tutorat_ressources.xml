@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="32dp"
+    android:background="@drawable/background_img">
+
+    <!-- Logo -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_marginBottom="32dp"
+        app:cardCornerRadius="50dp"
+        app:cardElevation="8dp"
+        app:cardBackgroundColor="#FFFFFF">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/ensishare_logo"
+            android:padding="16dp"
+            android:scaleType="fitCenter" />
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Titre avec fond semi-transparent pour lisibilité -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="EnsiShare"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#2C3E50"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Que souhaitez-vous faire ?"
+        android:textSize="16sp"
+        android:textColor="#2C3E50"
+        android:layout_marginBottom="48dp" />
+
+    <!-- Bouton Tutorat -->
+    <Button
+        android:id="@+id/btnTutorat"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="TUTORAT"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/bg_btn_purple"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Bouton Partage de ressources -->
+    <Button
+        android:id="@+id/btnPartageRessources"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="PARTAGE DE RESSOURCES"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/bg_btn_connexion"
+        android:layout_marginBottom="20dp" />
+
+</LinearLayout>
