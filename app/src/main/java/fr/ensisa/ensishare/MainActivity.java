@@ -50,12 +50,10 @@ public class MainActivity extends AppCompatActivity {
         btnConnexion.setOnClickListener(v -> {
             startActivity(new Intent(this, ConnectionActivity.class));
         });
-        auth.signInWithEmailAndPassword("test.test@uha.fr" , "azertyuiop")
+        auth.signInWithEmailAndPassword("prenom.nom@uha.fr" , "azertyuiop")
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
                         Log.d("AUTH", "Connecté");
-                        startActivity(new Intent(this, AnnoncesActivity.class));
-
                     }
                 });
     }

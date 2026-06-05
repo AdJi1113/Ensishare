@@ -25,13 +25,12 @@
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground" />
 
-        <!-- Logo et Titre -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center"
-            android:layout_marginBottom="32dp">
+            android:layout_marginBottom="16dp">
 
             <androidx.cardview.widget.CardView
                 android:layout_width="70dp"
@@ -61,14 +60,25 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Donnez une seconde vie à vos ressources"
+                android:text="Donnez une seconde vie à vos matériels"
                 android:textSize="14sp"
                 android:textColor="#7F8C8D"
                 android:layout_marginTop="4dp" />
 
         </LinearLayout>
 
-        <!-- Formulaire Carte Blanche -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="💡 Astuce : Plus votre description est claire et complète, plus vite vous trouverez preneur"
+            android:textSize="12sp"
+            android:textColor="#A855F7"
+            android:background="#F3E8FF"
+            android:padding="12dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"
+            android:gravity="center" />
+
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -82,11 +92,11 @@
                 android:orientation="vertical"
                 android:padding="20dp">
 
-                <!-- Catégorie (Liste déroulante) -->
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="  Catégorie *"
+                    android:hint="   Catégorie *"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_marginBottom="16dp">
 
@@ -98,7 +108,7 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Titre de l'annonce -->
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -115,7 +125,7 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Description détaillée -->
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -123,7 +133,7 @@
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     app:counterEnabled="true"
                     app:counterMaxLength="500"
-                    android:layout_marginBottom="16dp">
+                    android:layout_marginBottom="24dp">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/editDescription"
@@ -135,37 +145,7 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Prix (Optionnel) -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Prix (optionnel)"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    android:layout_marginBottom="24dp">
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/editPrix"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="numberDecimal"
-                        android:hint="" />
-
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <!-- Conseil utilisateur -->
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="💡 Conseil : Essayez d'être le plus clair possible sur l'état pour avoir plus de succès"
-                    android:textSize="12sp"
-                    android:textColor="#A855F7"
-                    android:background="#F3E8FF"
-                    android:padding="12dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="16dp"
-                    android:gravity="center" />
-
-                <!-- Bouton Publier -->
                 <Button
                     android:id="@+id/btnPublier"
                     android:layout_width="match_parent"

@@ -228,9 +228,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/manrope_semibold"
-                    android:text="Voir tout"
+                    android:text="Filtrer"
                     android:textColor="#5B4FCF"
-                    android:textSize="12sp" />
+                    android:textSize="14sp" />
 
             </LinearLayout>
 
@@ -397,35 +397,6 @@
                                 android:textColor="#17152E"
                                 android:textSize="10sp" />
 
-                            <ImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
-                                android:src="@drawable/ic_heart_line" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="3dp"
-                                android:fontFamily="@font/manrope_semibold"
-                                android:text="12"
-                                android:textColor="#B0ACD4"
-                                android:textSize="11sp" />
-
-                            <ImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
-                                android:layout_marginStart="12dp"
-                                android:src="@drawable/ic_message_line" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="3dp"
-                                android:fontFamily="@font/manrope_semibold"
-                                android:text="4"
-                                android:textColor="#B0ACD4"
-                                android:textSize="11sp" />
-
                         </LinearLayout>
 
                     </LinearLayout>
@@ -518,35 +489,6 @@
                                 android:textColor="#17152E"
                                 android:textSize="10sp" />
 
-                            <ImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
-                                android:layout_marginStart="12dp"
-                                android:src="@drawable/ic_heart_line" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="3dp"
-                                android:fontFamily="@font/manrope_semibold"
-                                android:text="30"
-                                android:textColor="#B0ACD4"
-                                android:textSize="11sp" />
-
-                            <ImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
-                                android:layout_marginStart="12dp"
-                                android:src="@drawable/ic_message_line" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="3dp"
-                                android:fontFamily="@font/manrope_semibold"
-                                android:text="8"
-                                android:textColor="#B0ACD4"
-                                android:textSize="11sp" />
 
                         </LinearLayout>
 

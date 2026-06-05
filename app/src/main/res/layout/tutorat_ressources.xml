@@ -40,6 +40,7 @@
         android:layout_marginTop="16dp"
         android:layout_marginBottom="16dp" />
 
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -49,6 +50,7 @@
         android:textStyle="bold"
         android:textColor="#2C3E50"
         android:layout_marginBottom="48dp" />
+
 
     <Button
         android:id="@+id/btnTutorat"
@@ -61,6 +63,7 @@
         android:background="@drawable/bg_btn_purple"
         android:layout_marginBottom="20dp" />
 
+
     <Button
         android:id="@+id/btnPartageRessources"
         android:layout_width="match_parent"
@@ -69,6 +72,18 @@
         android:textSize="18sp"
         android:textStyle="bold"
         android:textColor="#FFFFFF"
-        android:background="@drawable/bg_btn_connexion" />
+        android:background="@drawable/bg_btn_connexion"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Bouton Stage (Vert) -->
+    <Button
+        android:id="@+id/btnStage"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="STAGE"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/bg_btn_green" />
 
 </LinearLayout>
