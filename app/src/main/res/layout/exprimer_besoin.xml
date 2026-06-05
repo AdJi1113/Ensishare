@@ -12,9 +12,21 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <!-- Flèche de retour -->
+        <!-- Texte de retour PRÉCÉDENT - tout en haut à gauche -->
+        <TextView
+            android:id="@+id/tvBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="‹  Précédent"
+            android:textColor="#6C63FF"
+            android:textSize="18sp"
+            android:fontFamily="sans-serif-medium"
+            android:layout_marginBottom="16dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground" />
 
-        <!-- Logo et Titre -->
+        <!-- Logo et Titre (centrés) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -87,7 +99,7 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Filière (cachée au début, visible si 1A/2A/3A) -->
+                <!-- Filière (cachée par défaut) -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/layoutFiliere"
                     android:layout_width="match_parent"
@@ -117,7 +129,8 @@
                         android:id="@+id/editTitre"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:maxLines="1" />
+                        android:maxLines="1"
+                        android:hint="" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -128,18 +141,20 @@
                     android:hint="Description détaillée *"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     app:counterEnabled="true"
-                    app:counterMaxLength="500">
+                    app:counterMaxLength="500"
+                    android:layout_marginBottom="16dp">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/editDescription"
                         android:layout_width="match_parent"
                         android:layout_height="120dp"
                         android:gravity="top"
-                        android:inputType="textMultiLine" />
+                        android:inputType="textMultiLine"
+                        android:hint="" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Message/suggestions pour l'utilisateur -->
+                <!-- Conseil -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
