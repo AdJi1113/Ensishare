@@ -19,16 +19,17 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.Locale;
 
-/*
+
 public class PublicationActivity extends AppCompatActivity {
 
     private EditText etTitre;
     private EditText etDescription;
-    private ArrayList filtre;
-    private EditText etAnnee; //1A, 2A, 3A, CPB1, CPB2
-    private EditText etFiliere;
-    private EditText etMatiere;
     private EditText etType;
+    private EditText etMatiere;
+    private EditText etAnnee;
+    private EditText etFiliere;
+    //evaluation et filtre à voir
+
     private Button btnPublier;
 
     private FirebaseFirestore db;
@@ -38,20 +39,20 @@ public class PublicationActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
 
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_publication);
+        setContentView(R.layout.partage_ressources);
 
         db = FirebaseFirestore.getInstance();
         auth = FirebaseAuth.getInstance();
 
 
         //recupere l'id de chaque element dans le xml
+
         etTitre = findViewById(R.id.editTitre);
-        /*
         etDescription = findViewById(R.id.editDescription);
-        etAnnee= findViewById(R.id.etAnnee);
-        etFiliere = findViewById(R.id.etFiliere);
-        etMatiere = findViewById(R.id.etMatiere);
-        etType = findViewById(R.id.etType);
+        etMatiere = findViewById(R.id.spinnerCategorie);
+        //etType = findViewById(R.id.eType); //ajouter bouton type
+
+
         btnPublier = findViewById(R.id.btnPublier);
 
         btnPublier.setOnClickListener(v -> publier());
@@ -59,13 +60,10 @@ public class PublicationActivity extends AppCompatActivity {
 
     private void publier() {
 
+        //ce qu'on demande à l'utilisateur
         String titre = etTitre.getText().toString().trim();
-        /*
         String description = etDescription.getText().toString().trim();
-        String annee = etAnnee.getText().toString().trim();
-        String filiere = etFiliere.getText().toString().trim();
         String matiere = etMatiere.getText().toString().trim();
-
         String type = etType.getText().toString().trim(); // .trim pour supprimer les espaces aux extremités
 
 
@@ -90,31 +88,47 @@ public class PublicationActivity extends AppCompatActivity {
             return;
         }
 
+        Publication publication = new Publication();
+
         String auteurId = "";
 
         if (auth.getCurrentUser() != null) {
-            auteurId = auth.getCurrentUser().getUid();
+            auteurId = auth.getCurrentUser().getEmail();
         }
+
+        String email = auth.getCurrentUser().getEmail();
+
+        db.collection("users")
+                .document(email)
+                .get()
+                .addOnSuccessListener(document -> {
+
+                    String annee =
+                            document.getString("Année");
+
+                    String filiere =
+                            document.getString("Filière");
+
+                    publication.setAnnee(annee);
+                    publication.setFiliere(filiere);
+
+                    db.collection("publications")
+                            .add(publication);
+                });
 
         String datePublication =
                 new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
                         .format(new Date());
 
-        filtre.add(annee);
-        filtre.add(filiere);
-        filtre.add(matiere);
 
-        Publication publication = new Publication();
 
         publication.setAuteurId(auteurId);
-
         publication.setTitre(titre);
-
         publication.setDescription(description);
-        publication.setFiltre(filtre);
         publication.setDatePublication(datePublication);
-        publication.setEvaluation("5/5");
-        publication.setStatus("en attente de publication");
+        //publication.setEvaluation("5/5");
+        publication.setMatiere(matiere);
+        publication.setStatus("en_attente");
         publication.setType(type);
 
 
@@ -125,7 +139,7 @@ public class PublicationActivity extends AppCompatActivity {
                 .addOnSuccessListener(documentReference -> {
                     // en cas de succes de l'ajout
                     Toast.makeText(
-                            fr.ensisa.ensishare.PublicationActivity.this,
+                            this,
                             "Publication ajoutée avec succès",
                             Toast.LENGTH_LONG
                     ).show();
@@ -137,7 +151,7 @@ public class PublicationActivity extends AppCompatActivity {
                 .addOnFailureListener(e -> {
                     // en cas d'echec de l'ajout
                     Toast.makeText(
-                            fr.ensisa.ensishare.PublicationActivity.this,
+                            this,
                             "Erreur : " + e.getMessage(),
                             Toast.LENGTH_LONG
                     ).show();
@@ -147,13 +161,16 @@ public class PublicationActivity extends AppCompatActivity {
     }
 
     private void viderChamps() {
-        etTitre.setText("");
 
+        etTitre.setText("");
         etDescription.setText("");
         etType.setText("");
-
+        etMatiere.setText("");
+        etAnnee.setText("");
+        etFiliere.setText("");
     }
+
 
 }
 
-*/
+
