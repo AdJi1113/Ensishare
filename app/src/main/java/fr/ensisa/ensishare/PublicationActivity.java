@@ -24,7 +24,7 @@ public class PublicationActivity extends AppCompatActivity {
 
     private EditText etTitre;
     private EditText etDescription;
-    private EditText etType;
+    //private EditText etType;
     private EditText etMatiere;
     private EditText etAnnee;
     private EditText etFiliere;
@@ -64,7 +64,7 @@ public class PublicationActivity extends AppCompatActivity {
         String titre = etTitre.getText().toString().trim();
         String description = etDescription.getText().toString().trim();
         String matiere = etMatiere.getText().toString().trim();
-        String type = etType.getText().toString().trim(); // .trim pour supprimer les espaces aux extremités
+        //String type = etType.getText().toString().trim(); // .trim pour supprimer les espaces aux extremités
 
 
         if (TextUtils.isEmpty(titre)) {
@@ -82,27 +82,30 @@ public class PublicationActivity extends AppCompatActivity {
 
 
 
-        if (TextUtils.isEmpty(type)) {
+        /*if (TextUtils.isEmpty(type)) {
             etType.setError("Veuillez saisir un type");
             etType.requestFocus();
             return;
-        }
+        }*/
 
         Publication publication = new Publication();
 
         String auteurId = "";
+        String email = "prenom.nom@uha.fr";
 
         if (auth.getCurrentUser() != null) {
-            auteurId = auth.getCurrentUser().getEmail();
+            email = auth.getCurrentUser().getEmail();
         }
 
-        String email = auth.getCurrentUser().getEmail();
 
+        assert email != null;
         db.collection("users")
                 .document(email)
                 .get()
                 .addOnSuccessListener(document -> {
 
+
+                    //prend donnees de firebase sur l'utilisateur
                     String annee =
                             document.getString("Année");
 
@@ -122,14 +125,14 @@ public class PublicationActivity extends AppCompatActivity {
 
 
 
-        publication.setAuteurId(auteurId);
+        publication.setAuteurId(email);
         publication.setTitre(titre);
         publication.setDescription(description);
         publication.setDatePublication(datePublication);
         //publication.setEvaluation("5/5");
         publication.setMatiere(matiere);
         publication.setStatus("en_attente");
-        publication.setType(type);
+        //publication.setType(type);
 
 
         btnPublier.setEnabled(false);   // evite de cliquer plusieurs fois pendant le temps de chargement
@@ -164,10 +167,8 @@ public class PublicationActivity extends AppCompatActivity {
 
         etTitre.setText("");
         etDescription.setText("");
-        etType.setText("");
+        //etType.setText("");
         etMatiere.setText("");
-        etAnnee.setText("");
-        etFiliere.setText("");
     }
 
 

@@ -5,6 +5,7 @@ import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import com.google.android.material.card.MaterialCardView;
@@ -20,6 +21,7 @@ public class MainActivity extends AppCompatActivity {
     private View cardRessources;
     private LinearLayout btnConnexion;
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -27,7 +29,7 @@ public class MainActivity extends AppCompatActivity {
 
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         Log.d("FIREBASE", "Firestore connected");
-
+        FirebaseAuth auth = FirebaseAuth.getInstance();
         cardActualites = findViewById(R.id.cardActualites);
         cardAide = findViewById(R.id.cardAide);
         cardRessources = findViewById(R.id.btnRessourcesContainer);
@@ -48,5 +50,13 @@ public class MainActivity extends AppCompatActivity {
         btnConnexion.setOnClickListener(v -> {
             startActivity(new Intent(this, ConnectionActivity.class));
         });
+        auth.signInWithEmailAndPassword("test.test@uha.fr" , "azertyuiop")
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        Log.d("AUTH", "Connecté");
+                        startActivity(new Intent(this, AnnoncesActivity.class));
+
+                    }
+                });
     }
 }
