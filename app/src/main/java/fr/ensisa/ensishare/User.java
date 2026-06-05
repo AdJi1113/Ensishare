@@ -16,10 +16,10 @@ public class User {
     public User(){}
     public void create(String annee,String filiere, String mail, String nom, String prenom, String pwd){
 
-        List<String> verif= Arrays.asList(mail.split("@"));
+
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         FirebaseAuth auth = FirebaseAuth.getInstance();
-        if (verif.size()==2 && verif.get(1).compareTo("uha.fr")==0) {
+            //stockage de champs dans item ; item.put(nom de champ,valeur)
             Map<String, Object> item = new HashMap<>();
             auth.createUserWithEmailAndPassword(mail, pwd)
                     .addOnCompleteListener(task -> {
@@ -30,34 +30,19 @@ public class User {
             item.put("1.Nom", nom);
             item.put("2.Prénom", prenom);
             item.put("3.mail", mail);
-            //item.put("4.Numéro de téléphone", phone); pas nécessaire
+            item.put("6.Numéro de téléphone", null);
             item.put("5.Année", annee);
             item.put("4.Filière", filiere);
 
             db.collection("users")
-                    .document(mail)
-                    .set(item)
+                    .document(mail)//nom du fichier
+                    .set(item)//champs+valeurs
                     .addOnSuccessListener(documentReference -> {
                         Log.d("FIREBASE", "Ajout réussi");
                     })
                     .addOnFailureListener(e -> {
                         Log.e("FIREBASE", "Erreur", e);
                     });
-
-        }
-        else{//voir pour message d'erreur format mail
-            Map<String, Object> item = new HashMap<>();
-            item.put("Statut", "échec");
-            db.collection("users")
-                    .document(mail)
-                    .set(item)
-                    .addOnSuccessListener(documentReference -> {
-                        Log.d("FIREBASE", "Ajout réussi");
-                    })
-                    .addOnFailureListener(e -> {
-                        Log.e("FIREBASE", "Erreur", e);
-                    });
-        }
 
     }
     public void login(String mail,String pwd){
@@ -80,9 +65,9 @@ public class User {
         FirebaseUser user= auth.getCurrentUser();
 
         Map<String, Object> data = new HashMap<>();
-        data.put("5.Année", annee);
-        data.put("6.Filière", filiere);
-        data.put("4.Numéro de téléphone", phone);
+        data.put("4.Année", annee);
+        data.put("5.Filière", filiere);
+        data.put("6.Numéro de téléphone", phone);
 
         db.collection("users")
                 .document(user.getEmail())

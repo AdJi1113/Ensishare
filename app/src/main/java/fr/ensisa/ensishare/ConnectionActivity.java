@@ -45,14 +45,19 @@ public class ConnectionActivity extends AppCompatActivity {
             String pwd=etPassword.getText().toString().trim();
             boolean valid=verif(mail);
             boolean valid2=verif(pwd);
+            //vérifie que les champs du mot de passe et du mail ne sont pas vide
             if(valid && valid2) {
                 auth.signInWithEmailAndPassword(mail, pwd)
                         .addOnCompleteListener(task -> {
+                            //si connexion réussie ramène sur la page principale d'annonce
                             if (task.isSuccessful()) {
                                 Log.d("AUTH", "Connecté");
                                 startActivity(new Intent(this, AnnoncesActivity.class));
 
-                            } else {
+                            }
+                            //sinon vérifie si le compte existe si oui indique une erreur à l'entrée de mot de passe
+                            //sinon lui demande de créer un compte
+                            else {
                                 db.collection("users")
                                         .document(mail)
                                         .get()
@@ -72,6 +77,7 @@ public class ConnectionActivity extends AppCompatActivity {
                             }
                         });
             }
+            //demande à l'utilisateur de remplir le ou les champs vides
             else{
                 if(!valid){
                     etEmail.setError("Veuillez remplir le champ");
