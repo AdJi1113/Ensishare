@@ -8,6 +8,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import com.google.android.material.card.MaterialCardView;
+
+import android.view.View;
 import android.widget.LinearLayout;
 import android.content.Intent;
 
@@ -15,7 +17,7 @@ public class MainActivity extends AppCompatActivity {
 
     private MaterialCardView cardActualites;
     private MaterialCardView cardAide;
-    private MaterialCardView cardRessources;
+    private View cardRessources;
     private LinearLayout btnConnexion;
 
     @Override
@@ -28,7 +30,7 @@ public class MainActivity extends AppCompatActivity {
 
         cardActualites = findViewById(R.id.cardActualites);
         cardAide = findViewById(R.id.cardAide);
-        cardRessources = findViewById(R.id.cardRessources);
+        cardRessources = findViewById(R.id.btnRessourcesContainer);
         btnConnexion = findViewById(R.id.btnConnexion);
 
         cardAide.setOnClickListener(v -> {
@@ -40,7 +42,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         cardRessources.setOnClickListener(v -> {
-            startActivity(new Intent(this, AnnoncesActivity.class));
+            startActivity(new Intent(this, PublicationActivity.class));
         });
 
         btnConnexion.setOnClickListener(v -> {

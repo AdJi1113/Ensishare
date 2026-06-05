@@ -17,6 +17,7 @@
         <activity android:name=".ConnectionActivity" />
         <activity android:name=".CpbActivity" />
         <activity android:name=".RegisterActivity" />
+        <activity android:name=".PublicationActivity" />
 
         <activity
             android:name=".MainActivity"
