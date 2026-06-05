@@ -7,7 +7,7 @@
     android:padding="32dp"
     android:background="@drawable/background_img">
 
-    <!-- Flèche de retour / Accueil -->
+
     <TextView
         android:id="@+id/tvBack"
         android:layout_width="wrap_content"
@@ -18,7 +18,7 @@
         android:fontFamily="sans-serif-medium"
         android:layout_marginBottom="20dp" />
 
-    <!-- Logo centré -->
+
     <ImageView
         android:id="@+id/imgLogoAide"
         android:layout_width="82dp"
@@ -28,7 +28,7 @@
         android:scaleType="fitCenter"
         android:layout_gravity="center" />
 
-    <!-- Titre EnsiShare -->
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -40,7 +40,6 @@
         android:layout_marginTop="16dp"
         android:layout_marginBottom="16dp" />
 
-    <!-- Sous-titre -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -51,7 +50,6 @@
         android:textColor="#2C3E50"
         android:layout_marginBottom="48dp" />
 
-    <!-- Bouton Tutorat -->
     <Button
         android:id="@+id/btnTutorat"
         android:layout_width="match_parent"
@@ -63,7 +61,6 @@
         android:background="@drawable/bg_btn_purple"
         android:layout_marginBottom="20dp" />
 
-    <!-- Bouton Partage de ressources -->
     <Button
         android:id="@+id/btnPartageRessources"
         android:layout_width="match_parent"

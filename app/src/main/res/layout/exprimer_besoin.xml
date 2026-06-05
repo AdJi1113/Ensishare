@@ -12,7 +12,6 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <!-- Texte de retour PRÉCÉDENT - tout en haut à gauche -->
         <TextView
             android:id="@+id/tvBack"
             android:layout_width="wrap_content"
@@ -26,7 +25,6 @@
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground" />
 
-        <!-- Logo et Titre (centrés) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -69,7 +67,6 @@
 
         </LinearLayout>
 
-        <!-- Formulaire -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -83,7 +80,7 @@
                 android:orientation="vertical"
                 android:padding="20dp">
 
-                <!-- Année d'étude -->
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -99,7 +96,7 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Filière (cachée par défaut) -->
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/layoutFiliere"
                     android:layout_width="match_parent"
@@ -117,7 +114,7 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Titre de l'annonce -->
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -134,7 +131,7 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Description détaillée -->
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -166,7 +163,7 @@
                     android:layout_marginTop="8dp"
                     android:layout_marginBottom="16dp" />
 
-                <!-- Bouton Publier -->
+
                 <Button
                     android:id="@+id/btnPublier"
                     android:layout_width="match_parent"
