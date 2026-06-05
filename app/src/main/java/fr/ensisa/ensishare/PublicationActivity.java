@@ -2,6 +2,7 @@ package fr.ensisa.ensishare;
 
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -17,7 +18,9 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
 
 
 public class PublicationActivity extends AppCompatActivity {
@@ -104,19 +107,24 @@ public class PublicationActivity extends AppCompatActivity {
                 .get()
                 .addOnSuccessListener(document -> {
 
-
                     //prend donnees de firebase sur l'utilisateur
                     String annee =
-                            document.getString("Année");
+                            document.getString("5.Année");
 
                     String filiere =
-                            document.getString("Filière");
+                            document.getString("4.Filière");
+
+                    Map<String, Object> item = new HashMap<>();
+                    item.put("1.Titre", titre);
+                    item.put("2.Description", description);
+                    item.put("3.matiere", matiere);
+                    //item.put("4.Numéro de téléphone", phone); pas nécessaire
+                    item.put("5.Année", annee);
+                    item.put("4.Filière", filiere);
 
                     publication.setAnnee(annee);
                     publication.setFiliere(filiere);
 
-                    db.collection("publications")
-                            .add(publication);
                 });
 
         String datePublication =
@@ -137,8 +145,12 @@ public class PublicationActivity extends AppCompatActivity {
 
         btnPublier.setEnabled(false);   // evite de cliquer plusieurs fois pendant le temps de chargement
 
+        //affichage sur firebase avec titre - email. le replace gère les espaces et caractères spéciaux
+        String publicationId = titre.replace(" ", "_") + "-" + email;
+
         db.collection("publications")
-                .add(publication)
+                .document(publicationId)
+                .set(publication)
                 .addOnSuccessListener(documentReference -> {
                     // en cas de succes de l'ajout
                     Toast.makeText(
