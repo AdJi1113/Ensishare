@@ -2,21 +2,95 @@ package fr.ensisa.ensishare;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestore;
+
 public class ConnectionActivity extends AppCompatActivity {
-    private TextView GoRegister;
+    private TextView goRegister;
+    private View btnConnect;
+    private EditText etEmail;
+    private EditText etPassword;
+
+    FirebaseFirestore db = FirebaseFirestore.getInstance();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_connection);
 
-        GoRegister=findViewById(R.id.tvGoRegister);
 
-        GoRegister.setOnClickListener((v->{
+        FirebaseAuth auth = FirebaseAuth.getInstance();
+
+        goRegister=findViewById(R.id.tvGoRegister);
+
+        btnConnect=findViewById(R.id.btnLogin);
+
+        etEmail=findViewById(R.id.etEmail);
+
+        etPassword=findViewById(R.id.etPassword);
+
+        goRegister.setOnClickListener((v->{
             startActivity((new Intent(this, RegisterActivity.class)));
         }));
+
+        btnConnect.setOnClickListener(v -> {
+
+            String mail=etEmail.getText().toString().trim();
+            String pwd=etPassword.getText().toString().trim();
+            boolean valid=verif(mail);
+            boolean valid2=verif(pwd);
+            if(valid && valid2) {
+                auth.signInWithEmailAndPassword(mail, pwd)
+                        .addOnCompleteListener(task -> {
+                            if (task.isSuccessful()) {
+                                Log.d("AUTH", "Connecté");
+                                startActivity(new Intent(this, AnnoncesActivity.class));
+
+                            } else {
+                                db.collection("users")
+                                        .document(mail)
+                                        .get()
+                                        .addOnSuccessListener(queryDocumentSnapshots -> {
+                                            if (!queryDocumentSnapshots.exists()) {
+                                                etEmail.setError("Adresse inconnue veuillez créer un compte");
+                                                etEmail.requestFocus();
+                                                etPassword.setText("");
+                                            } else {
+                                                etPassword.setError("Mot de passe incorrect");
+                                                etPassword.requestFocus();
+                                                etPassword.setText("");
+                                            }
+                                        });
+
+                                Log.d("AUTH", "Tentative de Connexion de :" + mail);
+                            }
+                        });
+            }
+            else{
+                if(!valid){
+                    etEmail.setError("Veuillez remplir le champ");
+                    etEmail.requestFocus();
+                }
+                if(!valid2){
+                    etPassword.setError("Veuillez remplir le champ");
+                    etPassword.requestFocus();
+                }
+            }
+        });
+
+
+    }
+    public boolean verif(String field){
+        boolean valid= true;
+        if(field.isEmpty()){
+            valid=false;
+        };
+        return valid;
     }
 }
