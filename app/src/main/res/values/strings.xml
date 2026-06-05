@@ -8,8 +8,8 @@
     <string name="btn_connexion">Se connecter</string>
     <string name="copyright">© 2024 EnsiConnect</string>
     <string-array name="years_list">
-        <item>1CPB</item>
-        <item>2CPB</item>
+        <item>CPB1</item>
+        <item>CPB2</item>
         <item>1A</item>
         <item>2A</item>
         <item>3A</item>
@@ -18,8 +18,8 @@
     <string-array name="specialities_list">
         <item>ASE</item>
         <item>IR</item>
-        <item>Meca</item>
-        <item>TF</item>
+        <item>Méca</item>
+        <item>T&amp;F</item>
         <item>GI</item>
         <item>Aucun</item>
     </string-array>
