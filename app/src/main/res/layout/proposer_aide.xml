@@ -12,16 +12,21 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <!-- Flèche de retour -->
-        <ImageView
-            android:id="@+id/btnRetour"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+
+        <TextView
+            android:id="@+id/tvBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="‹  Précédent"
+            android:textColor="#6C63FF"
+            android:textSize="18sp"
+            android:fontFamily="sans-serif-medium"
             android:layout_marginBottom="16dp"
             android:clickable="true"
-            android:focusable="true" />
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground" />
 
-        <!-- Logo et Titre -->
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -78,11 +83,11 @@
                 android:orientation="vertical"
                 android:padding="20dp">
 
-                <!-- Année d'étude -->
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Année d'étude *"
+                    android:hint="  Année d'étude *"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_marginBottom="16dp">
 
@@ -94,7 +99,7 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Filière -->
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/layoutFiliere"
                     android:layout_width="match_parent"
@@ -112,7 +117,7 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Matière(s) -->
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -129,7 +134,7 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Titre de l'annonce -->
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -145,7 +150,7 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Description / Parcours -->
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -162,7 +167,7 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Tarif -->
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -196,7 +201,7 @@
 
                 </RadioGroup>
 
-                <!-- Modalité -->
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -238,7 +243,7 @@
 
                 </RadioGroup>
 
-                <!-- Bouton Publier -->
+
                 <Button
                     android:id="@+id/btnPublier"
                     android:layout_width="match_parent"
