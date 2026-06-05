@@ -6,6 +6,8 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.card.MaterialCardView;
+
 public class AideActivity extends AppCompatActivity {
 
     @Override
@@ -19,12 +21,11 @@ public class AideActivity extends AppCompatActivity {
             finish();
         });
 
-            /*
-        TextView tvCpb = findViewById(R.id.titleCPB);
+        MaterialCardView cardCpb = findViewById(R.id.cardCPB);
 
-        tvCpb.setOnClickListener(v -> {
-            startActivity(new Intent(this, PublicationActivity.class));
+        cardCpb.setOnClickListener(v -> {
+            startActivity(new Intent(this, CpbActivity.class));
         });
-        */
+
     }
 }

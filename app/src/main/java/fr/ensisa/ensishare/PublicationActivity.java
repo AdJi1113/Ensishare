@@ -47,7 +47,7 @@ public class PublicationActivity extends AppCompatActivity {
         //recupere l'id de chaque element dans le xml
         etTitre = findViewById(R.id.editTitre);
         /*
-        etDescription = findViewById(R.id.etDescription);
+        etDescription = findViewById(R.id.editDescription);
         etAnnee= findViewById(R.id.etAnnee);
         etFiliere = findViewById(R.id.etFiliere);
         etMatiere = findViewById(R.id.etMatiere);
@@ -65,9 +65,7 @@ public class PublicationActivity extends AppCompatActivity {
         String annee = etAnnee.getText().toString().trim();
         String filiere = etFiliere.getText().toString().trim();
         String matiere = etMatiere.getText().toString().trim();
-        filtre.add(annee);
-        filtre.add(filiere);
-        filtre.add(matiere);
+
         String type = etType.getText().toString().trim(); // .trim pour supprimer les espaces aux extremités
 
 
@@ -101,6 +99,10 @@ public class PublicationActivity extends AppCompatActivity {
         String datePublication =
                 new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
                         .format(new Date());
+
+        filtre.add(annee);
+        filtre.add(filiere);
+        filtre.add(matiere);
 
         Publication publication = new Publication();
 
