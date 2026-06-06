@@ -19,6 +19,7 @@
         <activity android:name=".FilterActivity" />
         <activity android:name=".RegisterActivity" />
         <activity android:name=".PublicationActivity" />
+        <activity android:name=".CategoryActivity" />
 
         <activity
             android:name=".MainActivity"
