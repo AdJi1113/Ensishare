@@ -1,10 +1,14 @@
 package fr.ensisa.ensishare;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.graphics.Color;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.TextView;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class AnnoncesActivity extends AppCompatActivity {
@@ -16,6 +20,9 @@ public class AnnoncesActivity extends AppCompatActivity {
     private View cardTutorat;
     private View cardRessource;
     private View cardStage;
+    private TextView filterOption;
+    private EditText searchAnnonces;
+    private ActivityResultLauncher<Intent> filter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,15 +33,42 @@ public class AnnoncesActivity extends AppCompatActivity {
         filterTutorat = findViewById(R.id.filterTutorat);
         filterRessources = findViewById(R.id.filterRessources);
         filterStages = findViewById(R.id.filterStages);
-
+        filterOption=findViewById(R.id.filterOption);
         cardTutorat = findViewById(R.id.cardTutorat);
         cardRessource = findViewById(R.id.cardRessource);
         cardStage = findViewById(R.id.cardStage);
+        searchAnnonces=findViewById(R.id.searchAnnonces);
 
         filterAll.setOnClickListener(v -> showCategory("all"));
         filterTutorat.setOnClickListener(v -> showCategory("tutorat"));
         filterRessources.setOnClickListener(v -> showCategory("ressources"));
         filterStages.setOnClickListener(v -> showCategory("stages"));
+
+        searchAnnonces.setText("bob");
+        filter= registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+
+                    if (result.getResultCode() == RESULT_OK &&
+                            result.getData() != null) {
+
+                        Intent data = result.getData();
+
+                        String year =
+                                data.getStringExtra("FILTER_YEAR");
+
+                        String filiere =
+                                data.getStringExtra("FILTER_FILIERE");
+                        //test pour afficher les filtres dans la barre de recherche
+                        searchAnnonces.setText(year+"/"+filiere);
+                        /* year et filiere revoient les résultats du filtre
+                        reste à implémenter le filtrage avec la récupération des publications*/
+                    }
+                });
+        filterOption.setOnClickListener(v -> {
+            Intent intent = new Intent(this, FilterActivity.class);
+            filter.launch(intent);
+        });
     }
 
     private void showCategory(String category) {
