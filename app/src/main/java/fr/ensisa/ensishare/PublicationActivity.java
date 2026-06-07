@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -37,9 +38,12 @@ public class PublicationActivity extends BaseNavigationActivity {
 
     private FirebaseFirestore db;
     private FirebaseAuth auth;
+    private TextView tvBack;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.partage_ressources);
@@ -59,6 +63,13 @@ public class PublicationActivity extends BaseNavigationActivity {
         btnPublier = findViewById(R.id.btnPublier);
 
         btnPublier.setOnClickListener(v -> publier());
+
+        tvBack = findViewById(R.id.tvBack);
+
+        if (tvBack != null) {
+            tvBack.setOnClickListener(v -> finish());
+        }
+
     }
 
     private void publier() {

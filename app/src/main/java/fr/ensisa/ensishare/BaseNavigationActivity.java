@@ -80,7 +80,7 @@ public abstract class BaseNavigationActivity extends AppCompatActivity {
                 openDestination(RechercheActivity.class)
         );
         root.findViewById(R.id.navPublier).setOnClickListener(v ->
-                openDestination(PublicationActivity.class)
+                openDestination(Tutorat_ressourcesActivity.class)
         );
         root.findViewById(R.id.navAide).setOnClickListener(v ->
                 openDestination(AideActivity.class)
