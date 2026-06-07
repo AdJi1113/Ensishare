@@ -23,7 +23,7 @@ import java.util.Locale;
 import java.util.Map;
 
 
-public class PublicationActivity extends AppCompatActivity {
+public class PublicationActivity extends BaseNavigationActivity {
 
     private EditText etTitre;
     private EditText etDescription;

@@ -8,4 +8,18 @@
     <color name="backgroundColor">#F8F9FA</color>
     <color name="textColorPrimary">#202124</color>
     <color name="textColorSecondary">#5F6368</color>
+    <color name="appBackground">#F4F3FF</color>
+    <color name="surfaceColor">#FFFFFF</color>
+    <color name="bottomNavBackground">#FFFFFF</color>
+    <color name="nav_item_color">#5B4FCF</color>
+    <color name="nav_item_color_inactive">#B0ACD4</color>
+    <color name="appBackgroundEnd">#ECEAFF</color>
+    <color name="surfaceVariant">#F8F7FF</color>
+    <color name="fieldBackground">#F8FAFC</color>
+    <color name="fieldStroke">#D6DCE5</color>
+    <color name="cardStroke">#E3DFF4</color>
+    <color name="accentText">#5B4FCF</color>
+    <color name="tipBackground">#F3E8FF</color>
+    <color name="tipText">#7E22CE</color>
+    <color name="readonlyText">#777287</color>
 </resources>

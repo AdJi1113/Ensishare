@@ -19,7 +19,7 @@ import com.google.firebase.firestore.SetOptions;
 import java.util.HashMap;
 import java.util.Map;
 
-public class EditProfileActivity extends AppCompatActivity {
+public class EditProfileActivity extends BaseNavigationActivity {
 
     private EditText etNom;
     private EditText etPrenom;

@@ -7,7 +7,7 @@ import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
-public class TutoratActivity extends AppCompatActivity {
+public class TutoratActivity extends BaseNavigationActivity {
 
     private TextView tvBack;
     private Button btnExprimerBesoin;

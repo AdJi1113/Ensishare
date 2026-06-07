@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="@drawable/background_img">
+    android:background="@drawable/bg_app_page">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -22,7 +22,7 @@
             android:fontFamily="sans-serif-medium"
             android:foreground="?android:attr/selectableItemBackground"
             android:text="‹  Précédent"
-            android:textColor="#6C63FF"
+            android:textColor="@color/accentText"
             android:textSize="18sp" />
 
         <LinearLayout
@@ -37,7 +37,7 @@
                 android:layout_height="70dp"
                 app:cardCornerRadius="35dp"
                 app:cardElevation="8dp"
-                app:cardBackgroundColor="#FFFFFF">
+                app:cardBackgroundColor="@color/surfaceColor">
 
                 <ImageView
                     android:layout_width="match_parent"
@@ -54,7 +54,7 @@
                 android:text="Partage de stage"
                 android:textSize="28sp"
                 android:textStyle="bold"
-                android:textColor="#2C3E50"
+                android:textColor="@color/textColorPrimary"
                 android:layout_marginTop="12dp" />
 
             <TextView
@@ -62,7 +62,7 @@
                 android:layout_height="wrap_content"
                 android:text="Soyez acteur de la réussite étudiante"
                 android:textSize="14sp"
-                android:textColor="#7F8C8D"
+                android:textColor="@color/textColorSecondary"
                 android:layout_marginTop="4dp" />
 
         </LinearLayout>
@@ -72,8 +72,8 @@
             android:layout_height="wrap_content"
             android:text="💡 Astuce : Précisez bien le domaine, la durée et le lieu du stage pour attirer les bonnes opportunités"
             android:textSize="12sp"
-            android:textColor="#A855F7"
-            android:background="#F3E8FF"
+            android:textColor="@color/tipText"
+            android:background="@color/tipBackground"
             android:padding="12dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="24dp"
@@ -84,7 +84,7 @@
             android:layout_height="wrap_content"
             app:cardCornerRadius="20dp"
             app:cardElevation="4dp"
-            app:cardBackgroundColor="#FFFFFF">
+            app:cardBackgroundColor="@color/surfaceColor">
 
             <LinearLayout
                 android:layout_width="match_parent"

@@ -6,8 +6,9 @@ import android.os.Bundle;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
-public class FilterActivity extends AppCompatActivity {
+public class FilterActivity extends BaseNavigationActivity {
 
     public static final String EXTRA_YEAR = "FILTER_YEAR";
     public static final String EXTRA_FILIERE = "FILTER_FILIERE";
@@ -69,7 +70,9 @@ public class FilterActivity extends AppCompatActivity {
             button.setBackgroundResource(
                     selected ? R.drawable.bg_filter_chip_selected : R.drawable.bg_filter_chip
             );
-            button.setTextColor(selected ? Color.WHITE : Color.parseColor("#5B4FCF"));
+            button.setTextColor(selected
+                    ? Color.WHITE
+                    : ContextCompat.getColor(this, R.color.accentText));
         }
     }
 

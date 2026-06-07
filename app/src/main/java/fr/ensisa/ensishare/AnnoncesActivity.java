@@ -10,8 +10,9 @@ import android.widget.TextView;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
-public class AnnoncesActivity extends AppCompatActivity {
+public class AnnoncesActivity extends BaseNavigationActivity {
 
     private TextView filterAll;
     private TextView filterTutorat;
@@ -84,6 +85,8 @@ public class AnnoncesActivity extends AppCompatActivity {
 
     private void updateFilterStyle(TextView filter, boolean selected) {
         filter.setBackgroundResource(selected ? R.drawable.bg_filter_option_selected : R.drawable.bg_filter_option);
-        filter.setTextColor(selected ? Color.WHITE : Color.parseColor("#5B4FCF"));
+        filter.setTextColor(selected
+                ? Color.WHITE
+                : ContextCompat.getColor(this, R.color.accentText));
     }
 }

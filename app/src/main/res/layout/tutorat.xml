@@ -5,14 +5,14 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="32dp"
-    android:background="@drawable/background_img">
+    android:background="@drawable/bg_app_page">
 
     <TextView
         android:id="@+id/tvBack"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="‹  Précédent"
-        android:textColor="#6C63FF"
+        android:textColor="@color/accentText"
         android:textSize="18sp"
         android:fontFamily="sans-serif-medium"
         android:layout_marginBottom="20dp"
@@ -34,7 +34,7 @@
             android:layout_marginBottom="24dp"
             app:cardCornerRadius="40dp"
             app:cardElevation="8dp"
-            app:cardBackgroundColor="#FFFFFF">
+            app:cardBackgroundColor="@color/surfaceColor">
 
             <ImageView
                 android:layout_width="match_parent"
@@ -51,7 +51,7 @@
             android:text="Tutorat"
             android:textSize="28sp"
             android:textStyle="bold"
-            android:textColor="#2C3E50"
+            android:textColor="@color/textColorPrimary"
             android:layout_marginBottom="16dp" />
 
         <TextView
@@ -60,7 +60,7 @@
             android:text="Comment pouvons-nous vous aider ?"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:textColor="#2C3E50"
+            android:textColor="@color/textColorPrimary"
             android:layout_marginBottom="48dp" />
 
         <Button

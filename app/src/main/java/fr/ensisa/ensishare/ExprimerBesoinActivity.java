@@ -5,7 +5,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import fr.ensisa.ensishare.R;
 
-public class ExprimerBesoinActivity extends AppCompatActivity {
+public class ExprimerBesoinActivity extends BaseNavigationActivity {
 
     private TextView tvBack;
 

@@ -39,7 +39,7 @@
             android:fontFamily="@font/manrope_regular"
             android:gravity="center"
             android:text="Partage, entraide et réussite étudiante"
-            android:textColor="#64748B"
+            android:textColor="@color/textColorSecondary"
             android:textSize="14sp" />
 
         <TextView
@@ -49,7 +49,7 @@
             android:fontFamily="@font/poppins_bold"
             android:gravity="center"
             android:text="Bienvenue"
-            android:textColor="#17152E"
+            android:textColor="@color/textColorPrimary"
             android:textSize="24sp" />
 
         <TextView
@@ -59,7 +59,7 @@
             android:fontFamily="@font/manrope_regular"
             android:gravity="center"
             android:text="Découvre les actualités ou rejoins la communauté EnsiShare."
-            android:textColor="#8780A5"
+            android:textColor="@color/textColorSecondary"
             android:textSize="13sp" />
 
         <com.google.android.material.card.MaterialCardView
@@ -70,7 +70,7 @@
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
-            app:cardBackgroundColor="#FFFFFF"
+            app:cardBackgroundColor="@color/surfaceColor"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
             app:strokeColor="#DDD8F2"
@@ -104,7 +104,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_bold"
                         android:text="Actualités"
-                        android:textColor="#17152E"
+                        android:textColor="@color/textColorPrimary"
                         android:textSize="17sp" />
 
                     <TextView
@@ -112,7 +112,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/manrope_regular"
                         android:text="Accessible sans compte"
-                        android:textColor="#8780A5"
+                        android:textColor="@color/textColorSecondary"
                         android:textSize="12sp" />
 
                 </LinearLayout>
@@ -181,3 +181,4 @@
     </LinearLayout>
 
 </ScrollView>
+

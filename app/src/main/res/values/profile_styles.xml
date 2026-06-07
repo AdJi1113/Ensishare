@@ -4,7 +4,7 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:fontFamily">@font/poppins_bold</item>
-        <item name="android:textColor">#17152E</item>
+        <item name="android:textColor">@color/textColorPrimary</item>
         <item name="android:textSize">13sp</item>
     </style>
 
@@ -18,7 +18,7 @@
         <item name="android:fontFamily">@font/manrope_semibold</item>
         <item name="android:paddingStart">14dp</item>
         <item name="android:paddingEnd">14dp</item>
-        <item name="android:textColor">#777287</item>
+        <item name="android:textColor">@color/readonlyText</item>
         <item name="android:textSize">14sp</item>
     </style>
 
@@ -30,8 +30,8 @@
         <item name="android:fontFamily">@font/manrope_regular</item>
         <item name="android:paddingStart">14dp</item>
         <item name="android:paddingEnd">14dp</item>
-        <item name="android:textColor">#17152E</item>
-        <item name="android:textColorHint">#AAA5C7</item>
+        <item name="android:textColor">@color/textColorPrimary</item>
+        <item name="android:textColorHint">@color/textColorSecondary</item>
         <item name="android:textSize">14sp</item>
     </style>
 </resources>

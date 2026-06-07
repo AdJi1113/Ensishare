@@ -14,7 +14,7 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.content.Intent;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends BaseNavigationActivity {
 
     private MaterialCardView cardActualites;
     private MaterialCardView cardAide;

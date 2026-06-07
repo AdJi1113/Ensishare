@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
+        android:name=".EnsiShareApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -14,20 +15,8 @@
 
         <activity android:name=".AideActivity" />
         <activity android:name=".ActualitesActivity" />
-        <activity android:name=".ConnectionActivity" />
-        <activity android:name=".CpbActivity" />
-        <activity android:name=".FilterActivity" />
-        <activity android:name=".RegisterActivity" />
-        <activity android:name=".PublicationActivity" />
-        <activity android:name=".CategoryActivity" />
-        <activity android:name=".ChangePasswordActivity" />
-
         <activity
-            android:name=".EditProfileActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ProfileActivity"
+            android:name=".ConnectionActivity"
             android:exported="true">
 
             <intent-filter>
@@ -36,6 +25,24 @@
             </intent-filter>
 
         </activity>
+        <activity android:name=".CpbActivity" />
+        <activity android:name=".FilterActivity" />
+        <activity android:name=".RechercheActivity" />
+        <activity android:name=".RegisterActivity" />
+        <activity android:name=".PublicationActivity" />
+        <activity android:name=".CategoryActivity" />
+        <activity android:name=".ChangePasswordActivity" />
+        <activity android:name=".TutoratActivity" />
+        <activity android:name=".ExprimerBesoinActivity" />
+        <activity android:name=".ProposerAideActivity" />
+
+        <activity
+            android:name=".EditProfileActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false" />
 
         <activity
             android:name=".WelcomeActivity"

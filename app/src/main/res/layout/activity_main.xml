@@ -6,7 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/background_img"
+    android:background="@drawable/bg_app_page"
     android:padding="24dp">
 
     <!-- ===== HEADER ===== -->
@@ -112,7 +112,7 @@
         android:layout_height="380dp"
         android:layout_marginTop="24dp"
         android:layout_marginBottom="24dp"
-        android:backgroundTint="#CCFFFFFF"
+        android:backgroundTint="@color/surfaceColor"
         app:cardCornerRadius="24dp"
         app:cardElevation="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -257,7 +257,7 @@
                             android:layout_marginTop="2dp"
                             android:fontFamily="@font/poppins_regular"
                             android:text="Tutorat, conseils et accompagnement"
-                            android:textColor="#6B7280"
+                            android:textColor="@color/textColorSecondary"
                             android:textSize="11sp" />
 
                     </LinearLayout>
@@ -332,7 +332,7 @@
                             android:layout_marginTop="2dp"
                             android:fontFamily="@font/poppins_regular"
                             android:text="Cours, documents et bons plans"
-                            android:textColor="#6B7280"
+                            android:textColor="@color/textColorSecondary"
                             android:textSize="11sp" />
 
                     </LinearLayout>

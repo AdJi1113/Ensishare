@@ -6,10 +6,11 @@ import android.os.Bundle;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import java.util.ArrayList;
 
-public class CategoryActivity extends AppCompatActivity {
+public class CategoryActivity extends BaseNavigationActivity {
 
     public static final String EXTRA_YEAR = "CATEGORY_YEAR";
     public static final String EXTRA_FILIERE = "CATEGORY_FILIERE";
@@ -72,7 +73,9 @@ public class CategoryActivity extends AppCompatActivity {
                         button.setBackgroundResource(
                                 !exists ? R.drawable.bg_filter_chip_selected : R.drawable.bg_filter_chip
                         );
-                        button.setTextColor(!exists ? Color.WHITE : Color.parseColor("#5B4FCF"));
+                        button.setTextColor(!exists
+                                ? Color.WHITE
+                                : ContextCompat.getColor(this, R.color.accentText));
                         if (!exists) {
                             selectedYear.add(button.getText().toString());
                         } else {
@@ -90,7 +93,7 @@ public class CategoryActivity extends AppCompatActivity {
                 button.setBackgroundResource(
                         R.drawable.bg_filter_chip
                 );
-                button.setTextColor( Color.parseColor("#5B4FCF"));
+                button.setTextColor(ContextCompat.getColor(this, R.color.accentText));
             }
         }
         if(x==1){
@@ -101,7 +104,9 @@ public class CategoryActivity extends AppCompatActivity {
                         button.setBackgroundResource(
                                 !exists ? R.drawable.bg_filter_chip_selected : R.drawable.bg_filter_chip
                         );
-                        button.setTextColor(!exists ? Color.WHITE : Color.parseColor("#5B4FCF"));
+                        button.setTextColor(!exists
+                                ? Color.WHITE
+                                : ContextCompat.getColor(this, R.color.accentText));
                         if(!exists){
                             selectedFiliere.add(button.getText().toString());
                         }

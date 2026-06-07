@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F3FF"
+    android:background="@color/appBackground"
     android:fillViewport="true"
     android:overScrollMode="never">
 
@@ -43,7 +43,7 @@
                         android:fontFamily="@font/poppins_bold"
                         android:gravity="center"
                         android:text="‹"
-                        android:textColor="#5B4FCF"
+                        android:textColor="@color/accentText"
                         android:textSize="28sp" />
 
                     <TextView
@@ -78,7 +78,7 @@
             android:layout_marginStart="16dp"
             android:layout_marginTop="-38dp"
             android:layout_marginEnd="16dp"
-            app:cardBackgroundColor="#FFFFFF"
+            app:cardBackgroundColor="@color/surfaceColor"
             app:cardCornerRadius="20dp"
             app:cardElevation="5dp">
 
@@ -113,7 +113,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_bold"
                         android:text="Étudiant EnsiShare"
-                        android:textColor="#17152E"
+                        android:textColor="@color/textColorPrimary"
                         android:textSize="15sp" />
 
                     <TextView
@@ -122,7 +122,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:fontFamily="@font/manrope_regular"
-                        android:textColor="#8780A5"
+                        android:textColor="@color/textColorSecondary"
                         android:textSize="11sp" />
 
                     <TextView
@@ -137,7 +137,7 @@
                         android:paddingEnd="10dp"
                         android:paddingBottom="3dp"
                         android:text="Filière • Année"
-                        android:textColor="#5B4FCF"
+                        android:textColor="@color/accentText"
                         android:textSize="10sp" />
 
                 </LinearLayout>
@@ -152,10 +152,10 @@
             android:layout_marginStart="16dp"
             android:layout_marginTop="14dp"
             android:layout_marginEnd="16dp"
-            app:cardBackgroundColor="#FFFFFF"
+            app:cardBackgroundColor="@color/surfaceColor"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
-            app:strokeColor="#E3DFF4"
+            app:strokeColor="@color/cardStroke"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -169,7 +169,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins_bold"
                     android:text="Informations personnelles"
-                    android:textColor="#17152E"
+                    android:textColor="@color/textColorPrimary"
                     android:textSize="14sp" />
 
                 <LinearLayout
@@ -226,14 +226,14 @@
                     android:layout_height="1dp"
                     android:layout_marginTop="17dp"
                     android:layout_marginBottom="15dp"
-                    android:background="#F0EDF8" />
+                    android:background="@color/cardStroke" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins_bold"
                     android:text="Scolarité"
-                    android:textColor="#17152E"
+                    android:textColor="@color/textColorPrimary"
                     android:textSize="14sp" />
 
                 <LinearLayout
@@ -318,7 +318,7 @@
             android:layout_marginEnd="16dp"
             android:clickable="true"
             android:focusable="true"
-            app:cardBackgroundColor="#FFFFFF"
+            app:cardBackgroundColor="@color/surfaceColor"
             app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
             app:strokeColor="#F2CCCC"
@@ -361,7 +361,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/manrope_regular"
                         android:text="Quitter la session en cours"
-                        android:textColor="#8780A5"
+                        android:textColor="@color/textColorSecondary"
                         android:textSize="10sp" />
 
                 </LinearLayout>
@@ -379,3 +379,4 @@
     </LinearLayout>
 
 </androidx.core.widget.NestedScrollView>
+

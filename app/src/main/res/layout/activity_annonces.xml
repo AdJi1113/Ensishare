@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F3FF"
+    android:background="@color/appBackground"
     android:orientation="vertical">
 
     <ScrollView
@@ -63,7 +63,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_bold"
                         android:text="Bob K"
-                        android:textColor="#17152E"
+                        android:textColor="@color/textColorPrimary"
                         android:textSize="16sp" />
 
                 </LinearLayout>
@@ -98,8 +98,8 @@
                     android:hint="Rechercher une annonce..."
                     android:inputType="text"
                     android:singleLine="true"
-                    android:textColor="#17152E"
-                    android:textColorHint="#B0ACD4"
+                    android:textColor="@color/textColorPrimary"
+                    android:textColorHint="@color/textColorSecondary"
                     android:textSize="13sp" />
 
             </LinearLayout>
@@ -129,7 +129,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_bold"
                         android:text="124"
-                        android:textColor="#5B4FCF"
+                        android:textColor="@color/accentText"
                         android:textSize="20sp" />
 
                     <TextView
@@ -161,7 +161,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_bold"
                         android:text="38"
-                        android:textColor="#5B4FCF"
+                        android:textColor="@color/accentText"
                         android:textSize="20sp" />
 
                     <TextView
@@ -192,7 +192,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_bold"
                         android:text="21"
-                        android:textColor="#5B4FCF"
+                        android:textColor="@color/accentText"
                         android:textSize="20sp" />
 
                     <TextView
@@ -221,7 +221,7 @@
                     android:layout_weight="1"
                     android:fontFamily="@font/poppins_bold"
                     android:text="Fil d'annonces"
-                    android:textColor="#17152E"
+                    android:textColor="@color/textColorPrimary"
                     android:textSize="15sp" />
 
                 <TextView
@@ -230,7 +230,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/manrope_semibold"
                     android:text="Filtrer"
-                    android:textColor="#5B4FCF"
+                    android:textColor="@color/accentText"
                     android:textSize="14sp" />
 
             </LinearLayout>
@@ -276,7 +276,7 @@
                         android:paddingStart="16dp"
                         android:paddingEnd="16dp"
                         android:text="Tutorat"
-                        android:textColor="#5B4FCF"
+                        android:textColor="@color/accentText"
                         android:textSize="11sp" />
 
                     <TextView
@@ -292,7 +292,7 @@
                         android:paddingStart="16dp"
                         android:paddingEnd="16dp"
                         android:text="Ressources"
-                        android:textColor="#5B4FCF"
+                        android:textColor="@color/accentText"
                         android:textSize="11sp" />
 
                     <TextView
@@ -307,7 +307,7 @@
                         android:paddingStart="16dp"
                         android:paddingEnd="16dp"
                         android:text="Stages"
-                        android:textColor="#5B4FCF"
+                        android:textColor="@color/accentText"
                         android:textSize="11sp" />
 
                 </LinearLayout>
@@ -319,10 +319,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:backgroundTint="#FFFFFF"
+                android:backgroundTint="@color/surfaceColor"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
-                app:strokeColor="#E3DFF4"
+                app:strokeColor="@color/cardStroke"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -359,7 +359,7 @@
                             android:layout_marginTop="8dp"
                             android:fontFamily="@font/poppins_bold"
                             android:text="Recherche aide en algorithmique"
-                            android:textColor="#17152E"
+                            android:textColor="@color/textColorPrimary"
                             android:textSize="14sp" />
 
                         <TextView
@@ -395,7 +395,7 @@
                                 android:layout_weight="1"
                                 android:fontFamily="@font/poppins_bold"
                                 android:text="Alice A.\nIl y a 2h"
-                                android:textColor="#17152E"
+                                android:textColor="@color/textColorPrimary"
                                 android:textSize="10sp" />
 
                         </LinearLayout>
@@ -411,10 +411,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:backgroundTint="#FFFFFF"
+                android:backgroundTint="@color/surfaceColor"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
-                app:strokeColor="#E3DFF4"
+                app:strokeColor="@color/cardStroke"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -451,7 +451,7 @@
                             android:layout_marginTop="8dp"
                             android:fontFamily="@font/poppins_bold"
                             android:text="Cours reseaux disponibles"
-                            android:textColor="#17152E"
+                            android:textColor="@color/textColorPrimary"
                             android:textSize="14sp" />
 
                         <TextView
@@ -487,7 +487,7 @@
                                 android:layout_weight="1"
                                 android:fontFamily="@font/poppins_bold"
                                 android:text="Lina K.\nIl y a 5h"
-                                android:textColor="#17152E"
+                                android:textColor="@color/textColorPrimary"
                                 android:textSize="10sp" />
 
 
@@ -504,10 +504,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:backgroundTint="#FFFFFF"
+                android:backgroundTint="@color/surfaceColor"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
-                app:strokeColor="#E3DFF4"
+                app:strokeColor="@color/cardStroke"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -544,7 +544,7 @@
                             android:layout_marginTop="8dp"
                             android:fontFamily="@font/poppins_bold"
                             android:text="Offre alternance dev mobile"
-                            android:textColor="#17152E"
+                            android:textColor="@color/textColorPrimary"
                             android:textSize="14sp" />
 
                         <TextView
@@ -580,7 +580,7 @@
                                 android:layout_weight="1"
                                 android:fontFamily="@font/poppins_bold"
                                 android:text="RH Partenaire\nHier"
-                                android:textColor="#17152E"
+                                android:textColor="@color/textColorPrimary"
                                 android:textSize="10sp" />
 
                             <ImageView
@@ -609,109 +609,5 @@
 
     </ScrollView>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="66dp"
-        android:background="#FFFFFF"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp">
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:src="@drawable/ic_home_line" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_bold"
-                android:text="Accueil"
-                android:textColor="#5B4FCF"
-                android:textSize="9sp" />
-
-            <View
-                android:layout_width="20dp"
-                android:layout_height="3dp"
-                android:layout_marginTop="2dp"
-                android:background="#5B4FCF" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:src="@drawable/ic_book_line" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_bold"
-                android:text="Ressources"
-                android:textColor="#C0BCE0"
-                android:textSize="9sp" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:src="@drawable/ic_school_line" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_bold"
-                android:text="Tutorat"
-                android:textColor="#C0BCE0"
-                android:textSize="9sp" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:src="@drawable/ic_profile_line" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_bold"
-                android:text="Profil"
-                android:textColor="#C0BCE0"
-                android:textSize="9sp" />
-
-        </LinearLayout>
-
-    </LinearLayout>
-
 </LinearLayout>
+

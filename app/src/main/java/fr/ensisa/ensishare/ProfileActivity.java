@@ -11,7 +11,9 @@ import android.widget.Toast;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
+import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -20,7 +22,7 @@ import com.google.firebase.firestore.SetOptions;
 import java.util.HashMap;
 import java.util.Map;
 
-public class ProfileActivity extends AppCompatActivity {
+public class ProfileActivity extends BaseNavigationActivity {
 
     private EditText etNom;
     private EditText etPrenom;
@@ -37,6 +39,7 @@ public class ProfileActivity extends AppCompatActivity {
     private TextView tvInitials;
     private TextView tabAnnonces;
     private TextView tabPublications;
+    private MaterialSwitch switchDarkMode;
 
     private FirebaseFirestore db;
     private FirebaseUser currentUser;
@@ -64,6 +67,7 @@ public class ProfileActivity extends AppCompatActivity {
         tvInitials = findViewById(R.id.tvProfileInitials);
         tabAnnonces = findViewById(R.id.tabProfileAnnonces);
         tabPublications = findViewById(R.id.tabProfilePublications);
+        switchDarkMode = findViewById(R.id.switchDarkMode);
 
         setupSpinner(spinnerFiliere, R.array.specialities_list);
         setupSpinner(spinnerYear, R.array.years_list);
@@ -77,6 +81,10 @@ public class ProfileActivity extends AppCompatActivity {
         );
         tabAnnonces.setOnClickListener(v -> showProfileContent(true));
         tabPublications.setOnClickListener(v -> showProfileContent(false));
+        switchDarkMode.setChecked(ThemeManager.isDarkModeEnabled(this));
+        switchDarkMode.setOnCheckedChangeListener((button, checked) ->
+                ThemeManager.setDarkMode(this, checked)
+        );
         loadProfile();
     }
 
@@ -202,7 +210,9 @@ public class ProfileActivity extends AppCompatActivity {
         tab.setBackgroundResource(
                 selected ? R.drawable.bg_filter_option_selected : R.drawable.bg_filter_option
         );
-        tab.setTextColor(selected ? Color.WHITE : Color.parseColor("#5B4FCF"));
+        tab.setTextColor(selected
+                ? Color.WHITE
+                : ContextCompat.getColor(this, R.color.accentText));
     }
 
     private void updateProfileHeader(String nom, String prenom, String filiere, String year) {

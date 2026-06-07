@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/appBackground"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/navigationContent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <LinearLayout
+        android:id="@+id/bottomNavContainer"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:background="@drawable/bg_bottom_nav"
+        android:elevation="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="5dp">
+
+        <LinearLayout
+            android:id="@+id/navAccueil"
+            style="@style/BottomNavItem">
+
+            <ImageView
+                android:id="@+id/iconAccueil"
+                style="@style/BottomNavIcon"
+                android:src="@drawable/ic_home" />
+
+            <TextView
+                android:id="@+id/labelAccueil"
+                style="@style/BottomNavLabel"
+                android:text="Accueil" />
+
+            <View
+                android:id="@+id/barAccueil"
+                style="@style/BottomNavBar" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navRessources"
+            style="@style/BottomNavItem">
+
+            <ImageView
+                android:id="@+id/iconRessourcesNav"
+                style="@style/BottomNavIcon"
+                android:src="@drawable/ic_resources" />
+
+            <TextView
+                android:id="@+id/labelRessourcesNav"
+                style="@style/BottomNavLabel"
+                android:text="Ressources" />
+
+            <View
+                android:id="@+id/barRessources"
+                style="@style/BottomNavBar" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navPublier"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_nav_publish"
+                android:contentDescription="Publier"
+                android:elevation="6dp"
+                android:padding="11dp"
+                android:src="@drawable/ic_plus" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_bold"
+                android:text="Publier"
+                android:textColor="@color/nav_item_color"
+                android:textSize="9sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navAide"
+            style="@style/BottomNavItem">
+
+            <ImageView
+                android:id="@+id/iconAideNav"
+                style="@style/BottomNavIcon"
+                android:src="@drawable/ic_help" />
+
+            <TextView
+                android:id="@+id/labelAideNav"
+                style="@style/BottomNavLabel"
+                android:text="Aide" />
+
+            <View
+                android:id="@+id/barAide"
+                style="@style/BottomNavBar" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navProfil"
+            style="@style/BottomNavItem">
+
+            <ImageView
+                android:id="@+id/iconProfil"
+                style="@style/BottomNavIcon"
+                android:src="@drawable/ic_profile" />
+
+            <TextView
+                android:id="@+id/labelProfil"
+                style="@style/BottomNavLabel"
+                android:text="Profil" />
+
+            <View
+                android:id="@+id/barProfil"
+                style="@style/BottomNavBar" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

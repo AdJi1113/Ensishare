@@ -8,6 +8,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -21,6 +22,7 @@ public class ConnectionActivity extends AppCompatActivity {
     FirebaseFirestore db = FirebaseFirestore.getInstance();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        getDelegate().setLocalNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_connection);
 
@@ -52,7 +54,10 @@ public class ConnectionActivity extends AppCompatActivity {
                             //si connexion réussie ramène sur la page principale d'annonce
                             if (task.isSuccessful()) {
                                 Log.d("AUTH", "Connecté");
-                                startActivity(new Intent(this, AnnoncesActivity.class));
+                                Intent intent = new Intent(this, AnnoncesActivity.class);
+                                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                                        | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                startActivity(intent);
 
                             }
                             //sinon vérifie si le compte existe si oui indique une erreur à l'entrée de mot de passe

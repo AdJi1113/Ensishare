@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F3FF"
+    android:background="@color/appBackground"
     android:fillViewport="true"
     android:overScrollMode="never">
 
@@ -42,7 +42,7 @@
                 android:layout_weight="1"
                 android:fontFamily="@font/poppins_bold"
                 android:text="Filtrer"
-                android:textColor="#17152E"
+                android:textColor="@color/textColorPrimary"
                 android:textSize="24sp" />
 
             <TextView
@@ -67,14 +67,14 @@
             android:layout_marginTop="8dp"
             android:fontFamily="@font/manrope_regular"
             android:text="Choisis une année et une filière pour affiner les annonces."
-            android:textColor="#8780A5"
+            android:textColor="@color/textColorSecondary"
             android:textSize="13sp" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
-            android:backgroundTint="#FFFFFF"
+            android:backgroundTint="@color/surfaceColor"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
             app:strokeColor="#E3DFF4"
@@ -91,7 +91,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins_bold"
                     android:text="Année"
-                    android:textColor="#17152E"
+                    android:textColor="@color/textColorPrimary"
                     android:textSize="17sp" />
 
                 <LinearLayout
@@ -160,7 +160,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:backgroundTint="#FFFFFF"
+            android:backgroundTint="@color/surfaceColor"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
             app:strokeColor="#E3DFF4"
@@ -177,7 +177,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins_bold"
                     android:text="Filière"
-                    android:textColor="#17152E"
+                    android:textColor="@color/textColorPrimary"
                     android:textSize="17sp" />
 
                 <LinearLayout
@@ -266,3 +266,4 @@
     </LinearLayout>
 
 </ScrollView>
+
