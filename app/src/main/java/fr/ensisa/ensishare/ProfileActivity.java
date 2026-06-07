@@ -72,6 +72,9 @@ public class ProfileActivity extends AppCompatActivity {
         findViewById(R.id.btnEditProfile).setOnClickListener(v ->
                 startActivity(new Intent(this, EditProfileActivity.class))
         );
+        findViewById(R.id.btnProfileChangePassword).setOnClickListener(v ->
+                startActivity(new Intent(this, ChangePasswordActivity.class))
+        );
         tabAnnonces.setOnClickListener(v -> showProfileContent(true));
         tabPublications.setOnClickListener(v -> showProfileContent(false));
         loadProfile();
