@@ -22,7 +22,11 @@
         <activity android:name=".CategoryActivity" />
 
         <activity
-            android:name=".MainActivity"
+            android:name=".EditProfileActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ProfileActivity"
             android:exported="true">
 
             <intent-filter>
@@ -31,6 +35,14 @@
             </intent-filter>
 
         </activity>
+
+        <activity
+            android:name=".WelcomeActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
 
         <activity
             android:name=".AnnoncesActivity"

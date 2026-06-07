@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ProfileLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/poppins_bold</item>
+        <item name="android:textColor">#17152E</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="ProfileReadOnlyField">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">54dp</item>
+        <item name="android:layout_marginTop">7dp</item>
+        <item name="android:background">@drawable/bg_readonly_field</item>
+        <item name="android:cursorVisible">false</item>
+        <item name="android:focusable">false</item>
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:textColor">#777287</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="ProfileEditableField">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">54dp</item>
+        <item name="android:layout_marginTop">7dp</item>
+        <item name="android:background">@drawable/edittext_bg</item>
+        <item name="android:fontFamily">@font/manrope_regular</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:textColor">#17152E</item>
+        <item name="android:textColorHint">#AAA5C7</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+</resources>

@@ -1,72 +1,234 @@
 package fr.ensisa.ensishare;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.graphics.Color;
+import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.Spinner;
+import android.widget.Toast;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
-/*
+import com.google.firebase.firestore.SetOptions;
+
+import java.util.HashMap;
+import java.util.Map;
+
 public class ProfileActivity extends AppCompatActivity {
 
     private EditText etNom;
     private EditText etPrenom;
     private EditText etEmail;
-    private EditText etAnnee;
-    private EditText etFiliere;
-    private EditText etTelephone;
+    private EditText etPhone;
+    private Spinner spinnerFiliere;
+    private Spinner spinnerYear;
+    private View btnSave;
+    private View editContainer;
+    private View annoncesContainer;
+    private View publicationsContainer;
+    private TextView tvName;
+    private TextView tvMeta;
+    private TextView tvInitials;
+    private TextView tabAnnonces;
+    private TextView tabPublications;
 
     private FirebaseFirestore db;
-    private FirebaseAuth auth;
+    private FirebaseUser currentUser;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_profile1);
+        setContentView(R.layout.activity_profile);
 
-        // Initialisation Firebase
         db = FirebaseFirestore.getInstance();
-        auth = FirebaseAuth.getInstance();
+        currentUser = FirebaseAuth.getInstance().getCurrentUser();
 
-        // Liaison avec les champs XML
-        etNom = findViewById(R.id.etNom);
-        etPrenom = findViewById(R.id.etPrenom);
-        etEmail = findViewById(R.id.etEmail);
-        etAnnee = findViewById(R.id.etAnnee);
-        etFiliere = findViewById(R.id.etFiliere);
-        etTelephone = findViewById(R.id.etTelephone);
+        etNom = findViewById(R.id.etProfileNom);
+        etPrenom = findViewById(R.id.etProfilePrenom);
+        etEmail = findViewById(R.id.etProfileEmail);
+        etPhone = findViewById(R.id.etProfilePhone);
+        spinnerFiliere = findViewById(R.id.spinnerProfileFiliere);
+        spinnerYear = findViewById(R.id.spinnerProfileYear);
+        btnSave = findViewById(R.id.btnSaveProfile);
+        editContainer = findViewById(R.id.profileEditContainer);
+        annoncesContainer = findViewById(R.id.profileAnnoncesContainer);
+        publicationsContainer = findViewById(R.id.profilePublicationsContainer);
+        tvName = findViewById(R.id.tvProfileName);
+        tvMeta = findViewById(R.id.tvProfileMeta);
+        tvInitials = findViewById(R.id.tvProfileInitials);
+        tabAnnonces = findViewById(R.id.tabProfileAnnonces);
+        tabPublications = findViewById(R.id.tabProfilePublications);
 
-        // Chargement des informations utilisateur
-        chargerProfil();
+        setupSpinner(spinnerFiliere, R.array.specialities_list);
+        setupSpinner(spinnerYear, R.array.years_list);
+
+        btnSave.setOnClickListener(v -> saveProfile());
+        findViewById(R.id.btnEditProfile).setOnClickListener(v ->
+                startActivity(new Intent(this, EditProfileActivity.class))
+        );
+        tabAnnonces.setOnClickListener(v -> showProfileContent(true));
+        tabPublications.setOnClickListener(v -> showProfileContent(false));
+        loadProfile();
     }
 
-    private void chargerProfil() {
+    private void setupSpinner(Spinner spinner, int arrayId) {
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
+                this,
+                arrayId,
+                R.layout.spinner_item
+        );
+        adapter.setDropDownViewResource(R.layout.spinner_dropdown_item);
+        spinner.setAdapter(adapter);
+    }
 
-        FirebaseUser user = auth.getCurrentUser();
-
-        if (user == null) {
+    private void loadProfile() {
+        if (currentUser == null || currentUser.getEmail() == null) {
+            Toast.makeText(this, "Utilisateur non connecté", Toast.LENGTH_SHORT).show();
+            btnSave.setEnabled(false);
             return;
         }
 
+        etEmail.setText(currentUser.getEmail());
+
         db.collection("users")
-                .document(user.getEmail())
+                .document(currentUser.getEmail())
                 .get()
-                .addOnSuccessListener(documentSnapshot -> {
-
-                    if (documentSnapshot.exists()) {
-
-                        etNom.setText(documentSnapshot.getString("1.Nom"));
-                        etPrenom.setText(documentSnapshot.getString("2.Prénom"));
-                        etEmail.setText(documentSnapshot.getString("3.mail"));
-                        etTelephone.setText(documentSnapshot.getString("4.Numéro de téléphone"));
-                        etAnnee.setText(documentSnapshot.getString("5.Année"));
-                        etFiliere.setText(documentSnapshot.getString("6.Filière"));
-
+                .addOnSuccessListener(document -> {
+                    if (!document.exists()) {
+                        return;
                     }
+
+                    etNom.setText(document.getString("1.Nom"));
+                    etPrenom.setText(document.getString("2.Prénom"));
+
+                    String storedEmail = document.getString("3.mail");
+                    if (storedEmail != null) {
+                        etEmail.setText(storedEmail);
+                    }
+
+                    etPhone.setText(document.getString("4.Numéro de téléphone"));
+
+                    String year = document.getString("5.Année");
+                    String filiere = firstValue(
+                            document.getString("6.Filière"),
+                            document.getString("4.Filière")
+                    );
+
+                    selectSpinnerValue(spinnerYear, year);
+                    selectSpinnerValue(spinnerFiliere, filiere);
+                    updateProfileHeader(
+                            document.getString("1.Nom"),
+                            document.getString("2.Prénom"),
+                            filiere,
+                            year
+                    );
+                })
+                .addOnFailureListener(error ->
+                        Toast.makeText(this, "Impossible de charger le profil", Toast.LENGTH_SHORT).show()
+                );
+    }
+
+    private void saveProfile() {
+        if (currentUser == null || currentUser.getEmail() == null) {
+            return;
+        }
+
+        Map<String, Object> updates = new HashMap<>();
+        updates.put("4.Numéro de téléphone", etPhone.getText().toString().trim());
+        updates.put("5.Année", spinnerYear.getSelectedItem().toString());
+        updates.put("6.Filière", spinnerFiliere.getSelectedItem().toString());
+
+        btnSave.setEnabled(false);
+        db.collection("users")
+                .document(currentUser.getEmail())
+                .set(updates, SetOptions.merge())
+                .addOnSuccessListener(unused -> {
+                    btnSave.setEnabled(true);
+                    editContainer.setVisibility(View.GONE);
+                    updateProfileHeader(
+                            etNom.getText().toString(),
+                            etPrenom.getText().toString(),
+                            spinnerFiliere.getSelectedItem().toString(),
+                            spinnerYear.getSelectedItem().toString()
+                    );
+                    Toast.makeText(this, "Profil mis à jour", Toast.LENGTH_SHORT).show();
+                })
+                .addOnFailureListener(error -> {
+                    btnSave.setEnabled(true);
+                    Toast.makeText(this, "Erreur pendant la mise à jour", Toast.LENGTH_SHORT).show();
                 });
     }
-}
 
-*/
+    private void selectSpinnerValue(Spinner spinner, String value) {
+        if (value == null) {
+            return;
+        }
+        for (int i = 0; i < spinner.getCount(); i++) {
+            if (value.equalsIgnoreCase(spinner.getItemAtPosition(i).toString())) {
+                spinner.setSelection(i);
+                return;
+            }
+        }
+    }
+
+    private String firstValue(String first, String second) {
+        return first != null ? first : second;
+    }
+
+    private void toggleEditForm() {
+        editContainer.setVisibility(
+                editContainer.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE
+        );
+    }
+
+    private void showProfileContent(boolean showAnnonces) {
+        annoncesContainer.setVisibility(showAnnonces ? View.VISIBLE : View.GONE);
+        publicationsContainer.setVisibility(showAnnonces ? View.GONE : View.VISIBLE);
+
+        styleTab(tabAnnonces, showAnnonces);
+        styleTab(tabPublications, !showAnnonces);
+    }
+
+    private void styleTab(TextView tab, boolean selected) {
+        tab.setBackgroundResource(
+                selected ? R.drawable.bg_filter_option_selected : R.drawable.bg_filter_option
+        );
+        tab.setTextColor(selected ? Color.WHITE : Color.parseColor("#5B4FCF"));
+    }
+
+    private void updateProfileHeader(String nom, String prenom, String filiere, String year) {
+        String safeNom = nom == null ? "" : nom.trim();
+        String safePrenom = prenom == null ? "" : prenom.trim();
+        String fullName = (safePrenom + " " + safeNom).trim();
+
+        tvName.setText(fullName.isEmpty() ? "Étudiant EnsiShare" : fullName);
+        tvMeta.setText(buildMeta(filiere, year));
+        tvInitials.setText(buildInitials(safeNom, safePrenom));
+    }
+
+    private String buildMeta(String filiere, String year) {
+        String safeFiliere = filiere == null ? "" : filiere.trim();
+        String safeYear = year == null ? "" : year.trim();
+        if (safeFiliere.isEmpty()) {
+            return safeYear.isEmpty() ? "Profil étudiant" : safeYear;
+        }
+        return safeYear.isEmpty() ? safeFiliere : safeFiliere + " • " + safeYear;
+    }
+
+    private String buildInitials(String nom, String prenom) {
+        StringBuilder initials = new StringBuilder();
+        if (!prenom.isEmpty()) {
+            initials.append(Character.toUpperCase(prenom.charAt(0)));
+        }
+        if (!nom.isEmpty()) {
+            initials.append(Character.toUpperCase(nom.charAt(0)));
+        }
+        return initials.length() == 0 ? "ES" : initials.toString();
+    }
+}
