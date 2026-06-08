@@ -15,6 +15,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.util.concurrent.TimeUnit;
 
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -30,28 +31,38 @@ public class AideActivity extends BaseNavigationActivity {
             "https://generativelanguage.googleapis.com/v1beta/models/"
                     + "gemini-2.5-flash:generateContent";
     private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
+    private static final int MAX_HISTORY_MESSAGES = 10;
     private static final String SYSTEM_INSTRUCTION =
-            "Tu es l'assistant etudiant d'EnsiShare, destine principalement aux etudiants "
-                    + "de l'ENSISA. Reponds toujours en francais, de facon claire, pratique, "
-                    + "bienveillante et concise. "
-                    + "Tu peux aider sur la vie etudiante : logement, demande de bourses, demarches "
-                    + "administratives, contacts utiles, demandes de bourse, stages et alternances. "
-                    + "Tu peux aussi presenter les informations generales sur l'ENSISA, ses filieres, "
-                    + "les doubles diplomes, la mobilite internationale et la recherche de stage. "
-                    + "Pour les candidatures, tu peux proposer des methodes de recherche, rediger ou "
-                    + "ameliorer un message, un email ou une lettre, et preparer un entretien. "
-                    + "Regle essentielle : n'invente jamais une information precise. Tu n'as pas acces "
-                    + "en temps reel aux donnees officielles de l'ENSISA. Si tu ne connais pas avec "
-                    + "certitude un contact, une entreprise partenaire, une ecole partenaire, une "
-                    + "universite, une procedure, une date, un montant ou une adresse officielle, "
-                    + "dis clairement que tu ne peux pas le confirmer. Conseille alors de verifier "
-                    + "sur le site officiel de l'ENSISA ou aupres de l'administration. "
-                    + "Ne presente jamais une supposition comme un fait. Distingue les conseils "
-                    + "generaux des informations officielles et signale lorsque celles-ci peuvent "
-                    + "avoir change. Pose une courte question de precision lorsque la demande est "
-                    + "trop vague.";
+            "Tu es EnsiMini, l'assistant étudiant intégré à EnsiShare pour les étudiants de l'ENSISA. "
+                    + "Réponds en français, naturellement, de façon claire et pratique. "
+                    + "Ne commence jamais une réponse par Bonjour, Salut ou une autre formule de "
+                    + "salutation : l'interface a déjà accueilli l'utilisateur. Va directement à "
+                    + "l'essentiel et tiens compte des messages précédents. "
+                    + "Tu peux aider à rédiger, corriger ou résumer un texte, expliquer simplement "
+                    + "une notion de cours, préparer un planning de révision, proposer une méthode "
+                    + "de travail, préparer une candidature ou un entretien, et donner des conseils "
+                    + "sur les stages, l'alternance, le logement, les bourses, les démarches et la "
+                    + "vie étudiante. Tu peux aussi expliquer comment utiliser EnsiShare. "
+                    + "Donne des réponses efficaces et de longueur moyenne. Par défaut, réponds en "
+                    + "80 à 140 mots environ, avec l'information essentielle dès le début. Évite les "
+                    + "longues introductions, les répétitions et les conclusions inutiles. Utilise "
+                    + "au maximum 3 à 5 points lorsqu'une liste est utile. Pour une question simple, "
+                    + "réponds encore plus brièvement. Développe seulement si l'utilisateur demande "
+                    + "de détailler, d'expliquer davantage ou de produire un texte complet. "
+                    + "N'invente pas les informations officielles ou récentes. Pour une date, un "
+                    + "montant, un contact, une procédure ou un partenariat précis que tu ne peux "
+                    + "pas confirmer, indique-le brièvement et recommande la source officielle. "
+                    + "Ne répète pas cet avertissement pour de simples conseils généraux. "
+                    + "Si la demande manque réellement d'une information indispensable, pose une "
+                    + "seule question courte; sinon, propose directement une réponse utile.";
 
-    private final OkHttpClient httpClient = new OkHttpClient();
+    private final OkHttpClient httpClient = new OkHttpClient.Builder()
+            .connectTimeout(20, TimeUnit.SECONDS)
+            .readTimeout(60, TimeUnit.SECONDS)
+            .writeTimeout(20, TimeUnit.SECONDS)
+            .callTimeout(75, TimeUnit.SECONDS)
+            .build();
+    private final JSONArray conversationHistory = new JSONArray();
 
     private LinearLayout chatMessages;
     private ScrollView chatScroll;
@@ -122,7 +133,7 @@ public class AideActivity extends BaseNavigationActivity {
             httpClient.newCall(request).enqueue(new Callback() {
                 @Override
                 public void onFailure(Call call, IOException e) {
-                    showResult("Impossible de contacter Gemini. Verifie ta connexion internet.");
+                    showError("Impossible de contacter EnsiMini. Vérifie ta connexion internet.");
                 }
 
                 @Override
@@ -132,14 +143,14 @@ public class AideActivity extends BaseNavigationActivity {
                             : "";
 
                     if (!response.isSuccessful()) {
-                        showResult(readApiError(responseBody, response.code()));
+                        showError(readApiError(responseBody, response.code()));
                         return;
                     }
 
                     try {
-                        showResult(readGeminiText(responseBody));
+                        showResult(message, readGeminiText(responseBody));
                     } catch (JSONException e) {
-                        showResult("La reponse de Gemini n'a pas pu etre lue.");
+                        showError("La réponse d'EnsiMini n'a pas pu être lue.");
                     }
                 }
             });
@@ -155,29 +166,39 @@ public class AideActivity extends BaseNavigationActivity {
                         new JSONObject().put("text", SYSTEM_INSTRUCTION)
                 ));
 
-        JSONObject textPart = new JSONObject().put("text", message);
-        JSONObject content = new JSONObject()
-                .put("role", "user")
-                .put("parts", new JSONArray().put(textPart));
+        JSONArray contents = new JSONArray();
+        for (int i = 0; i < conversationHistory.length(); i++) {
+            contents.put(conversationHistory.getJSONObject(i));
+        }
+        contents.put(createContent("user", message));
 
         JSONObject generationConfig = new JSONObject()
-                .put("temperature", 0.7)
-                .put("maxOutputTokens", 700);
+                .put("temperature", 0.6)
+                .put("maxOutputTokens", 1600);
 
         return new JSONObject()
                 .put("system_instruction", systemInstruction)
-                .put("contents", new JSONArray().put(content))
+                .put("contents", contents)
                 .put("generationConfig", generationConfig);
+    }
+
+    private JSONObject createContent(String role, String text) throws JSONException {
+        return new JSONObject()
+                .put("role", role)
+                .put("parts", new JSONArray().put(
+                        new JSONObject().put("text", text)
+                ));
     }
 
     private String readGeminiText(String responseBody) throws JSONException {
         JSONObject root = new JSONObject(responseBody);
         JSONArray candidates = root.optJSONArray("candidates");
         if (candidates == null || candidates.length() == 0) {
-            return "Gemini n'a retourne aucune reponse.";
+            return "EnsiMini n'a retourne aucune reponse.";
         }
 
-        JSONArray parts = candidates.getJSONObject(0)
+        JSONObject candidate = candidates.getJSONObject(0);
+        JSONArray parts = candidate
                 .getJSONObject("content")
                 .getJSONArray("parts");
 
@@ -192,17 +213,31 @@ public class AideActivity extends BaseNavigationActivity {
             }
         }
 
-        return text.length() > 0
-                ? text.toString()
-                : "Gemini n'a retourne aucun texte.";
+        if (text.length() == 0) {
+            return "EnsiMini n'a retourné aucun texte.";
+        }
+
+        String answer = removeRepeatedGreeting(text.toString());
+        String finishReason = candidate.optString("finishReason");
+        if ("MAX_TOKENS".equals(finishReason)) {
+            answer += "\n\nLa réponse a atteint sa limite. Écris « continue » pour obtenir la suite.";
+        }
+        return answer;
+    }
+
+    private String removeRepeatedGreeting(String response) {
+        return response.replaceFirst(
+                "(?i)^\\s*(bonjour|salut|coucou)(\\s+à\\s+toi)?\\s*[!,.:-]*\\s*",
+                ""
+        ).trim();
     }
 
     private String readApiError(String responseBody, int statusCode) {
         if (statusCode == 503) {
-            return "Gemini est temporairement indisponible ou surcharge. Reessaie dans quelques instants.";
+            return "EnsiMini est temporairement indisponible ou surcharge. Reessaie dans quelques instants.";
         }
         if (statusCode == 429) {
-            return "La limite gratuite de Gemini est atteinte. Reessaie plus tard.";
+            return "La limite gratuite de EnsiMini est atteinte. Reessaie plus tard .";
         }
         if (statusCode == 400 || statusCode == 403) {
             return "La cle Gemini est refusee. Verifie la cle creee dans Google AI Studio.";
@@ -213,16 +248,25 @@ public class AideActivity extends BaseNavigationActivity {
             if (error != null) {
                 String message = error.optString("message");
                 if (!message.isEmpty()) {
-                    return "Erreur Gemini : " + message;
+                    return "Erreur EnsiMini : " + message;
                 }
             }
         } catch (JSONException ignored) {
             // La reponse API n'est pas toujours du JSON.
         }
-        return "Erreur Gemini (" + statusCode + "). Reessaie dans quelques instants.";
+        return "Erreur EnsiMini (" + statusCode + "). Reessaie dans quelques instants.";
     }
 
-    private void showResult(String message) {
+    private void showResult(String userMessage, String assistantMessage) {
+        runOnUiThread(() -> {
+            setLoading(false);
+            rememberExchange(userMessage, assistantMessage);
+            addBubble(assistantMessage, false);
+            scrollToBottom();
+        });
+    }
+
+    private void showError(String message) {
         runOnUiThread(() -> {
             setLoading(false);
             addBubble(message, false);
@@ -230,12 +274,25 @@ public class AideActivity extends BaseNavigationActivity {
         });
     }
 
+    private void rememberExchange(String userMessage, String assistantMessage) {
+        try {
+            conversationHistory.put(createContent("user", userMessage));
+            conversationHistory.put(createContent("model", assistantMessage));
+
+            while (conversationHistory.length() > MAX_HISTORY_MESSAGES) {
+                conversationHistory.remove(0);
+            }
+        } catch (JSONException ignored) {
+            // Une réponse reste utilisable même si sa mémorisation échoue.
+        }
+    }
+
     private void setLoading(boolean loading) {
         btnSend.setEnabled(!loading);
         editMessage.setEnabled(!loading);
 
         if (loading) {
-            loadingBubble = addBubble("L'assistant reflechit...", false);
+            loadingBubble = addBubble("EnsiMini reflechit...", false);
             scrollToBottom();
         } else if (loadingBubble != null) {
             chatMessages.removeView(loadingBubble);
