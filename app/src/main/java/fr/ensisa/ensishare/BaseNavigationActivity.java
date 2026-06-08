@@ -103,7 +103,6 @@ public abstract class BaseNavigationActivity extends AppCompatActivity {
 
     private int getSelectedNavigationItem() {
         if (this instanceof RechercheActivity
-                || this instanceof CpbActivity
                 || this instanceof TutoratActivity) {
             return NAV_RESOURCES;
         }
