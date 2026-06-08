@@ -100,12 +100,12 @@
             <ImageView
                 android:id="@+id/iconAideNav"
                 style="@style/BottomNavIcon"
-                android:src="@drawable/ic_help" />
+                android:src="@drawable/ic_message_line" />
 
             <TextView
                 android:id="@+id/labelAideNav"
                 style="@style/BottomNavLabel"
-                android:text="Aide" />
+                android:text="Assistant" />
 
             <View
                 android:id="@+id/barAide"
