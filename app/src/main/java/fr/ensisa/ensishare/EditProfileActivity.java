@@ -13,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.SetOptions;
 
@@ -56,6 +57,10 @@ public class EditProfileActivity extends BaseNavigationActivity {
         tvInitials = findViewById(R.id.tvEditProfileInitials);
         btnSave = findViewById(R.id.btnSaveEditProfile);
 
+        makeReadOnly(etNom);
+        makeReadOnly(etPrenom);
+        makeReadOnly(etEmail);
+
         setupSpinner(spinnerFiliere, R.array.specialities_list);
         setupSpinner(spinnerYear, R.array.years_list);
 
@@ -74,6 +79,14 @@ public class EditProfileActivity extends BaseNavigationActivity {
         );
         adapter.setDropDownViewResource(R.layout.spinner_dropdown_item);
         spinner.setAdapter(adapter);
+    }
+
+    private void makeReadOnly(EditText field) {
+        field.setKeyListener(null);
+        field.setFocusable(false);
+        field.setClickable(false);
+        field.setLongClickable(false);
+        field.setCursorVisible(false);
     }
 
     private void loadProfile() {
@@ -96,11 +109,14 @@ public class EditProfileActivity extends BaseNavigationActivity {
 
                     String nom = document.getString("1.Nom");
                     String prenom = document.getString("2.Prénom");
-                    String phone = document.getString("4.Numéro de téléphone");
+                    String phone = firstValue(
+                            document.getString("6.Numéro de téléphone"),
+                            document.getString("4.Numéro de téléphone")
+                    );
                     String year = document.getString("5.Année");
                     String filiere = firstValue(
-                            document.getString("6.Filière"),
-                            document.getString("4.Filière")
+                            document.getString("4.Filière"),
+                            document.getString("6.Filière")
                     );
 
                     etNom.setText(nom);
@@ -125,9 +141,11 @@ public class EditProfileActivity extends BaseNavigationActivity {
         String year = spinnerYear.getSelectedItem().toString();
 
         Map<String, Object> updates = new HashMap<>();
-        updates.put("4.Numéro de téléphone", phone);
+        updates.put("4.Filière", filiere);
         updates.put("5.Année", year);
-        updates.put("6.Filière", filiere);
+        updates.put("6.Numéro de téléphone", phone);
+        updates.put("4.Numéro de téléphone", FieldValue.delete());
+        updates.put("6.Filière", FieldValue.delete());
 
         btnSave.setEnabled(false);
         db.collection("users")

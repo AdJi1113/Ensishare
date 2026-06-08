@@ -3,11 +3,11 @@ package fr.ensisa.ensishare;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
@@ -28,8 +28,6 @@ public class RegisterActivity extends AppCompatActivity {
     private FirebaseFirestore db;
     private FirebaseAuth auth;
 
-    private boolean specialityRequired = false;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         getDelegate().setLocalNightMode(AppCompatDelegate.MODE_NIGHT_NO);
@@ -49,26 +47,6 @@ public class RegisterActivity extends AppCompatActivity {
 
         setupSpinner(spinnerYear, R.array.years_list);
         setupSpinner(spinnerSpeciality, R.array.specialities_list);
-
-        spinnerYear.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                String year = spinnerYear.getSelectedItem().toString();
-
-                if (year.equals("1A") || year.equals("2A") || year.equals("3A")) {
-                    spinnerSpeciality.setEnabled(true);
-                    specialityRequired = true;
-                } else {
-                    spinnerSpeciality.setSelection(getSpecialityIndex("Aucun"));
-                    spinnerSpeciality.setEnabled(false);
-                    specialityRequired = false;
-                }
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-            }
-        });
 
         tvGoLogin.setOnClickListener(v -> {
             startActivity(new Intent(this, ConnectionActivity.class));
@@ -93,15 +71,6 @@ public class RegisterActivity extends AppCompatActivity {
         spinner.setAdapter(adapter);
     }
 
-    private int getSpecialityIndex(String value) {
-        for (int i = 0; i < spinnerSpeciality.getCount(); i++) {
-            if (spinnerSpeciality.getItemAtPosition(i).toString().equals(value)) {
-                return i;
-            }
-        }
-        return 0;
-    }
-
     private void registerUser() {
         String email = etEmail.getText().toString().trim();
         String fullName = etFullName.getText().toString().trim();
@@ -116,16 +85,36 @@ public class RegisterActivity extends AppCompatActivity {
         String firstName = names[0];
         String lastName = names.length > 1 ? names[1] : "";
 
-        String speciality = null;
-        if (specialityRequired) {
-            speciality = spinnerSpeciality.getSelectedItem().toString().trim();
-        }
+        String speciality = spinnerSpeciality.getSelectedItem().toString().trim();
 
         User user = new User();
-        user.create(year, speciality, email, firstName, lastName, password);
+        btnRegister.setEnabled(false);
+        user.create(
+                year,
+                speciality,
+                email,
+                firstName,
+                lastName,
+                password,
+                new User.CreateCallback() {
+                    @Override
+                    public void onSuccess() {
+                        auth.signOut();
+                        startActivity(new Intent(RegisterActivity.this, ConnectionActivity.class));
+                        finish();
+                    }
 
-        startActivity(new Intent(this, ConnectionActivity.class));
-        finish();
+                    @Override
+                    public void onError(Exception error) {
+                        btnRegister.setEnabled(true);
+                        Toast.makeText(
+                                RegisterActivity.this,
+                                "Impossible de créer le compte : " + error.getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                }
+        );
     }
 
     private boolean validateFields(String email, String fullName, String password) {

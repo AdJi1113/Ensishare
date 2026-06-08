@@ -22,4 +22,9 @@
     <color name="tipBackground">#F3E8FF</color>
     <color name="tipText">#7E22CE</color>
     <color name="readonlyText">#777287</color>
+    <color name="aiAvatarBackground">#EEEAFE</color>
+    <color name="aiDateBackground">#E9E6F5</color>
+    <color name="aiMutedText">#9993AA</color>
+    <color name="aiSendBackground">#5B4FCF</color>
+    <color name="aiSendStroke">#7469DD</color>
 </resources>

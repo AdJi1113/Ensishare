@@ -14,6 +14,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import androidx.core.content.ContextCompat;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -312,14 +314,21 @@ public class AideActivity extends BaseNavigationActivity {
         TextView bubble = new TextView(this);
         bubble.setText(userMessage ? message : formatAssistantText(message));
         bubble.setTextSize(14);
-        bubble.setTextColor(userMessage ? Color.WHITE : Color.parseColor("#202124"));
+        bubble.setTextColor(userMessage
+                ? Color.WHITE
+                : ContextCompat.getColor(this, R.color.textColorPrimary));
         bubble.setPadding(dp(15), dp(12), dp(15), dp(12));
 
         GradientDrawable background = new GradientDrawable();
-        background.setColor(userMessage ? Color.parseColor("#5B4FCF") : Color.WHITE);
+        background.setColor(userMessage
+                ? Color.parseColor("#5B4FCF")
+                : ContextCompat.getColor(this, R.color.surfaceVariant));
         background.setCornerRadius(dp(18));
         if (!userMessage) {
-            background.setStroke(dp(1), Color.parseColor("#E3DFF4"));
+            background.setStroke(
+                    dp(1),
+                    ContextCompat.getColor(this, R.color.cardStroke)
+            );
         }
         bubble.setBackground(background);
 

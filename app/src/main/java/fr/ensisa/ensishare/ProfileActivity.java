@@ -16,6 +16,8 @@ import androidx.core.content.ContextCompat;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.SetOptions;
 
@@ -80,6 +82,10 @@ public class ProfileActivity extends BaseNavigationActivity {
         switchDarkMode = findViewById(R.id.switchDarkMode);
         rvPublications = findViewById(R.id.rvPublications);
 
+        makeReadOnly(etNom);
+        makeReadOnly(etPrenom);
+        makeReadOnly(etEmail);
+
         publications = new ArrayList<>();
 
         publicationAdapter =
@@ -135,37 +141,91 @@ public class ProfileActivity extends BaseNavigationActivity {
                 .get()
                 .addOnSuccessListener(document -> {
                     if (!document.exists()) {
+                        loadProfileByEmailField(currentUser.getEmail());
                         return;
                     }
 
-                    etNom.setText(document.getString("1.Nom"));
-                    etPrenom.setText(document.getString("2.Prénom"));
-
-                    String storedEmail = document.getString("3.mail");
-                    if (storedEmail != null) {
-                        etEmail.setText(storedEmail);
-                    }
-
-                    etPhone.setText(document.getString("4.Numéro de téléphone"));
-
-                    String year = document.getString("5.Année");
-                    String filiere = firstValue(
-                            document.getString("6.Filière"),
-                            document.getString("4.Filière")
-                    );
-
-                    selectSpinnerValue(spinnerYear, year);
-                    selectSpinnerValue(spinnerFiliere, filiere);
-                    updateProfileHeader(
-                            document.getString("1.Nom"),
-                            document.getString("2.Prénom"),
-                            filiere,
-                            year
-                    );
+                    displayProfile(document);
                 })
                 .addOnFailureListener(error ->
                         Toast.makeText(this, "Impossible de charger le profil", Toast.LENGTH_SHORT).show()
                 );
+    }
+
+    private void makeReadOnly(EditText field) {
+        field.setKeyListener(null);
+        field.setFocusable(false);
+        field.setClickable(false);
+        field.setLongClickable(false);
+        field.setCursorVisible(false);
+    }
+
+    private void loadProfileByEmailField(String email) {
+        db.collection("users")
+                .whereEqualTo("3.mail", email)
+                .limit(1)
+                .get()
+                .addOnSuccessListener(result -> {
+                    if (result.isEmpty()) {
+                        Toast.makeText(
+                                this,
+                                "Profil introuvable dans la base de données",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                        return;
+                    }
+                    displayProfile(result.getDocuments().get(0));
+                })
+                .addOnFailureListener(error ->
+                        Toast.makeText(this, "Impossible de charger le profil", Toast.LENGTH_SHORT).show()
+                );
+    }
+
+    private void displayProfile(DocumentSnapshot document) {
+        String nom = firstValue(
+                document.getString("1.Nom"),
+                document.getString("Nom"),
+                document.getString("nom")
+        );
+        String prenom = firstValue(
+                document.getString("2.Prénom"),
+                document.getString("Prénom"),
+                document.getString("prenom")
+        );
+
+        etNom.setText(nom);
+        etPrenom.setText(prenom);
+
+        String storedEmail = firstValue(
+                document.getString("3.mail"),
+                document.getString("email"),
+                document.getString("mail")
+        );
+        if (storedEmail != null) {
+            etEmail.setText(storedEmail);
+        }
+
+        etPhone.setText(firstValue(
+                document.getString("6.Numéro de téléphone"),
+                document.getString("4.Numéro de téléphone"),
+                document.getString("telephone")
+        ));
+
+        String year = firstValue(
+                document.getString("5.Année"),
+                document.getString("4.Année"),
+                document.getString("annee")
+        );
+        String filiere = firstValue(
+                document.getString("4.Filière"),
+                document.getString("6.Filière"),
+                document.getString("5.Filière"),
+                document.getString("filiere")
+        );
+
+        selectSpinnerValue(spinnerYear, year);
+        selectSpinnerValue(spinnerFiliere, filiere);
+        updateProfileHeader(nom, prenom, filiere, year);
     }
 
     private void saveProfile() {
@@ -174,9 +234,11 @@ public class ProfileActivity extends BaseNavigationActivity {
         }
 
         Map<String, Object> updates = new HashMap<>();
-        updates.put("4.Numéro de téléphone", etPhone.getText().toString().trim());
+        updates.put("4.Filière", spinnerFiliere.getSelectedItem().toString());
         updates.put("5.Année", spinnerYear.getSelectedItem().toString());
-        updates.put("6.Filière", spinnerFiliere.getSelectedItem().toString());
+        updates.put("6.Numéro de téléphone", etPhone.getText().toString().trim());
+        updates.put("4.Numéro de téléphone", FieldValue.delete());
+        updates.put("6.Filière", FieldValue.delete());
 
         btnSave.setEnabled(false);
         db.collection("users")
@@ -211,8 +273,13 @@ public class ProfileActivity extends BaseNavigationActivity {
         }
     }
 
-    private String firstValue(String first, String second) {
-        return first != null ? first : second;
+    private String firstValue(String... values) {
+        for (String value : values) {
+            if (value != null && !value.trim().isEmpty()) {
+                return value;
+            }
+        }
+        return null;
     }
 
     private void toggleEditForm() {
