@@ -2,10 +2,8 @@ package fr.ensisa.ensishare;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
-import androidx.appcompat.app.AppCompatActivity;
 
 public class TutoratActivity extends BaseNavigationActivity {
 
@@ -22,16 +20,30 @@ public class TutoratActivity extends BaseNavigationActivity {
         btnExprimerBesoin = findViewById(R.id.btnExprimerBesoin);
         btnProposerAide = findViewById(R.id.btnProposerAide);
 
-        tvBack.setOnClickListener(v -> finish());
+        if (tvBack != null) {
+            tvBack.setOnClickListener(v -> finish());
+        }
 
-        btnExprimerBesoin.setOnClickListener(v -> {
-            Intent intent = new Intent(TutoratActivity.this, ExprimerBesoinActivity.class);
-            startActivity(intent);
-        });
+        if (btnExprimerBesoin != null) {
+            btnExprimerBesoin.setOnClickListener(v ->
+                    startActivity(
+                            new Intent(
+                                    TutoratActivity.this,
+                                    ExprimerBesoinActivity.class
+                            )
+                    )
+            );
+        }
 
-        btnProposerAide.setOnClickListener(v -> {
-            Intent intent = new Intent(TutoratActivity.this, ProposerAideActivity.class);
-            startActivity(intent);
-        });
+        if (btnProposerAide != null) {
+            btnProposerAide.setOnClickListener(v ->
+                    startActivity(
+                            new Intent(
+                                    TutoratActivity.this,
+                                    ProposerAideActivity.class
+                            )
+                    )
+            );
+        }
     }
 }
