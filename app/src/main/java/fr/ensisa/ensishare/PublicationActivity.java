@@ -1,44 +1,46 @@
 package fr.ensisa.ensishare;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.text.Layout;
 import android.text.TextUtils;
-import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 
-import fr.ensisa.ensishare.R;
-import fr.ensisa.ensishare.models.Publication;
+import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
-
-
+import fr.ensisa.ensishare.models.Publication;
 public class PublicationActivity extends BaseNavigationActivity {
-
     private EditText etTitre;
     private EditText etDescription;
     //private EditText etType;
-    private EditText etMatiere;
+    private TextView etMatiere;
     private EditText etAnnee;
-    private EditText etFiliere;
+    private TextInputLayout categorie;
     //evaluation et filtre à voir
 
     private Button btnPublier;
+    private Button btnCategory;
 
     private FirebaseFirestore db;
     private FirebaseAuth auth;
     private TextView tvBack;
+    private ActivityResultLauncher<Intent> filter;
+    private String categorySent = "";
 
 
     @Override
@@ -56,8 +58,9 @@ public class PublicationActivity extends BaseNavigationActivity {
 
         etTitre = findViewById(R.id.editTitre);
         etDescription = findViewById(R.id.editDescription);
-        etMatiere = findViewById(R.id.spinnerCategorie);
-        //etType = findViewById(R.id.eType); //ajouter bouton type
+        etMatiere = findViewById(R.id.spinnerDomaine);
+        btnCategory = findViewById(R.id.btnChoisirCategorie);
+        categorie = findViewById(R.id.Categorie);
 
 
         btnPublier = findViewById(R.id.btnPublier);
@@ -70,6 +73,50 @@ public class PublicationActivity extends BaseNavigationActivity {
             tvBack.setOnClickListener(v -> finish());
         }
 
+        filter = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+
+                    if (result.getResultCode() == RESULT_OK &&
+                            result.getData() != null) {
+
+                        Intent data = result.getData();
+
+                        ArrayList<String> year =
+                                data.getStringArrayListExtra("CATEGORY_YEAR");
+
+                        ArrayList<String> filiere =
+                                data.getStringArrayListExtra("CATEGORY_FILIERE");
+                        etMatiere.setHint("");
+                        if (year.isEmpty() && filiere.isEmpty()) {
+                            categorie.setHint("   Categorie *");
+                            year.add("");
+                            filiere.add("");
+
+                        } else if (year.isEmpty()) {
+                            categorie.setHint(null);
+                            etMatiere.setHint(" " + filiere.toString());
+                            year.add("none");
+
+                        } else if (filiere.isEmpty()) {
+                            categorie.setHint(null);
+                            etMatiere.setHint(" " + year.toString());
+                            filiere.add("none");
+
+                        } else {
+                            categorie.setHint(null);
+                            etMatiere.setHint(" " + year.toString() + filiere.toString());
+
+                        }
+                        categorySent = toString2(year) + "/" + toString2(filiere);
+
+                    }
+                });
+        btnCategory.setOnClickListener(v -> {
+            Intent intent = new Intent(this, CategoryActivity.class);
+            filter.launch(intent);
+        });
+
     }
 
     private void publier() {
@@ -77,7 +124,6 @@ public class PublicationActivity extends BaseNavigationActivity {
         //ce qu'on demande à l'utilisateur
         String titre = etTitre.getText().toString().trim();
         String description = etDescription.getText().toString().trim();
-        String matiere = etMatiere.getText().toString().trim();
         //String type = etType.getText().toString().trim(); // .trim pour supprimer les espaces aux extremités
 
 
@@ -128,7 +174,7 @@ public class PublicationActivity extends BaseNavigationActivity {
                     Map<String, Object> item = new HashMap<>();
                     item.put("1.Titre", titre);
                     item.put("2.Description", description);
-                    item.put("3.matiere", matiere);
+                    //item.put("3.matiere", matiere);
                     //item.put("4.Numéro de téléphone", phone); pas nécessaire
                     item.put("5.Année", annee);
                     item.put("4.Filière", filiere);
@@ -143,15 +189,15 @@ public class PublicationActivity extends BaseNavigationActivity {
                         .format(new Date());
 
 
-
         publication.setAuteurId(email);
         publication.setTitre(titre);
         publication.setDescription(description);
         publication.setDatePublication(datePublication);
         //publication.setEvaluation("5/5");
-        publication.setMatiere(matiere);
+        publication.setFiliere(categorySent.split("/")[1]);
+        publication.setAnnee(categorySent.split("/")[0]);
         publication.setStatus("en_attente");
-        //publication.setType(type);
+        publication.setType("Ressources");
 
 
         btnPublier.setEnabled(false);   // evite de cliquer plusieurs fois pendant le temps de chargement
@@ -188,13 +234,21 @@ public class PublicationActivity extends BaseNavigationActivity {
 
     private void viderChamps() {
 
+        etMatiere.setHint(null);
+        categorie.setHint("   Category *");
         etTitre.setText("");
         etDescription.setText("");
         //etType.setText("");
         etMatiere.setText("");
     }
 
-
+    private String toString2(ArrayList<String> self) {
+        String res = "";
+        for (String i : self) {
+            res += i + ";";
+        }
+        return res;
+    }
 }
 
 

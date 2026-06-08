@@ -226,7 +226,6 @@ public class AnnoncesActivity extends BaseNavigationActivity {
     private void filterActivation(String year, String filiere) {
 
 
-        publicationsFiltrees.clear();
         String year1=year.toLowerCase();
         String filiere1=filiere.toLowerCase();
 
@@ -276,9 +275,9 @@ public class AnnoncesActivity extends BaseNavigationActivity {
                 correspondRecherche =true;
             }
 
-            if (correspondRecherche) {
+            if (!correspondRecherche && publicationsFiltrees.contains(publication)) {
 
-                publicationsFiltrees.add(
+                publicationsFiltrees.remove(
                         publication
                 );
             }

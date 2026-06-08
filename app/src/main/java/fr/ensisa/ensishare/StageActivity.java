@@ -1,5 +1,7 @@
 package fr.ensisa.ensishare;
-
+//Même code que PublicationActivity  sauf type de publication
+// création de classe pour usage de fonction économié d'espace minime
+//Et plus de propreté
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Layout;
