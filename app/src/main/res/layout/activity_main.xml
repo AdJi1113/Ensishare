@@ -247,7 +247,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins_bold"
-                            android:text="Aide"
+                            android:text="Assistant IA"
                             android:textColor="@color/textColorPrimary"
                             android:textSize="18sp" />
 
@@ -256,7 +256,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:fontFamily="@font/poppins_regular"
-                            android:text="Tutorat, conseils et accompagnement"
+                            android:text="Etudes, demarches, ENSISA, stages et alternance"
                             android:textColor="@color/textColorSecondary"
                             android:textSize="11sp" />
 
