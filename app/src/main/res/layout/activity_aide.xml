@@ -53,7 +53,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/sora_bold"
-                    android:text="Assistant ENSISA"
+                    android:text="Assistant EnsiMini"
                     android:textColor="@color/textColorPrimary"
                     android:textSize="18sp" />
 

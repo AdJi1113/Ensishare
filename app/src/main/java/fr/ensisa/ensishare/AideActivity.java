@@ -3,6 +3,10 @@ package fr.ensisa.ensishare;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StyleSpan;
 import android.view.Gravity;
 import android.widget.EditText;
 import android.widget.ImageButton;
@@ -16,6 +20,8 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -32,6 +38,8 @@ public class AideActivity extends BaseNavigationActivity {
                     + "gemini-2.5-flash:generateContent";
     private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
     private static final int MAX_HISTORY_MESSAGES = 10;
+    private static final Pattern IMPORTANT_TEXT_PATTERN =
+            Pattern.compile("\\*\\*(.+?)\\*\\*");
     private static final String SYSTEM_INSTRUCTION =
             "Tu es EnsiMini, l'assistant étudiant intégré à EnsiShare pour les étudiants de l'ENSISA. "
                     + "Réponds en français, naturellement, de façon claire et pratique. "
@@ -302,7 +310,7 @@ public class AideActivity extends BaseNavigationActivity {
 
     private TextView addBubble(String message, boolean userMessage) {
         TextView bubble = new TextView(this);
-        bubble.setText(message);
+        bubble.setText(userMessage ? message : formatAssistantText(message));
         bubble.setTextSize(14);
         bubble.setTextColor(userMessage ? Color.WHITE : Color.parseColor("#202124"));
         bubble.setPadding(dp(15), dp(12), dp(15), dp(12));
@@ -330,6 +338,37 @@ public class AideActivity extends BaseNavigationActivity {
         chatMessages.addView(bubble);
         scrollToBottom();
         return bubble;
+    }
+
+    private CharSequence formatAssistantText(String message) {
+        SpannableStringBuilder formatted = new SpannableStringBuilder();
+        Matcher matcher = IMPORTANT_TEXT_PATTERN.matcher(message);
+        int lastEnd = 0;
+
+        while (matcher.find()) {
+            formatted.append(message, lastEnd, matcher.start());
+
+            int start = formatted.length();
+            formatted.append(matcher.group(1));
+            int end = formatted.length();
+
+            formatted.setSpan(
+                    new StyleSpan(android.graphics.Typeface.BOLD),
+                    start,
+                    end,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            );
+            formatted.setSpan(
+                    new RelativeSizeSpan(1.15f),
+                    start,
+                    end,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            );
+            lastEnd = matcher.end();
+        }
+
+        formatted.append(message, lastEnd, message.length());
+        return formatted;
     }
 
     private void scrollToBottom() {

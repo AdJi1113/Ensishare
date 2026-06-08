@@ -26,7 +26,6 @@ public abstract class BaseNavigationActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
-        ThemeManager.applySavedTheme(this);
         super.onCreate(savedInstanceState);
     }
 
@@ -97,8 +96,10 @@ public abstract class BaseNavigationActivity extends AppCompatActivity {
             return;
         }
         Intent intent = new Intent(this, destination);
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+                | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         startActivity(intent);
+        overridePendingTransition(0, 0);
     }
 
     private int getSelectedNavigationItem() {
@@ -106,7 +107,9 @@ public abstract class BaseNavigationActivity extends AppCompatActivity {
                 || this instanceof TutoratActivity) {
             return NAV_RESOURCES;
         }
-        if (this instanceof PublicationActivity || this instanceof CategoryActivity) {
+        if (this instanceof PublicationActivity
+                || this instanceof CategoryActivity
+                || this instanceof Tutorat_ressourcesActivity) {
             return NAV_PUBLISH;
         }
         if (this instanceof AideActivity
