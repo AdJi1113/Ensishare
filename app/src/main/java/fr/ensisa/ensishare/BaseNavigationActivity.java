@@ -73,10 +73,10 @@ public abstract class BaseNavigationActivity extends AppCompatActivity {
 
     private void setupBottomNavigation(View root) {
         root.findViewById(R.id.navAccueil).setOnClickListener(v ->
-                openDestination(AnnoncesActivity.class)
+                openDestination(ActualitesActivity.class)
         );
         root.findViewById(R.id.navRessources).setOnClickListener(v ->
-                openDestination(RechercheActivity.class)
+                openDestination(AnnoncesActivity.class)
         );
         root.findViewById(R.id.navPublier).setOnClickListener(v ->
                 openDestination(Tutorat_ressourcesActivity.class)
@@ -103,18 +103,14 @@ public abstract class BaseNavigationActivity extends AppCompatActivity {
     }
 
     private int getSelectedNavigationItem() {
-        if (this instanceof RechercheActivity
-                || this instanceof TutoratActivity) {
+        if (this instanceof AnnoncesActivity
+                || this instanceof FilterActivity) {
             return NAV_RESOURCES;
         }
-        if (this instanceof PublicationActivity
-                || this instanceof CategoryActivity
-                || this instanceof Tutorat_ressourcesActivity) {
-            return NAV_PUBLISH;
+        if (this instanceof ActualitesActivity) {
+            return NAV_HOME;
         }
-        if (this instanceof AideActivity
-                || this instanceof ExprimerBesoinActivity
-                || this instanceof ProposerAideActivity) {
+        if (this instanceof AideActivity) {
             return NAV_HELP;
         }
         if (this instanceof ProfileActivity
@@ -122,7 +118,7 @@ public abstract class BaseNavigationActivity extends AppCompatActivity {
                 || this instanceof ChangePasswordActivity) {
             return NAV_PROFILE;
         }
-        return NAV_HOME;
+        return NAV_PUBLISH;
     }
 
     private void updateSelectedItem(View root, int selectedItem) {
