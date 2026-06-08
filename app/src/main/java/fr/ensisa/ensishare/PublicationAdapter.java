@@ -57,6 +57,10 @@ public class PublicationAdapter
                 publication.getType()
         );
 
+        holder.tvDate.setText(
+                publication.getDatePublication()
+        );
+
         String categorie =
                 publication.getType();
 
@@ -101,6 +105,8 @@ public class PublicationAdapter
         TextView tvTitre;
         TextView tvDescription;
         TextView tvCategorie;
+
+        TextView tvDate;
         View colorBar;
 
         public ViewHolder(@NonNull View itemView) {
@@ -114,6 +120,9 @@ public class PublicationAdapter
 
             tvCategorie =
                     itemView.findViewById(R.id.tvCategorie);
+
+            tvDate =
+                    itemView.findViewById(R.id.tvDate);
 
             colorBar =
                     itemView.findViewById(R.id.colorBar);

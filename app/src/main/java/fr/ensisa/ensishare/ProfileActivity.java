@@ -19,8 +19,14 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.SetOptions;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.List;
+import fr.ensisa.ensishare.models.Publication;
 
 public class ProfileActivity extends BaseNavigationActivity {
 
@@ -43,6 +49,10 @@ public class ProfileActivity extends BaseNavigationActivity {
 
     private FirebaseFirestore db;
     private FirebaseUser currentUser;
+
+    private RecyclerView rvPublications;
+    private PublicationAdapter publicationAdapter;
+    private ArrayList<Publication> publications;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,6 +78,18 @@ public class ProfileActivity extends BaseNavigationActivity {
         tabAnnonces = findViewById(R.id.tabProfileAnnonces);
         tabPublications = findViewById(R.id.tabProfilePublications);
         switchDarkMode = findViewById(R.id.switchDarkMode);
+        rvPublications = findViewById(R.id.rvPublications);
+
+        publications = new ArrayList<>();
+
+        publicationAdapter =
+                new PublicationAdapter(publications);
+
+        rvPublications.setLayoutManager(
+                new LinearLayoutManager(this)
+        );
+        rvPublications.setNestedScrollingEnabled(false);
+        rvPublications.setAdapter(publicationAdapter);
 
         setupSpinner(spinnerFiliere, R.array.specialities_list);
         setupSpinner(spinnerYear, R.array.years_list);
@@ -86,6 +108,7 @@ public class ProfileActivity extends BaseNavigationActivity {
                 ThemeManager.setDarkMode(this, checked)
         );
         loadProfile();
+        loadMyPublications();
     }
 
     private void setupSpinner(Spinner spinner, int arrayId) {
@@ -243,5 +266,39 @@ public class ProfileActivity extends BaseNavigationActivity {
             initials.append(Character.toUpperCase(nom.charAt(0)));
         }
         return initials.length() == 0 ? "ES" : initials.toString();
+    }
+
+    private void loadMyPublications() {
+
+        if (currentUser == null) {
+            return;
+        }
+
+        String email = currentUser.getEmail();
+
+        db.collection("publications")
+                .whereEqualTo("auteurId", email)
+                .get()
+                .addOnSuccessListener(queryDocumentSnapshots -> {
+
+                    publications.clear();
+
+                    for (var doc : queryDocumentSnapshots) {
+
+                        Publication publication =
+                                doc.toObject(Publication.class);
+
+                        publications.add(publication);
+                    }
+
+                    publicationAdapter.notifyDataSetChanged();
+                })
+                .addOnFailureListener(e ->
+                        Toast.makeText(
+                                this,
+                                "Erreur chargement publications",
+                                Toast.LENGTH_SHORT
+                        ).show()
+                );
     }
 }

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -355,7 +356,7 @@
                 android:focusable="true"
                 android:fontFamily="@font/poppins_bold"
                 android:gravity="center"
-                android:text="Mes annonces"
+                android:text="Mes Publications"
                 android:textColor="@android:color/white"
                 android:textSize="12sp" />
 
@@ -371,7 +372,8 @@
                 android:gravity="center"
                 android:text="Mes publications"
                 android:textColor="@color/accentText"
-                android:textSize="12sp" />
+                android:textSize="12sp"
+                android:visibility="gone"/>
 
         </LinearLayout>
 
@@ -384,6 +386,7 @@
             android:layout_marginEnd="20dp"
             android:orientation="vertical">
 
+
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -393,6 +396,7 @@
                 app:strokeColor="@color/cardStroke"
                 app:strokeWidth="1dp">
 
+                <!--
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -426,6 +430,14 @@
                         android:textSize="12sp" />
 
                 </LinearLayout>
+                -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvPublications"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="12dp"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never"/>
 
             </com.google.android.material.card.MaterialCardView>
 
@@ -490,5 +502,5 @@
 
     </LinearLayout>
 
-</ScrollView>
+</androidx.core.widget.NestedScrollView>
 
