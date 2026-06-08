@@ -15,6 +15,7 @@ import java.util.ArrayList;
 
 import fr.ensisa.ensishare.models.Publication;
 
+
 public class RechercheActivity extends BaseNavigationActivity {
 
     private EditText etRecherche;
