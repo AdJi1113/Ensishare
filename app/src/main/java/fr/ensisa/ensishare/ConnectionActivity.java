@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 public class ConnectionActivity extends AppCompatActivity {
@@ -20,6 +21,7 @@ public class ConnectionActivity extends AppCompatActivity {
     private EditText etPassword;
 
     FirebaseFirestore db = FirebaseFirestore.getInstance();
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         getDelegate().setLocalNightMode(AppCompatDelegate.MODE_NIGHT_NO);
@@ -38,7 +40,7 @@ public class ConnectionActivity extends AppCompatActivity {
         etPassword=findViewById(R.id.etPassword);
 
         goRegister.setOnClickListener((v->{
-            startActivity((new Intent(this, RegisterActivity.class)));
+            startActivity((new Intent(this, AnnoncesActivity.class)));
         }));
 
         btnConnect.setOnClickListener(v -> {

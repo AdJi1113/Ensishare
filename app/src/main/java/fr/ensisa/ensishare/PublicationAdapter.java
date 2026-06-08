@@ -11,9 +11,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
 import fr.ensisa.ensishare.models.Publication;
+import android.graphics.Color;
 
 public class PublicationAdapter
-        extends RecyclerView.Adapter<PublicationAdapter.PublicationViewHolder> {
+        extends RecyclerView.Adapter<PublicationAdapter.ViewHolder> {
 
     private final ArrayList<Publication> publications;
 
@@ -23,7 +24,7 @@ public class PublicationAdapter
 
     @NonNull
     @Override
-    public PublicationViewHolder onCreateViewHolder(
+    public ViewHolder onCreateViewHolder(
             @NonNull ViewGroup parent,
             int viewType) {
 
@@ -34,12 +35,12 @@ public class PublicationAdapter
                         false
                 );
 
-        return new PublicationViewHolder(view);
+        return new ViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(
-            @NonNull PublicationViewHolder holder,
+            @NonNull ViewHolder holder,
             int position) {
 
         Publication publication = publications.get(position);
@@ -52,9 +53,41 @@ public class PublicationAdapter
                 publication.getDescription()
         );
 
-        holder.tvType.setText(
-                "Type : " + publication.getType()
+        holder.tvCategorie.setText(
+                publication.getType()
         );
+
+        String categorie =
+                publication.getType();
+
+        if(categorie == null) return;
+
+        switch (categorie.toLowerCase()) {
+
+            case "tutorat":
+
+                holder.colorBar.setBackgroundColor(
+                        Color.parseColor("#7F77DD")
+                );
+
+                break;
+
+            case "ressource":
+
+                holder.colorBar.setBackgroundColor(
+                        Color.parseColor("#378ADD")
+                );
+
+                break;
+
+            case "stage":
+
+                holder.colorBar.setBackgroundColor(
+                        Color.parseColor("#1D9E75")
+                );
+
+                break;
+        }
     }
 
     @Override
@@ -62,19 +95,28 @@ public class PublicationAdapter
         return publications.size();
     }
 
-    static class PublicationViewHolder
+    static class ViewHolder
             extends RecyclerView.ViewHolder {
 
         TextView tvTitre;
         TextView tvDescription;
-        TextView tvType;
+        TextView tvCategorie;
+        View colorBar;
 
-        public PublicationViewHolder(@NonNull View itemView) {
+        public ViewHolder(@NonNull View itemView) {
             super(itemView);
 
-            tvTitre = itemView.findViewById(R.id.tvTitre);
-            tvDescription = itemView.findViewById(R.id.tvDescription);
-            tvType = itemView.findViewById(R.id.tvType);
+            tvTitre =
+                    itemView.findViewById(R.id.tvTitre);
+
+            tvDescription =
+                    itemView.findViewById(R.id.tvDescription);
+
+            tvCategorie =
+                    itemView.findViewById(R.id.tvCategorie);
+
+            colorBar =
+                    itemView.findViewById(R.id.colorBar);
         }
     }
 }
