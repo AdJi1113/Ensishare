@@ -117,10 +117,7 @@ public class AnnoncesActivity extends BaseNavigationActivity {
 
                         String filiere =
                                 data.getStringExtra("FILTER_FILIERE");
-
-                        searchAnnonces.setText(
-                                year + "/" + filiere
-                        );
+                        filterActivation(year,filiere);
                     }
                 });
 
@@ -217,6 +214,69 @@ public class AnnoncesActivity extends BaseNavigationActivity {
 
             if (correspondRecherche
                     && correspondCategorie) {
+
+                publicationsFiltrees.add(
+                        publication
+                );
+            }
+        }
+
+        adapter.notifyDataSetChanged();
+    }
+    private void filterActivation(String year, String filiere) {
+
+
+        publicationsFiltrees.clear();
+        String year1=year.toLowerCase();
+        String filiere1=filiere.toLowerCase();
+
+        for (Publication publication : publications) {
+
+            boolean correspondRecherche = true;
+
+            String year_goal =
+                    publication.getAnnee();
+            if (year_goal==null){
+                year_goal="none";
+            }
+
+            String filiere_goal =
+                    publication.getFiliere();
+            if (filiere_goal==null){
+                filiere_goal="none";
+            }
+
+            if(!year1.equals(filiere1)){
+                if (year1.equals("toutes")) {
+                    correspondRecherche =
+                            (filiere_goal.toLowerCase()
+                                    .equals(filiere1))
+                    ;
+
+                }
+                else if(filiere1.equals("toutes")) {
+
+                    correspondRecherche =
+                            (year_goal.toLowerCase()
+                                    .equals(year1))
+                    ;
+                }
+                else{
+                    correspondRecherche =
+                            (year_goal.toLowerCase()
+                                    .equals(year1))
+                                    &&
+                                    (filiere_goal.toLowerCase()
+                                            .contains(filiere1));
+
+                }
+
+            }
+            else  {
+                correspondRecherche =true;
+            }
+
+            if (correspondRecherche) {
 
                 publicationsFiltrees.add(
                         publication
