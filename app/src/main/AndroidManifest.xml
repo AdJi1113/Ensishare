@@ -17,6 +17,7 @@
 
         <activity android:name=".AideActivity" />
         <activity android:name=".ActualitesActivity" />
+        <activity android:name=".StageActivity" />
         <activity
             android:name=".ConnectionActivity"
             android:exported="true">

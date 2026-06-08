@@ -53,7 +53,7 @@ public class Tutorat_ressourcesActivity extends BaseNavigationActivity {
                     startActivity(
                             new Intent(
                                     Tutorat_ressourcesActivity.this,
-                                    PublicationActivity.class
+                                    StageActivity.class
                             )
                     )
             );

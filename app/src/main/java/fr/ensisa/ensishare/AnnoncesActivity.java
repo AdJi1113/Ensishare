@@ -250,7 +250,7 @@ public class AnnoncesActivity extends BaseNavigationActivity {
                 if (year1.equals("toutes")) {
                     correspondRecherche =
                             (filiere_goal.toLowerCase()
-                                    .equals(filiere1))
+                                    .contains(filiere1))
                     ;
 
                 }
@@ -258,13 +258,13 @@ public class AnnoncesActivity extends BaseNavigationActivity {
 
                     correspondRecherche =
                             (year_goal.toLowerCase()
-                                    .equals(year1))
+                                    .contains(year1))
                     ;
                 }
                 else{
                     correspondRecherche =
                             (year_goal.toLowerCase()
-                                    .equals(year1))
+                                    .contains(year1))
                                     &&
                                     (filiere_goal.toLowerCase()
                                             .contains(filiere1));
