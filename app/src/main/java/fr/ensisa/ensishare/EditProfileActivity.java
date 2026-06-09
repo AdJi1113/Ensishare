@@ -45,9 +45,6 @@ public class EditProfileActivity extends BaseNavigationActivity {
         db = FirebaseFirestore.getInstance();
         currentUser = FirebaseAuth.getInstance().getCurrentUser();
 
-        etNom = findViewById(R.id.etEditProfileNom);
-        etPrenom = findViewById(R.id.etEditProfilePrenom);
-        etEmail = findViewById(R.id.etEditProfileEmail);
         etPhone = findViewById(R.id.etEditProfilePhone);
         spinnerFiliere = findViewById(R.id.spinnerEditProfileFiliere);
         spinnerYear = findViewById(R.id.spinnerEditProfileYear);
