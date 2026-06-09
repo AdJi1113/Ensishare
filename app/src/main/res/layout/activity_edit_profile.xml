@@ -268,6 +268,18 @@
                 android:textSize="14sp" />
 
         </LinearLayout>
+        <EditText
+            android:id="@+id/etEmail"
+            android:layout_width="0dp"
+            android:layout_height="0dp"/>
+        <EditText
+            android:id="@+id/etNom"
+            android:layout_width="0dp"
+            android:layout_height="0dp"/>
+        <EditText
+            android:id="@+id/etPrenom"
+            android:layout_width="0dp"
+            android:layout_height="0dp"/>
 
     </LinearLayout>
 

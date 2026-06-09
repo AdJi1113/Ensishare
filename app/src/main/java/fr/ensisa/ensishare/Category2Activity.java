@@ -18,8 +18,8 @@ public class Category2Activity extends BaseNavigationActivity {
 
     private TextView[] yearButtons;
     private TextView[] filiereButtons;
-    private String selectedYear ;
-    private String selectedFiliere ;
+    private String selectedYear="none";
+    private String selectedFiliere="none" ;
     private TextView etFiliereCategory;
 
     @Override
@@ -129,16 +129,16 @@ public class Category2Activity extends BaseNavigationActivity {
 
     private void resetFilters(int y) {
         if (y == 0 || y == 2) {
-            selectedYear = null;
+            selectedYear = "none";
             selectButton(yearButtons, yearButtons[0], 0);
         }
 
         if (y == 1 || y == 0) {
-            selectedFiliere = null;
+            selectedFiliere = "none";
             selectButton(filiereButtons, filiereButtons[0], 0);
         }
         if (y == 3) {
-            selectedFiliere = null;
+            selectedFiliere = "none";
             selectButton(filiereButtons, filiereButtons[0], 3);
         }
 

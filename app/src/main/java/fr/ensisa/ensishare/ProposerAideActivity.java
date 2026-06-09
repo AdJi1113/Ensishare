@@ -201,8 +201,8 @@ public class ProposerAideActivity extends BaseNavigationActivity {
                     item.put("5.Année", annee);
                     item.put("4.Filière", filiere);
 
-                    publication.setAnnee(annee);
-                    publication.setFiliere(filiere);
+                    publication.setAnnee(categorySent);
+                    publication.setFiliere(filierSent);
 
                 });
 

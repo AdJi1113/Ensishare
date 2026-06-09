@@ -53,6 +53,9 @@ public class EditProfileActivity extends BaseNavigationActivity {
         tvBadge = findViewById(R.id.tvEditProfileBadge);
         tvInitials = findViewById(R.id.tvEditProfileInitials);
         btnSave = findViewById(R.id.btnSaveEditProfile);
+        etNom=findViewById(R.id.etEmail);
+        etPrenom=findViewById(R.id.etNom);
+        etEmail=findViewById(R.id.etPrenom);
 
         makeReadOnly(etNom);
         makeReadOnly(etPrenom);
