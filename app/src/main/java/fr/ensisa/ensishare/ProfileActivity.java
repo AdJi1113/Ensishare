@@ -101,6 +101,8 @@ public class ProfileActivity extends BaseNavigationActivity {
         rvPublications.setNestedScrollingEnabled(false);
         rvPublications.setAdapter(publicationAdapter);
 
+        updateStats();
+
         publicationAdapter.setOnDeleteClickListener(publication -> {
 
             new androidx.appcompat.app.AlertDialog.Builder(this)
@@ -131,7 +133,7 @@ public class ProfileActivity extends BaseNavigationActivity {
                     .setNegativeButton("Annuler", null)
                     .show();
         });
-        
+
 
         setupSpinner(spinnerFiliere, R.array.specialities_list);
         setupSpinner(spinnerYear, R.array.years_list);
@@ -158,6 +160,7 @@ public class ProfileActivity extends BaseNavigationActivity {
         super.onResume();
         currentUser = FirebaseAuth.getInstance().getCurrentUser();
         loadProfile();
+        loadMyPublications();
         updateStats();
     }
 
