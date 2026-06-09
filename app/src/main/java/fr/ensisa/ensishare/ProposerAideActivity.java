@@ -75,7 +75,10 @@ public class ProposerAideActivity extends BaseNavigationActivity {
 
         btnPublier = findViewById(R.id.btnPublier);
 
-        btnPublier.setOnClickListener(v -> publier());
+        btnPublier.setOnClickListener(v -> {
+            publier();
+            startActivity(new Intent(this, AnnoncesActivity.class));
+        });
 
         tvBack = findViewById(R.id.tvBack);
         free=findViewById(R.id.radioGratuit);

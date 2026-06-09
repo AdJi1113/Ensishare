@@ -4,13 +4,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="@drawable/background_img">
+    android:background="@color/appBackground">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="24dp">
+
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -24,7 +25,7 @@
                 android:layout_height="70dp"
                 app:cardCornerRadius="35dp"
                 app:cardElevation="8dp"
-                app:cardBackgroundColor="#FFFFFF">
+                app:cardBackgroundColor="@color/surfaceColor">
 
                 <ImageView
                     android:layout_width="match_parent"
@@ -41,7 +42,7 @@
                 android:text="Actualités"
                 android:textSize="29sp"
                 android:textStyle="bold"
-                android:textColor="#2C3E50"
+                android:textColor="@color/textColorPrimary"
                 android:layout_marginTop="12dp" />
 
             <TextView
@@ -49,7 +50,7 @@
                 android:layout_height="wrap_content"
                 android:text="Les dernières infos de la vie étudiante"
                 android:textSize="15sp"
-                android:textColor="#7F8C8D"
+                android:textColor="@color/textColorSecondary"
                 android:layout_marginTop="4dp" />
 
         </LinearLayout>
@@ -60,23 +61,20 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="20dp"
             app:cardCornerRadius="16dp"
-            app:cardElevation="4dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?android:attr/selectableItemBackground">
+            app:cardElevation="4dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="#FFFFFF">
+                android:background="@color/surfaceColor">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="120dp"
                     android:orientation="vertical"
                     android:gravity="center"
-                    android:background="#F3E8FF">
+                    android:background="@color/actu1">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -105,7 +103,7 @@
                         android:text="🎉 Soirée d'intégration du BDE"
                         android:textSize="18sp"
                         android:textStyle="bold"
-                        android:textColor="#2C3E50"
+                        android:textColor="@color/textColorPrimary"
                         android:layout_marginTop="4dp" />
 
                     <TextView
@@ -113,11 +111,9 @@
                         android:layout_height="wrap_content"
                         android:text="Le BDE organise sa grande soirée d'intégration le 25 juin. Au programme : DJ, blind test, concours de déguisements et bien plus encore !"
                         android:textSize="14sp"
-                        android:textColor="#7F8C8D"
+                        android:textColor="@color/textColorSecondary"
                         android:layout_marginTop="8dp"
                         android:maxLines="3" />
-
-
 
                 </LinearLayout>
 
@@ -131,23 +127,20 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="20dp"
             app:cardCornerRadius="16dp"
-            app:cardElevation="4dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?android:attr/selectableItemBackground">
+            app:cardElevation="4dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="#FFFFFF">
+                android:background="@color/surfaceColor">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="120dp"
                     android:orientation="vertical"
                     android:gravity="center"
-                    android:background="#E8F0FE">
+                    android:background="@color/actu2">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -176,7 +169,7 @@
                         android:text="📚 Nouveaux horaires de la BU"
                         android:textSize="18sp"
                         android:textStyle="bold"
-                        android:textColor="#2C3E50"
+                        android:textColor="@color/textColorPrimary"
                         android:layout_marginTop="4dp" />
 
                     <TextView
@@ -184,7 +177,7 @@
                         android:layout_height="wrap_content"
                         android:text="La bibliothèque universitaire sera désormais ouverte jusqu'à 20h en semaine et le samedi de 10h à 18h. Parfait pour les révisions !"
                         android:textSize="14sp"
-                        android:textColor="#7F8C8D"
+                        android:textColor="@color/textColorSecondary"
                         android:layout_marginTop="8dp"
                         android:maxLines="3" />
 
@@ -200,23 +193,20 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="20dp"
             app:cardCornerRadius="16dp"
-            app:cardElevation="4dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?android:attr/selectableItemBackground">
+            app:cardElevation="4dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="#FFFFFF">
+                android:background="@color/surfaceColor">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="120dp"
                     android:orientation="vertical"
                     android:gravity="center"
-                    android:background="#E8F5E9">
+                    android:background="@color/actu3">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -245,7 +235,7 @@
                         android:text="⚽ Tournoi inter-filières"
                         android:textSize="18sp"
                         android:textStyle="bold"
-                        android:textColor="#2C3E50"
+                        android:textColor="@color/textColorPrimary"
                         android:layout_marginTop="4dp" />
 
                     <TextView
@@ -253,10 +243,9 @@
                         android:layout_height="wrap_content"
                         android:text="Inscrivez votre équipe avant le 20 juin ! Tournoi de football et volley-ball organisé par le SUAPS. Lots à gagner !"
                         android:textSize="14sp"
-                        android:textColor="#7F8C8D"
+                        android:textColor="@color/textColorSecondary"
                         android:layout_marginTop="8dp"
                         android:maxLines="3" />
-
 
                 </LinearLayout>
 

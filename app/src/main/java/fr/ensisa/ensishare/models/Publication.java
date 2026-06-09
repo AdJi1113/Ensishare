@@ -16,6 +16,7 @@ public class Publication {
     private String datePublication;
 
     private String status;    // en_attente, valide, refuse
+    private String documentId;
 
     public Publication() {
         // Obligatoire Firestore
@@ -78,6 +79,8 @@ public class Publication {
         return status;
     }
 
+    public String getDocumentId() { return documentId; }
+
     // SETTERS
 
     public void setId(String id) {
@@ -118,5 +121,8 @@ public class Publication {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+    public void setDocumentId(String documentId) {
+        this.documentId = documentId;
     }
 }

@@ -1,5 +1,6 @@
 package fr.ensisa.ensishare;
 
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,7 +12,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
 import fr.ensisa.ensishare.models.Publication;
-import android.graphics.Color;
 
 public class PublicationAdapter
         extends RecyclerView.Adapter<PublicationAdapter.ViewHolder> {
@@ -105,11 +105,11 @@ public class PublicationAdapter
         TextView tvTitre;
         TextView tvDescription;
         TextView tvCategorie;
-
         TextView tvDate;
         View colorBar;
 
         public ViewHolder(@NonNull View itemView) {
+
             super(itemView);
 
             tvTitre =
