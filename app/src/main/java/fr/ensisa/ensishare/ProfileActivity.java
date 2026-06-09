@@ -107,6 +107,7 @@ public class ProfileActivity extends BaseNavigationActivity {
         findViewById(R.id.btnProfileChangePassword).setOnClickListener(v ->
                 startActivity(new Intent(this, ChangePasswordActivity.class))
         );
+        findViewById(R.id.btnProfileLogout).setOnClickListener(v -> logout());
         tabAnnonces.setOnClickListener(v -> showProfileContent(true));
         tabPublications.setOnClickListener(v -> showProfileContent(false));
         switchDarkMode.setChecked(ThemeManager.isDarkModeEnabled(this));
@@ -164,6 +165,13 @@ public class ProfileActivity extends BaseNavigationActivity {
         field.setClickable(false);
         field.setLongClickable(false);
         field.setCursorVisible(false);
+    }
+
+    private void logout() {
+        FirebaseAuth.getInstance().signOut();
+        Intent intent = new Intent(this, WelcomeActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
     }
 
     private void loadProfileByEmailField(String email) {

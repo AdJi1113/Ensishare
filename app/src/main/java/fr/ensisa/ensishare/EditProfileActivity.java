@@ -1,6 +1,5 @@
 package fr.ensisa.ensishare;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -67,8 +66,6 @@ public class EditProfileActivity extends BaseNavigationActivity {
 
         findViewById(R.id.btnCloseEditProfile).setOnClickListener(v -> finish());
         btnSave.setOnClickListener(v -> saveProfile());
-        findViewById(R.id.btnLogoutProfile).setOnClickListener(v -> logout());
-
     }
 
     @Override
@@ -230,13 +227,6 @@ public class EditProfileActivity extends BaseNavigationActivity {
                     btnSave.setEnabled(true);
                     Toast.makeText(this, "Erreur pendant la mise à jour", Toast.LENGTH_SHORT).show();
                 });
-    }
-
-    private void logout() {
-        FirebaseAuth.getInstance().signOut();
-        Intent intent = new Intent(this, WelcomeActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
     }
 
     private void updateHeader(String nom, String prenom, String filiere, String year) {
