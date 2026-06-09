@@ -85,19 +85,31 @@
 
 
                 <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/Categorie"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="  Année d'étude *"
+                    android:layout_height="60dp"
+                    android:hint="  Catégorie *"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    android:layout_marginBottom="16dp">
+                    android:layout_marginBottom="8dp">
 
                     <AutoCompleteTextView
-                        android:id="@+id/spinnerAnnee"
+                        android:id="@+id/spinnerDomaine"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="55dp"
                         android:inputType="none" />
 
                 </com.google.android.material.textfield.TextInputLayout>
+
+                <Button
+                    android:id="@+id/btnChoisirCategorie"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:text="Choisir une catégorie"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/bg_btn_categorie"
+                    android:layout_marginBottom="16dp" />
 
 
                 <com.google.android.material.textfield.TextInputLayout

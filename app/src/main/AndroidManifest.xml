@@ -27,6 +27,7 @@
         <activity android:name=".RechercheActivity" />
         <activity android:name=".RegisterActivity" />
         <activity android:name=".PublicationActivity" />
+        <activity android:name=".Category2Activity" />
         <activity android:name=".CategoryActivity" />
         <activity android:name=".ChangePasswordActivity" />
         <activity android:name=".TutoratActivity" />

@@ -1,146 +1,247 @@
 package fr.ensisa.ensishare;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.widget.AutoCompleteTextView;
+import android.text.Layout;
+import android.text.TextUtils;
 import android.widget.Button;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
+import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.google.android.material.textfield.TextInputEditText;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+
+import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
-
+import fr.ensisa.ensishare.models.Publication;
 public class ProposerAideActivity extends BaseNavigationActivity {
-
-    private AutoCompleteTextView spinnerAnnee;
-    private AutoCompleteTextView spinnerFiliere;
-
-    private TextInputEditText editMatieres;
-    private TextInputEditText editTitre;
-    private TextInputEditText editParcours;
-
-    private RadioGroup radioGroupeTarif;
-    private RadioGroup radioGroupeModalite;
+    private EditText etTitre;
+    private EditText etDescription;
+    //private EditText etType;
+    private TextView etMatiere;
+    private EditText etAnnee;
+    private TextInputLayout categorie;
+    //evaluation et filtre à voir
 
     private Button btnPublier;
+    private Button btnCategory;
+
+    private FirebaseFirestore db;
+    private FirebaseAuth auth;
     private TextView tvBack;
+    private ActivityResultLauncher<Intent> filter;
+    private String categorySent = "";
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
+
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.proposer_aide);
+        setContentView(R.layout.partage_ressources);
 
-        spinnerAnnee = findViewById(R.id.spinnerAnnee);
-        spinnerFiliere = findViewById(R.id.spinnerFiliere);
+        db = FirebaseFirestore.getInstance();
+        auth = FirebaseAuth.getInstance();
 
-        editMatieres = findViewById(R.id.editMatieres);
-        editTitre = findViewById(R.id.editTitre);
-        editParcours = findViewById(R.id.editParcours);
 
-        radioGroupeTarif = findViewById(R.id.radioGroupeTarif);
-        radioGroupeModalite = findViewById(R.id.radioGroupeModalite);
+        //recupere l'id de chaque element dans le xml
+
+        etTitre = findViewById(R.id.editTitre);
+        etDescription = findViewById(R.id.editDescription);
+        etMatiere = findViewById(R.id.spinnerDomaine);
+        btnCategory = findViewById(R.id.btnChoisirCategorie);
+        categorie = findViewById(R.id.Categorie);
+
 
         btnPublier = findViewById(R.id.btnPublier);
+
+        btnPublier.setOnClickListener(v -> publier());
+
         tvBack = findViewById(R.id.tvBack);
 
         if (tvBack != null) {
             tvBack.setOnClickListener(v -> finish());
         }
 
-        btnPublier.setOnClickListener(v -> publierAnnonce());
+        filter = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+
+                    if (result.getResultCode() == RESULT_OK &&
+                            result.getData() != null) {
+
+                        Intent data = result.getData();
+
+                        String year=
+                                data.getStringExtra("CATEGORY_YEAR");
+
+                        String filiere =
+                                data.getStringExtra("CATEGORY_FILIERE");
+                        etMatiere.setHint("");
+                        if (year==null && filiere==null) {
+                            categorie.setHint("   Categorie *");
+                            year=null;
+                            filiere=null;
+
+                        } else if (year==null) {
+                            categorie.setHint(null);
+                            etMatiere.setHint(" " + filiere.toString());
+
+
+                        } else if (filiere==null) {
+                            categorie.setHint(null);
+                            etMatiere.setHint(" " + year.toString());
+
+                        } else {
+                            categorie.setHint(null);
+                            etMatiere.setHint(" " + year.toString() +"/"+ filiere.toString());
+
+                        }
+                        categorySent = year + "/" +filiere;
+
+                    }
+                });
+        btnCategory.setOnClickListener(v -> {
+            Intent intent = new Intent(this, Category2Activity.class);
+            filter.launch(intent);
+        });
+
     }
 
-    private void publierAnnonce() {
+    private void publier() {
 
-        String annee = spinnerAnnee.getText().toString().trim();
-        String filiere = spinnerFiliere.getText().toString().trim();
-        String matieres = editMatieres.getText().toString().trim();
-        String titre = editTitre.getText().toString().trim();
-        String parcours = editParcours.getText().toString().trim();
+        //ce qu'on demande à l'utilisateur
+        String titre = etTitre.getText().toString().trim();
+        String description = etDescription.getText().toString().trim();
+        //String type = etType.getText().toString().trim(); // .trim pour supprimer les espaces aux extremités
 
-        if (titre.isEmpty()) {
-            Toast.makeText(this,
-                    "Veuillez saisir un titre",
-                    Toast.LENGTH_SHORT).show();
+
+        if (TextUtils.isEmpty(titre)) {
+            etTitre.setError("Veuillez saisir un titre");
+            etTitre.requestFocus();
             return;
         }
 
-        if (matieres.isEmpty()) {
-            Toast.makeText(this,
-                    "Veuillez saisir les matières",
-                    Toast.LENGTH_SHORT).show();
+
+        if (TextUtils.isEmpty(description)) {
+            etDescription.setError("Veuillez saisir une description");
+            etDescription.requestFocus();
             return;
         }
 
-        if (parcours.isEmpty()) {
-            Toast.makeText(this,
-                    "Veuillez saisir votre parcours",
-                    Toast.LENGTH_SHORT).show();
+
+
+        /*if (TextUtils.isEmpty(type)) {
+            etType.setError("Veuillez saisir un type");
+            etType.requestFocus();
             return;
+        }*/
+
+        Publication publication = new Publication();
+
+        String auteurId = "";
+        String email = "prenom.nom@uha.fr";
+
+        if (auth.getCurrentUser() != null) {
+            email = auth.getCurrentUser().getEmail();
         }
 
-        String tarif = "";
-        int tarifId = radioGroupeTarif.getCheckedRadioButtonId();
 
-        if (tarifId != -1) {
-            RadioButton radioTarif = findViewById(tarifId);
-            tarif = radioTarif.getText().toString();
-        }
+        assert email != null;
+        db.collection("users")
+                .document(email)
+                .get()
+                .addOnSuccessListener(document -> {
 
-        String modalite = "";
-        int modaliteId = radioGroupeModalite.getCheckedRadioButtonId();
+                    //prend donnees de firebase sur l'utilisateur
+                    String annee =
+                            document.getString("5.Année");
 
-        if (modaliteId != -1) {
-            RadioButton radioModalite = findViewById(modaliteId);
-            modalite = radioModalite.getText().toString();
-        }
+                    String filiere =
+                            document.getString("4.Filière");
 
-        FirebaseFirestore db = FirebaseFirestore.getInstance();
+                    Map<String, Object> item = new HashMap<>();
+                    item.put("1.Titre", titre);
+                    item.put("2.Description", description);
+                    //item.put("3.matiere", matiere);
+                    //item.put("4.Numéro de téléphone", phone); pas nécessaire
+                    item.put("5.Année", annee);
+                    item.put("4.Filière", filiere);
 
-        Map<String, Object> annonce = new HashMap<>();
+                    publication.setAnnee(annee);
+                    publication.setFiliere(filiere);
 
-        annonce.put("1.Année", annee);
-        annonce.put("2.Filière", filiere);
-        annonce.put("3.Matières", matieres);
-        annonce.put("4.Titre", titre);
-        annonce.put("5.Parcours", parcours);
-        annonce.put("6.Tarif", tarif);
-        annonce.put("7.Modalité", modalite);
+                });
 
-        if (FirebaseAuth.getInstance().getCurrentUser() != null) {
-            annonce.put(
-                    "8.Auteur",
-                    FirebaseAuth.getInstance()
-                            .getCurrentUser()
-                            .getEmail()
-            );
-        }
+        String datePublication =
+                new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+                        .format(new Date());
 
-        db.collection("aides")
-                .add(annonce)
+
+        publication.setAuteurId(email);
+        publication.setTitre(titre);
+        publication.setDescription(description);
+        publication.setDatePublication(datePublication);
+        //publication.setEvaluation("5/5");
+        publication.setFiliere(categorySent.split("/")[1]);
+        publication.setAnnee(categorySent.split("/")[0]);
+        publication.setStatus("en_attente");
+        publication.setType("Tutorat");
+
+
+        btnPublier.setEnabled(false);   // evite de cliquer plusieurs fois pendant le temps de chargement
+
+        //affichage sur firebase avec titre - email. le replace gère les espaces et caractères spéciaux
+        String publicationId = titre.replace(" ", "_") + "-" + email;
+
+        db.collection("publications")
+                .document(publicationId)
+                .set(publication)
                 .addOnSuccessListener(documentReference -> {
-
+                    // en cas de succes de l'ajout
                     Toast.makeText(
-                            ProposerAideActivity.this,
-                            "Annonce publiée avec succès",
-                            Toast.LENGTH_SHORT
+                            this,
+                            "Publication ajoutée avec succès",
+                            Toast.LENGTH_LONG
                     ).show();
 
-                    finish();
+                    viderChamps();
+
+                    btnPublier.setEnabled(true);
                 })
                 .addOnFailureListener(e -> {
-
+                    // en cas d'echec de l'ajout
                     Toast.makeText(
-                            ProposerAideActivity.this,
+                            this,
                             "Erreur : " + e.getMessage(),
                             Toast.LENGTH_LONG
                     ).show();
 
+                    btnPublier.setEnabled(true);
                 });
     }
+
+    private void viderChamps() {
+
+        etMatiere.setHint(null);
+        categorie.setHint("   Category *");
+        etTitre.setText("");
+        etDescription.setText("");
+        //etType.setText("");
+        etMatiere.setText("");
+    }
+
+
 }
+
+
