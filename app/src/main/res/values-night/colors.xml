@@ -7,6 +7,7 @@
     <color name="secondaryColor">#49C7DA</color>
     <color name="backgroundColor">#12111F</color>
     <color name="textColorPrimary">#F6F4FF</color>
+    <color name="aiResponseText">#F3F1FA</color>
     <color name="textColorSecondary">#B8B3D6</color>
     <color name="appBackground">#12111F</color>
     <color name="surfaceColor">#1A1830</color>
