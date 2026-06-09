@@ -33,7 +33,6 @@ public class MainActivity extends BaseNavigationActivity {
         cardActualites = findViewById(R.id.cardActualites);
         cardAide = findViewById(R.id.cardAide);
         cardRessources = findViewById(R.id.btnRessourcesContainer);
-        btnConnexion = findViewById(R.id.btnConnexion);
 
         cardAide.setOnClickListener(v -> {
             startActivity(new Intent(this, AideActivity.class));

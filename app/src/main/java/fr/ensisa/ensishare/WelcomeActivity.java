@@ -15,7 +15,7 @@ public class WelcomeActivity extends AppCompatActivity {
         super.onStart();
 
         if (FirebaseAuth.getInstance().getCurrentUser() != null) {
-            startActivity(new Intent(this, MainActivity.class));
+            startActivity(new Intent(this, AnnoncesActivity.class));
             finish();
         }
     }
