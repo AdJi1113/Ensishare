@@ -13,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.SetOptions;
@@ -68,6 +69,12 @@ public class EditProfileActivity extends BaseNavigationActivity {
         btnSave.setOnClickListener(v -> saveProfile());
         findViewById(R.id.btnLogoutProfile).setOnClickListener(v -> logout());
 
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        currentUser = FirebaseAuth.getInstance().getCurrentUser();
         loadProfile();
     }
 
@@ -104,31 +111,88 @@ public class EditProfileActivity extends BaseNavigationActivity {
                 .get()
                 .addOnSuccessListener(document -> {
                     if (!document.exists()) {
+                        loadProfileByEmailField(currentUser.getEmail());
                         return;
                     }
 
-                    String nom = document.getString("1.Nom");
-                    String prenom = document.getString("2.Prénom");
-                    String phone = firstValue(
-                            document.getString("6.Numéro de téléphone"),
-                            document.getString("4.Numéro de téléphone")
-                    );
-                    String year = document.getString("5.Année");
-                    String filiere = firstValue(
-                            document.getString("4.Filière"),
-                            document.getString("6.Filière")
-                    );
-
-                    etNom.setText(nom);
-                    etPrenom.setText(prenom);
-                    etPhone.setText(phone);
-                    selectSpinnerValue(spinnerFiliere, filiere);
-                    selectSpinnerValue(spinnerYear, year);
-                    updateHeader(nom, prenom, filiere, year);
+                    displayProfile(document);
                 })
                 .addOnFailureListener(error ->
                         Toast.makeText(this, "Impossible de charger le profil", Toast.LENGTH_SHORT).show()
                 );
+    }
+
+    private void loadProfileByEmailField(String email) {
+        db.collection("users")
+                .whereEqualTo("3.mail", email)
+                .limit(1)
+                .get()
+                .addOnSuccessListener(result -> {
+                    if (result.isEmpty()) {
+                        Toast.makeText(
+                                this,
+                                "Profil introuvable dans la base de données",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                        return;
+                    }
+                    displayProfile(result.getDocuments().get(0));
+                })
+                .addOnFailureListener(error ->
+                        Toast.makeText(this, "Impossible de charger le profil", Toast.LENGTH_SHORT).show()
+                );
+    }
+
+    private void displayProfile(DocumentSnapshot document) {
+        String nom = FirestoreProfileValues.read(
+                document,
+                "1.Nom",
+                "Nom",
+                "nom"
+        );
+        String prenom = FirestoreProfileValues.read(
+                document,
+                "2.Prénom",
+                "2.Prenom",
+                "Prénom",
+                "Prenom",
+                "prenom"
+        );
+        String email = firstValue(
+                FirestoreProfileValues.read(document, "3.mail", "email", "mail"),
+                currentUser != null ? currentUser.getEmail() : null
+        );
+        String phone = FirestoreProfileValues.read(
+                document,
+                "6.Numéro de téléphone",
+                "6.Numero de telephone",
+                "4.Numéro de téléphone",
+                "telephone"
+        );
+        String year = FirestoreProfileValues.read(
+                document,
+                "5.Année",
+                "5.Annee",
+                "4.Année",
+                "annee"
+        );
+        String filiere = FirestoreProfileValues.read(
+                document,
+                "4.Filière",
+                "4.Filiere",
+                "6.Filière",
+                "5.Filière",
+                "filiere"
+        );
+
+        etNom.setText(nom);
+        etPrenom.setText(prenom);
+        etEmail.setText(email);
+        tvEmail.setText(email);
+        etPhone.setText(phone);
+        selectSpinnerValue(spinnerFiliere, filiere);
+        selectSpinnerValue(spinnerYear, year);
+        updateHeader(nom, prenom, filiere, year);
     }
 
     private void saveProfile() {
@@ -217,7 +281,12 @@ public class EditProfileActivity extends BaseNavigationActivity {
         }
     }
 
-    private String firstValue(String first, String second) {
-        return first != null ? first : second;
+    private String firstValue(String... values) {
+        for (String value : values) {
+            if (value != null && !value.trim().isEmpty()) {
+                return value;
+            }
+        }
+        return null;
     }
 }

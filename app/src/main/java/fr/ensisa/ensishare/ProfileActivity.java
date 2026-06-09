@@ -113,8 +113,14 @@ public class ProfileActivity extends BaseNavigationActivity {
         switchDarkMode.setOnCheckedChangeListener((button, checked) ->
                 ThemeManager.setDarkMode(this, checked)
         );
-        loadProfile();
         loadMyPublications();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        loadProfile();
     }
 
     private void setupSpinner(Spinner spinner, int arrayId) {
@@ -182,45 +188,51 @@ public class ProfileActivity extends BaseNavigationActivity {
     }
 
     private void displayProfile(DocumentSnapshot document) {
-        String nom = firstValue(
-                document.getString("1.Nom"),
-                document.getString("Nom"),
-                document.getString("nom")
+        String nom = FirestoreProfileValues.read(
+                document,
+                "1.Nom",
+                "Nom",
+                "nom"
         );
-        String prenom = firstValue(
-                document.getString("2.Prénom"),
-                document.getString("Prénom"),
-                document.getString("prenom")
+        String prenom = FirestoreProfileValues.read(
+                document,
+                "2.Prénom",
+                "2.Prenom",
+                "Prénom",
+                "Prenom",
+                "prenom"
         );
 
         etNom.setText(nom);
         etPrenom.setText(prenom);
 
-        String storedEmail = firstValue(
-                document.getString("3.mail"),
-                document.getString("email"),
-                document.getString("mail")
-        );
+        String storedEmail = FirestoreProfileValues.read(document, "3.mail", "email", "mail");
         if (storedEmail != null) {
             etEmail.setText(storedEmail);
         }
 
-        etPhone.setText(firstValue(
-                document.getString("6.Numéro de téléphone"),
-                document.getString("4.Numéro de téléphone"),
-                document.getString("telephone")
+        etPhone.setText(FirestoreProfileValues.read(
+                document,
+                "6.Numéro de téléphone",
+                "6.Numero de telephone",
+                "4.Numéro de téléphone",
+                "telephone"
         ));
 
-        String year = firstValue(
-                document.getString("5.Année"),
-                document.getString("4.Année"),
-                document.getString("annee")
+        String year = FirestoreProfileValues.read(
+                document,
+                "5.Année",
+                "5.Annee",
+                "4.Année",
+                "annee"
         );
-        String filiere = firstValue(
-                document.getString("4.Filière"),
-                document.getString("6.Filière"),
-                document.getString("5.Filière"),
-                document.getString("filiere")
+        String filiere = FirestoreProfileValues.read(
+                document,
+                "4.Filière",
+                "4.Filiere",
+                "6.Filière",
+                "5.Filière",
+                "filiere"
         );
 
         selectSpinnerValue(spinnerYear, year);

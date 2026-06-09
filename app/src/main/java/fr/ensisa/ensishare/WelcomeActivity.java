@@ -6,31 +6,12 @@ import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 
-import com.google.firebase.auth.FirebaseAuth;
-
 public class WelcomeActivity extends AppCompatActivity {
-
-    //vérifie si l'utilisateur est déjà connecté pour ne pas redemander connexion
-    @Override
-    protected void onStart() {
-        super.onStart();
-
-        if (FirebaseAuth.getInstance().getCurrentUser() != null) {
-            startActivity(new Intent(this, MainActivity.class));
-            finish();
-        }
-    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         getDelegate().setLocalNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         super.onCreate(savedInstanceState);
-
-        if (FirebaseAuth.getInstance().getCurrentUser() != null) {
-            startActivity(new Intent(this, AnnoncesActivity.class));
-            finish();
-            return;
-        }
 
         setContentView(R.layout.activity_welcome);
 

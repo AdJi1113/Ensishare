@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -35,16 +35,17 @@
 
                     <TextView
                         android:id="@+id/btnCloseEditProfile"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
+                        android:layout_width="42dp"
+                        android:layout_height="42dp"
                         android:background="@drawable/bg_icon_button"
                         android:clickable="true"
                         android:focusable="true"
                         android:fontFamily="@font/poppins_bold"
                         android:gravity="center"
+                        android:includeFontPadding="false"
                         android:text="‹"
                         android:textColor="@color/accentText"
-                        android:textSize="28sp" />
+                        android:textSize="32sp" />
 
                     <TextView
                         android:layout_width="0dp"

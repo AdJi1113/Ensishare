@@ -14,6 +14,8 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
@@ -28,6 +30,8 @@ public class AnnoncesActivity extends BaseNavigationActivity {
     private TextView filterRessources;
     private TextView filterStages;
     private TextView filterOption;
+    private TextView tvUserName;
+    private TextView tvUserInitials;
 
     private EditText searchAnnonces;
 
@@ -54,6 +58,8 @@ public class AnnoncesActivity extends BaseNavigationActivity {
         filterRessources = findViewById(R.id.filterRessources);
         filterStages = findViewById(R.id.filterStages);
         filterOption = findViewById(R.id.filterOption);
+        tvUserName = findViewById(R.id.tvAnnoncesTitle);
+        tvUserInitials = findViewById(R.id.tvAnnoncesInitials);
 
         searchAnnonces = findViewById(R.id.searchAnnonces);
 
@@ -133,6 +139,74 @@ public class AnnoncesActivity extends BaseNavigationActivity {
         });
 
         chargerPublications();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        chargerUtilisateur();
+    }
+
+    private void chargerUtilisateur() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null || user.getEmail() == null) {
+            return;
+        }
+
+        String email = user.getEmail();
+        db.collection("users")
+                .document(email)
+                .get()
+                .addOnSuccessListener(document -> {
+                    if (document.exists()) {
+                        afficherUtilisateur(document);
+                    } else {
+                        chercherUtilisateurParEmail(email);
+                    }
+                });
+    }
+
+    private void chercherUtilisateurParEmail(String email) {
+        db.collection("users")
+                .whereEqualTo("3.mail", email)
+                .limit(1)
+                .get()
+                .addOnSuccessListener(result -> {
+                    if (!result.isEmpty()) {
+                        afficherUtilisateur(result.getDocuments().get(0));
+                    }
+                });
+    }
+
+    private void afficherUtilisateur(DocumentSnapshot document) {
+        String nom = FirestoreProfileValues.read(document, "1.Nom", "Nom", "nom");
+        String prenom = FirestoreProfileValues.read(
+                document,
+                "2.Prénom",
+                "2.Prenom",
+                "Prénom",
+                "Prenom",
+                "prenom"
+        );
+
+        String safeNom = nom == null ? "" : nom.trim();
+        String safePrenom = prenom == null ? "" : prenom.trim();
+        String fullName = (safePrenom + " " + safeNom).trim();
+
+        if (!fullName.isEmpty()) {
+            tvUserName.setText(fullName);
+        }
+
+        StringBuilder initials = new StringBuilder();
+        if (!safePrenom.isEmpty()) {
+            initials.append(Character.toUpperCase(safePrenom.charAt(0)));
+        }
+        if (!safeNom.isEmpty()) {
+            initials.append(Character.toUpperCase(safeNom.charAt(0)));
+        }
+        if (initials.length() > 0) {
+            tvUserInitials.setText(initials.toString());
+        }
     }
 
     private void chargerPublications() {
