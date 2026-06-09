@@ -208,7 +208,7 @@ public class StageActivity extends BaseNavigationActivity {
         publication.setDatePublication(datePublication);
         //publication.setEvaluation("5/5");
         if(!categorySent.split("/")[0].contains("none")
-                && !categorySent.split("/")[1].contains("none")){
+                || !categorySent.split("/")[1].contains("none")){
             publication.setFiliere(categorySent.split("/")[1]);
             publication.setAnnee(categorySent.split("/")[0]);
         }
