@@ -4,8 +4,10 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
@@ -19,6 +21,8 @@ public class ConnectionActivity extends AppCompatActivity {
     private View btnConnect;
     private EditText etEmail;
     private EditText etPassword;
+
+    private TextView btnResetPassword;
 
     FirebaseFirestore db = FirebaseFirestore.getInstance();
 
@@ -39,8 +43,10 @@ public class ConnectionActivity extends AppCompatActivity {
 
         etPassword=findViewById(R.id.etPassword);
 
+        btnResetPassword = findViewById(R.id.btnResetPassword);
+
         goRegister.setOnClickListener((v->{
-            startActivity((new Intent(this, AnnoncesActivity.class)));
+            startActivity((new Intent(this, RegisterActivity.class)));
         }));
 
         btnConnect.setOnClickListener(v -> {
@@ -95,6 +101,24 @@ public class ConnectionActivity extends AppCompatActivity {
                     etPassword.requestFocus();
                 }
             }
+        });
+
+        btnResetPassword.setOnClickListener(v -> {
+
+            String email=etEmail.getText().toString().trim();
+
+            if (email.isEmpty()) {
+                etEmail.setError("Veuillez saisir votre adresse mail");
+                return;
+            }
+
+            auth.sendPasswordResetEmail(email)
+                    .addOnCompleteListener(task -> {
+                        if (task.isSuccessful()) {
+                            Toast.makeText(this, "Un e-mail de réinitialisation a été envoyé.",
+                                    Toast.LENGTH_LONG).show();
+                        }
+                    });
         });
 
 
