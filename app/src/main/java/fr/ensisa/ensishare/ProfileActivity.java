@@ -106,13 +106,8 @@ public class ProfileActivity extends BaseNavigationActivity {
                     )
                     .setPositiveButton("Oui", (dialog, which) -> {
 
-                        String documentId =
-                                publication.getTitre()
-                                        + "-"
-                                        + currentUser.getEmail();
-
                         db.collection("publications")
-                                .document(documentId)
+                                .document(publication.getDocumentId())
                                 .delete()
                                 .addOnSuccessListener(unused -> {
 

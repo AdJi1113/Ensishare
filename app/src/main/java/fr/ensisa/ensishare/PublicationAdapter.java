@@ -4,6 +4,7 @@ import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -17,6 +18,9 @@ public class PublicationAdapter
         extends RecyclerView.Adapter<PublicationAdapter.ViewHolder> {
 
     private final ArrayList<Publication> publications;
+
+    private OnDeleteClickListener deleteListener;
+    private boolean adminMode = false;
 
     public PublicationAdapter(ArrayList<Publication> publications) {
         this.publications = publications;
@@ -61,6 +65,28 @@ public class PublicationAdapter
                 publication.getDatePublication()
         );
 
+        if(adminMode){
+
+            holder.btnDeletePublication
+                    .setVisibility(View.VISIBLE);
+
+            holder.btnDeletePublication
+                    .setOnClickListener(v -> {
+
+                        if(deleteListener != null){
+
+                            deleteListener.onDeleteClick(
+                                    publication
+                            );
+                        }
+                    });
+
+        }else{
+
+            holder.btnDeletePublication
+                    .setVisibility(View.GONE);
+        }
+
         String categorie =
                 publication.getType();
 
@@ -99,6 +125,20 @@ public class PublicationAdapter
         return publications.size();
     }
 
+    public interface OnDeleteClickListener {
+        void onDeleteClick(Publication publication);
+    }
+
+    public void setOnDeleteClickListener(
+            OnDeleteClickListener listener) {
+
+        this.deleteListener = listener;
+    }
+
+    public void setAdminMode(boolean adminMode) {
+        this.adminMode = adminMode;
+    }
+
     static class ViewHolder
             extends RecyclerView.ViewHolder {
 
@@ -107,6 +147,7 @@ public class PublicationAdapter
         TextView tvCategorie;
         TextView tvDate;
         View colorBar;
+        ImageButton btnDeletePublication;
 
         public ViewHolder(@NonNull View itemView) {
 
@@ -126,6 +167,11 @@ public class PublicationAdapter
 
             colorBar =
                     itemView.findViewById(R.id.colorBar);
+
+            btnDeletePublication =
+                    itemView.findViewById(
+                            R.id.btnDeletePublication
+                    );
         }
     }
 }

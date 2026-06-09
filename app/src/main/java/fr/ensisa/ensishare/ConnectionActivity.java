@@ -65,27 +65,10 @@ public class ConnectionActivity extends AppCompatActivity {
                                         .get()
                                         .addOnSuccessListener(documentSnapshot -> {
 
-                                            Boolean isAdmin =
-                                                    documentSnapshot.getBoolean("isAdmin");
-
-                                            Intent intent;
-
-
-                                            if (Boolean.TRUE.equals(isAdmin)) {
-
-                                                intent = new Intent(
-                                                        ConnectionActivity.this,
-                                                        AdminActivity.class
-                                                );
-
-                                            } else {
-
-                                                intent = new Intent(
-                                                        ConnectionActivity.this,
-                                                        AnnoncesActivity.class
-                                                );
-
-                                            }
+                                            Intent intent = new Intent(
+                                                    ConnectionActivity.this,
+                                                    AnnoncesActivity.class
+                                            );
 
                                             intent.addFlags(
                                                     Intent.FLAG_ACTIVITY_NEW_TASK
@@ -95,7 +78,6 @@ public class ConnectionActivity extends AppCompatActivity {
                                             startActivity(intent);
 
                                         });
-
                             } else {
 
                                 db.collection("users")

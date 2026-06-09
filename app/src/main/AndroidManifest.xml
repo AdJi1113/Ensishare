@@ -36,6 +36,8 @@
         <activity android:name=".Tutorat_ressourcesActivity"
             android:exported="false"/>
         <activity android:name=".AdminActivity"/>
+        <activity android:name=".AdminPublicationsActivity"/>
+        <activity android:name=".AdminAnnoncesActivity" />
 
         <activity
             android:name=".EditProfileActivity"

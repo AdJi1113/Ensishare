@@ -20,4 +20,11 @@
         android:textSize="18sp"
         android:layout_marginTop="20dp" />
 
+    <Button
+        android:id="@+id/btnVoirAnnonces"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="VOIR TOUTES LES ANNONCES"
+        android:layout_marginTop="40dp"/>
+
 </LinearLayout>

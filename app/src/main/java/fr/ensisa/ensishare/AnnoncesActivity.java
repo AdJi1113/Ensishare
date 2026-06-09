@@ -80,6 +80,42 @@ public class AnnoncesActivity extends BaseNavigationActivity {
 
         adapter = new PublicationAdapter(publicationsFiltrees);
 
+        FirebaseUser currentUser =
+                FirebaseAuth.getInstance()
+                        .getCurrentUser();
+
+        if(currentUser != null){
+
+            db.collection("users")
+                    .document(currentUser.getEmail())
+                    .get()
+                    .addOnSuccessListener(document -> {
+
+                        Boolean isAdmin =
+                                document.getBoolean("isAdmin");
+
+                        if(Boolean.TRUE.equals(isAdmin)){
+
+                            adapter.setAdminMode(true);
+
+                            adapter.setOnDeleteClickListener(
+                                    publication -> {
+
+                                        db.collection("publications")
+                                                .document(
+                                                        publication.getDocumentId()
+                                                )
+                                                .delete()
+                                                .addOnSuccessListener(
+                                                        unused ->
+                                                                chargerPublications()
+                                                );
+                                    }
+                            );
+                        }
+                    });
+        }
+
         rvPublications.setLayoutManager(
                 new LinearLayoutManager(this)
         );
@@ -237,6 +273,10 @@ public class AnnoncesActivity extends BaseNavigationActivity {
                             continue;
 
                         publication.setId(
+                                document.getId()
+                        );
+
+                        publication.setDocumentId(
                                 document.getId()
                         );
 
