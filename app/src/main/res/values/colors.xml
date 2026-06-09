@@ -27,4 +27,7 @@
     <color name="aiMutedText">#9993AA</color>
     <color name="aiSendBackground">#5B4FCF</color>
     <color name="aiSendStroke">#7469DD</color>
+    <color name="actu1">#F3E8FF</color>
+    <color name="actu2">#E8F0FE</color>
+    <color name="actu3">#E8F5E9</color>
 </resources>
