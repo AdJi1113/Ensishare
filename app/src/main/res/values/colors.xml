@@ -31,4 +31,14 @@
     <color name="actu1">#F3E8FF</color>
     <color name="actu2">#E8F0FE</color>
     <color name="actu3">#E8F5E9</color>
+    <color name="publishHeroStart">#5B4FCF</color>
+    <color name="publishHeroEnd">#7567E7</color>
+    <color name="publishPurpleSoft">#F1EDFF</color>
+    <color name="publishBlueSoft">#EAF4FF</color>
+    <color name="publishGreenSoft">#E7F7F0</color>
+    <color name="publishPurpleStroke">#DCD5FA</color>
+    <color name="publishBlueStroke">#CFE4F7</color>
+    <color name="publishGreenStroke">#C9EBDD</color>
+    <color name="publishBlue">#367FCC</color>
+    <color name="publishGreen">#168A68</color>
 </resources>
