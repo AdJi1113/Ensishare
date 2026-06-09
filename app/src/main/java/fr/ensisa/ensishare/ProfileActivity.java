@@ -117,6 +117,8 @@ public class ProfileActivity extends BaseNavigationActivity {
 
                                     publications.remove(publication);
 
+                                    updateStats();
+
                                     publicationAdapter.notifyDataSetChanged();
 
                                     Toast.makeText(
@@ -156,6 +158,7 @@ public class ProfileActivity extends BaseNavigationActivity {
         super.onResume();
         currentUser = FirebaseAuth.getInstance().getCurrentUser();
         loadProfile();
+        updateStats();
     }
 
     private void setupSpinner(Spinner spinner, int arrayId) {
