@@ -44,6 +44,10 @@ public class AnnoncesActivity extends BaseNavigationActivity {
 
     private PublicationAdapter adapter;
 
+    private TextView tvCountAnnonces;
+    private TextView tvCountTutorat;
+    private TextView tvCountStages;
+
     private ActivityResultLauncher<Intent> filterLauncher;
 
     private String categorieActuelle = "all";
@@ -64,6 +68,10 @@ public class AnnoncesActivity extends BaseNavigationActivity {
         searchAnnonces = findViewById(R.id.searchAnnonces);
 
         rvPublications = findViewById(R.id.rvPublications);
+
+        tvCountAnnonces = findViewById(R.id.tvCountAnnonces);
+        tvCountTutorat = findViewById(R.id.tvCountTutorat);
+        tvCountStages = findViewById(R.id.tvCountStages);
 
         db = FirebaseFirestore.getInstance();
 
@@ -236,7 +244,7 @@ public class AnnoncesActivity extends BaseNavigationActivity {
                                 publication
                         );
                     }
-
+                    updateStats();
                     filtrerPublications();
                 });
     }
@@ -407,5 +415,34 @@ public class AnnoncesActivity extends BaseNavigationActivity {
                         R.color.accentText
                 )
         );
+    }
+
+    private void updateStats() {
+
+        int annonces = 0;
+        int tutorats = 0;
+        int stages = 0;
+
+        for (Publication publication : publications) {
+
+            String type = publication.getType();
+
+            if (type == null) continue;
+
+            if (type.equalsIgnoreCase("tutorat")) {
+                tutorats++;
+            }
+
+            if (type.equalsIgnoreCase("stages")) {
+                stages++;
+            }
+            if (type.equalsIgnoreCase("ressources")) {
+                annonces++;
+            }
+        }
+
+        tvCountAnnonces.setText(String.valueOf(annonces));
+        tvCountTutorat.setText(String.valueOf(tutorats));
+        tvCountStages.setText(String.valueOf(stages));
     }
 }

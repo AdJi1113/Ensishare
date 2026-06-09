@@ -119,10 +119,11 @@
                         android:src="@drawable/ic_news" />
 
                     <TextView
+                        android:id="@+id/tvCountAnnonces"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_bold"
-                        android:text="124"
+                        android:text="0"
                         android:textColor="@color/accentText"
                         android:textSize="20sp" />
 
@@ -130,7 +131,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_bold"
-                        android:text="ANNONCES"
+                        android:text="RESSOURCES"
                         android:textColor="#9D95D6"
                         android:textSize="8sp" />
 
@@ -151,10 +152,11 @@
                         android:src="@drawable/ic_school_line" />
 
                     <TextView
+                        android:id="@+id/tvCountTutorat"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_bold"
-                        android:text="38"
+                        android:text="0"
                         android:textColor="@color/accentText"
                         android:textSize="20sp" />
 
@@ -182,10 +184,11 @@
                         android:src="@drawable/ic_briefcase_line" />
 
                     <TextView
+                        android:id="@+id/tvCountStages"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_bold"
-                        android:text="21"
+                        android:text="0"
                         android:textColor="@color/accentText"
                         android:textSize="20sp" />
 
