@@ -53,7 +53,7 @@ public class ProfileActivity extends BaseNavigationActivity {
     private FirebaseUser currentUser;
 
     private RecyclerView rvPublications;
-    private PublicationAdapter publicationAdapter;
+    private PublicationProfileAdapter publicationAdapter;
     private ArrayList<Publication> publications;
 
     @Override
@@ -89,13 +89,48 @@ public class ProfileActivity extends BaseNavigationActivity {
         publications = new ArrayList<>();
 
         publicationAdapter =
-                new PublicationAdapter(publications);
+                new PublicationProfileAdapter(publications);
 
         rvPublications.setLayoutManager(
                 new LinearLayoutManager(this)
         );
         rvPublications.setNestedScrollingEnabled(false);
         rvPublications.setAdapter(publicationAdapter);
+
+        publicationAdapter.setOnDeleteClickListener(publication -> {
+
+            new androidx.appcompat.app.AlertDialog.Builder(this)
+                    .setTitle("Supprimer")
+                    .setMessage(
+                            "Voulez-vous vraiment supprimer cette publication ?"
+                    )
+                    .setPositiveButton("Oui", (dialog, which) -> {
+
+                        String documentId =
+                                publication.getTitre()
+                                        + "-"
+                                        + currentUser.getEmail();
+
+                        db.collection("publications")
+                                .document(documentId)
+                                .delete()
+                                .addOnSuccessListener(unused -> {
+
+                                    publications.remove(publication);
+
+                                    publicationAdapter.notifyDataSetChanged();
+
+                                    Toast.makeText(
+                                            this,
+                                            "Publication supprimée",
+                                            Toast.LENGTH_SHORT
+                                    ).show();
+                                });
+                    })
+                    .setNegativeButton("Annuler", null)
+                    .show();
+        });
+        
 
         setupSpinner(spinnerFiliere, R.array.specialities_list);
         setupSpinner(spinnerYear, R.array.years_list);
@@ -363,6 +398,7 @@ public class ProfileActivity extends BaseNavigationActivity {
 
         String email = currentUser.getEmail();
 
+
         db.collection("publications")
                 .whereEqualTo("auteurId", email)
                 .get()
@@ -374,6 +410,8 @@ public class ProfileActivity extends BaseNavigationActivity {
 
                         Publication publication =
                                 doc.toObject(Publication.class);
+
+                        publication.setDocumentId(doc.getId());
 
                         publications.add(publication);
                     }
