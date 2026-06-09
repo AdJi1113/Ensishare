@@ -40,7 +40,8 @@ public class PublicationActivity extends BaseNavigationActivity {
     private FirebaseAuth auth;
     private TextView tvBack;
     private ActivityResultLauncher<Intent> filter;
-    private String categorySent = "";
+    private String categorySent = "none/none";
+    private boolean truth=false;
 
 
     @Override
@@ -67,7 +68,9 @@ public class PublicationActivity extends BaseNavigationActivity {
 
         btnPublier.setOnClickListener(v -> {
             publier();
-            startActivity(new Intent(this, AnnoncesActivity.class));
+            if (truth) {
+                startActivity(new Intent(this, AnnoncesActivity.class));
+            }
         });
 
         tvBack = findViewById(R.id.tvBack);
@@ -93,8 +96,8 @@ public class PublicationActivity extends BaseNavigationActivity {
                         etMatiere.setHint("");
                         if (year.isEmpty() && filiere.isEmpty()) {
                             categorie.setHint("   Categorie *");
-                            year.add("");
-                            filiere.add("");
+                            year.add("none");
+                            filiere.add("none");
 
                         } else if (year.isEmpty()) {
                             categorie.setHint(null);
@@ -123,6 +126,7 @@ public class PublicationActivity extends BaseNavigationActivity {
     }
 
     private void publier() {
+        truth=true;
 
         //ce qu'on demande à l'utilisateur
         String titre = etTitre.getText().toString().trim();
@@ -131,6 +135,7 @@ public class PublicationActivity extends BaseNavigationActivity {
 
 
         if (TextUtils.isEmpty(titre)) {
+            truth=false;
             etTitre.setError("Veuillez saisir un titre");
             etTitre.requestFocus();
             return;
@@ -138,6 +143,7 @@ public class PublicationActivity extends BaseNavigationActivity {
 
 
         if (TextUtils.isEmpty(description)) {
+            truth=false;
             etDescription.setError("Veuillez saisir une description");
             etDescription.requestFocus();
             return;
@@ -197,42 +203,51 @@ public class PublicationActivity extends BaseNavigationActivity {
         publication.setDescription(description);
         publication.setDatePublication(datePublication);
         //publication.setEvaluation("5/5");
-        publication.setFiliere(categorySent.split("/")[1]);
-        publication.setAnnee(categorySent.split("/")[0]);
+        if (categorySent.split("/")[1].contains("none") &&
+                categorySent.split("/")[0].contains("none")){
+            truth=false;
+            etMatiere.setError("Veuillez rentrer au moins une catégorie");
+        }else {
+            publication.setFiliere(categorySent.split("/")[1]);
+            publication.setAnnee(categorySent.split("/")[0]);
+        }
+
         publication.setStatus("en_attente");
         publication.setType("Ressources");
 
 
         btnPublier.setEnabled(false);   // evite de cliquer plusieurs fois pendant le temps de chargement
+        if(truth) {
+            //affichage sur firebase avec titre - email. le replace gère les espaces et caractères spéciaux
+            String publicationId = titre.replace(" ", "_") + "-" + email;
 
-        //affichage sur firebase avec titre - email. le replace gère les espaces et caractères spéciaux
-        String publicationId = titre.replace(" ", "_") + "-" + email;
+            db.collection("publications")
+                    .document(publicationId)
+                    .set(publication)
+                    .addOnSuccessListener(documentReference -> {
+                        // en cas de succes de l'ajout
+                        Toast.makeText(
+                                this,
+                                "Publication ajoutée avec succès",
+                                Toast.LENGTH_LONG
+                        ).show();
 
-        db.collection("publications")
-                .document(publicationId)
-                .set(publication)
-                .addOnSuccessListener(documentReference -> {
-                    // en cas de succes de l'ajout
-                    Toast.makeText(
-                            this,
-                            "Publication ajoutée avec succès",
-                            Toast.LENGTH_LONG
-                    ).show();
+                        viderChamps();
 
-                    viderChamps();
+                        btnPublier.setEnabled(true);
+                    })
+                    .addOnFailureListener(e -> {
+                        // en cas d'echec de l'ajout
+                        Toast.makeText(
+                                this,
+                                "Erreur : " + e.getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show();
 
-                    btnPublier.setEnabled(true);
-                })
-                .addOnFailureListener(e -> {
-                    // en cas d'echec de l'ajout
-                    Toast.makeText(
-                            this,
-                            "Erreur : " + e.getMessage(),
-                            Toast.LENGTH_LONG
-                    ).show();
-
-                    btnPublier.setEnabled(true);
-                });
+                        btnPublier.setEnabled(true);
+                    });
+        }
+        btnPublier.setEnabled(true);
     }
 
     private void viderChamps() {
