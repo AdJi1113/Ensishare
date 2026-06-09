@@ -145,6 +145,7 @@ public class AnnoncesActivity extends BaseNavigationActivity {
     protected void onResume() {
         super.onResume();
         chargerUtilisateur();
+        chargerPublications();
     }
 
     private void chargerUtilisateur() {

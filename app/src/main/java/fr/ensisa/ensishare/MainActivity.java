@@ -50,11 +50,5 @@ public class MainActivity extends BaseNavigationActivity {
         btnConnexion.setOnClickListener(v -> {
             startActivity(new Intent(this, ConnectionActivity.class));
         });
-        auth.signInWithEmailAndPassword("prenom.nom@uha.fr" , "azertyuiop")
-                .addOnCompleteListener(task -> {
-                    if (task.isSuccessful()) {
-                        Log.d("AUTH", "Connecté");
-                    }
-                });
     }
 }
