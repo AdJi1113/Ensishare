@@ -11,7 +11,14 @@ val localProperties = Properties().apply {
         localPropertiesFile.inputStream().use { load(it) }
     }
 }
-val geminiApiKey = localProperties.getProperty("GEMINI_API_KEY", "")
+val groqApiKey = localProperties.getProperty("GROQ_API_KEY", "")
+    .trim()
+    .removeSurrounding("\"")
+    .removeSurrounding("'")
+val geminiApiKeys = localProperties.getProperty(
+    "GEMINI_API_KEYS",
+    localProperties.getProperty("GEMINI_API_KEY", "")
+)
     .trim()
     .removeSurrounding("\"")
     .removeSurrounding("'")
@@ -34,8 +41,13 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField(
             "String",
-            "GEMINI_API_KEY",
-            "\"${geminiApiKey.replace("\"", "\\\"")}\""
+            "GROQ_API_KEY",
+            "\"${groqApiKey.replace("\\", "\\\\").replace("\"", "\\\"")}\""
+        )
+        buildConfigField(
+            "String",
+            "GEMINI_API_KEYS",
+            "\"${geminiApiKeys.replace("\\", "\\\\").replace("\"", "\\\"")}\""
         )
     }
 

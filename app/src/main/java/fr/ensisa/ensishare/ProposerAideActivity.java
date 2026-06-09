@@ -41,8 +41,8 @@ public class ProposerAideActivity extends BaseNavigationActivity {
     private FirebaseAuth auth;
     private TextView tvBack;
     private ActivityResultLauncher<Intent> filter;
-    private String categorySent = "";
-    private String filierSent="";
+    private String categorySent = "none";
+    private String filierSent="none";
     private RadioButton free;
     private RadioButton notfree;
     private RadioButton present;
@@ -50,7 +50,7 @@ public class ProposerAideActivity extends BaseNavigationActivity {
     private RadioButton both;
     private String tarif="Gratuit";
     private String modalite="En présentiel";
-
+    boolean truth=false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,7 +77,9 @@ public class ProposerAideActivity extends BaseNavigationActivity {
 
         btnPublier.setOnClickListener(v -> {
             publier();
-            startActivity(new Intent(this, AnnoncesActivity.class));
+            if (truth) {
+                startActivity(new Intent(this, AnnoncesActivity.class));
+            }
         });
 
         tvBack = findViewById(R.id.tvBack);
@@ -104,18 +106,18 @@ public class ProposerAideActivity extends BaseNavigationActivity {
 
                         String filiere =
                                 data.getStringExtra("CATEGORY_FILIERE");
-                        etMatiere.setHint("");
-                        if (year==null && filiere==null) {
+                        etMatiere.setHint(null);
+                        if (year.equals("none") && filiere.equals("none")) {
                             categorie.setHint("   Categorie *");
-                            year=null;
-                            filiere=null;
+                            year="none";
+                            filiere="none";
 
-                        } else if (year==null) {
+                        } else if (year.equals("none")) {
                             categorie.setHint(null);
                             etMatiere.setHint(" " + filiere.toString());
 
 
-                        } else if (filiere==null) {
+                        } else if (filiere.equals("none")) {
                             categorie.setHint(null);
                             etMatiere.setHint(" " + year.toString());
 
@@ -142,6 +144,7 @@ public class ProposerAideActivity extends BaseNavigationActivity {
     }
 
     private void publier() {
+        truth=true;
 
         //ce qu'on demande à l'utilisateur
         String titre = etTitre.getText().toString().trim();
@@ -150,6 +153,7 @@ public class ProposerAideActivity extends BaseNavigationActivity {
 
 
         if (TextUtils.isEmpty(titre)) {
+            truth=false;
             etTitre.setError("Veuillez saisir un titre");
             etTitre.requestFocus();
             return;
@@ -157,6 +161,7 @@ public class ProposerAideActivity extends BaseNavigationActivity {
 
 
         if (TextUtils.isEmpty(description)) {
+            truth=false;
             etDescription.setError("Veuillez saisir une description");
             etDescription.requestFocus();
             return;
@@ -201,8 +206,6 @@ public class ProposerAideActivity extends BaseNavigationActivity {
                     item.put("5.Année", annee);
                     item.put("4.Filière", filiere);
 
-                    publication.setAnnee(categorySent);
-                    publication.setFiliere(filierSent);
 
                 });
 
@@ -217,42 +220,50 @@ public class ProposerAideActivity extends BaseNavigationActivity {
         publication.setDescription(descriptif);
         publication.setDatePublication(datePublication);
         //publication.setEvaluation("5/5");
-        publication.setFiliere(filierSent);
-        publication.setAnnee(categorySent);
+        if(filierSent.contains("none") && categorySent.contains("none")){
+            truth=false;
+            etMatiere.setError("Veuillez rentrer au moins une catégorie");
+        }else{
+            publication.setFiliere(filierSent);
+            publication.setAnnee(categorySent);
+        }
+
         publication.setStatus("en_attente");
         publication.setType("Tutorat");
 
 
         btnPublier.setEnabled(false);   // evite de cliquer plusieurs fois pendant le temps de chargement
+        if(truth) {
+            //affichage sur firebase avec titre - email. le replace gère les espaces et caractères spéciaux
+            String publicationId = titre.replace(" ", "_") + "-" + email;
 
-        //affichage sur firebase avec titre - email. le replace gère les espaces et caractères spéciaux
-        String publicationId = titre.replace(" ", "_") + "-" + email;
+            db.collection("publications")
+                    .document(publicationId)
+                    .set(publication)
+                    .addOnSuccessListener(documentReference -> {
+                        // en cas de succes de l'ajout
+                        Toast.makeText(
+                                this,
+                                "Publication ajoutée avec succès",
+                                Toast.LENGTH_LONG
+                        ).show();
 
-        db.collection("publications")
-                .document(publicationId)
-                .set(publication)
-                .addOnSuccessListener(documentReference -> {
-                    // en cas de succes de l'ajout
-                    Toast.makeText(
-                            this,
-                            "Publication ajoutée avec succès",
-                            Toast.LENGTH_LONG
-                    ).show();
+                        viderChamps();
 
-                    viderChamps();
+                        btnPublier.setEnabled(true);
+                    })
+                    .addOnFailureListener(e -> {
+                        // en cas d'echec de l'ajout
+                        Toast.makeText(
+                                this,
+                                "Erreur : " + e.getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show();
 
-                    btnPublier.setEnabled(true);
-                })
-                .addOnFailureListener(e -> {
-                    // en cas d'echec de l'ajout
-                    Toast.makeText(
-                            this,
-                            "Erreur : " + e.getMessage(),
-                            Toast.LENGTH_LONG
-                    ).show();
-
-                    btnPublier.setEnabled(true);
-                });
+                        btnPublier.setEnabled(true);
+                    });
+        }
+        btnPublier.setEnabled(true);
     }
 
     private void viderChamps() {
