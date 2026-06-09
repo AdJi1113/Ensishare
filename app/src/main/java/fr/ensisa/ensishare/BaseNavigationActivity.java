@@ -73,10 +73,10 @@ public abstract class BaseNavigationActivity extends AppCompatActivity {
 
     private void setupBottomNavigation(View root) {
         root.findViewById(R.id.navAccueil).setOnClickListener(v ->
-                openDestination(ActualitesActivity.class)
+                openDestination(AnnoncesActivity.class)
         );
         root.findViewById(R.id.navRessources).setOnClickListener(v ->
-                openDestination(AnnoncesActivity.class)
+                openDestination(ActualitesActivity.class)
         );
         root.findViewById(R.id.navPublier).setOnClickListener(v ->
                 openDestination(Tutorat_ressourcesActivity.class)
@@ -103,12 +103,11 @@ public abstract class BaseNavigationActivity extends AppCompatActivity {
     }
 
     private int getSelectedNavigationItem() {
-        if (this instanceof AnnoncesActivity
-                || this instanceof FilterActivity) {
-            return NAV_RESOURCES;
-        }
-        if (this instanceof ActualitesActivity) {
+        if (this instanceof AnnoncesActivity) {
             return NAV_HOME;
+        }
+        if (this instanceof FilterActivity || this instanceof ActualitesActivity) {
+            return NAV_RESOURCES;
         }
         if (this instanceof AideActivity) {
             return NAV_HELP;
