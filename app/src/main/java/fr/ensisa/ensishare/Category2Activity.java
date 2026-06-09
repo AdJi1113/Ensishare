@@ -93,9 +93,10 @@ public class Category2Activity extends BaseNavigationActivity {
                 }
                 else if (selected && (button.getText().toString().equals("CPB1")
                         || button.getText().toString().equals("CPB2"))) {
+
+                    resetFilters(3);
                     for (TextView filbutton : filiereButtons) {
                         filbutton.setEnabled(false);
-                        //background couleurs habituelles
                         filbutton.setTextColor(R.color.backgroundColor);//couleurs habituelle
                         etFiliereCategory.setTextColor(R.color.backgroundColor);//couleur habituelle
 
@@ -128,16 +129,16 @@ public class Category2Activity extends BaseNavigationActivity {
 
     private void resetFilters(int y) {
         if (y == 0 || y == 2) {
-            selectedYear = "";
+            selectedYear = null;
             selectButton(yearButtons, yearButtons[0], 0);
         }
 
         if (y == 1 || y == 0) {
-            selectedFiliere = "";
+            selectedFiliere = null;
             selectButton(filiereButtons, filiereButtons[0], 0);
         }
         if (y == 3) {
-            selectedFiliere = "";
+            selectedFiliere = null;
             selectButton(filiereButtons, filiereButtons[0], 3);
         }
 

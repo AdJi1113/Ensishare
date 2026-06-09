@@ -6,6 +6,7 @@ import android.text.Layout;
 import android.text.TextUtils;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.RadioButton;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -29,7 +30,7 @@ public class ProposerAideActivity extends BaseNavigationActivity {
     private EditText etDescription;
     //private EditText etType;
     private TextView etMatiere;
-    private EditText etAnnee;
+    private EditText etMat;
     private TextInputLayout categorie;
     //evaluation et filtre à voir
 
@@ -41,6 +42,14 @@ public class ProposerAideActivity extends BaseNavigationActivity {
     private TextView tvBack;
     private ActivityResultLauncher<Intent> filter;
     private String categorySent = "";
+    private String filierSent="";
+    private RadioButton free;
+    private RadioButton notfree;
+    private RadioButton present;
+    private RadioButton online;
+    private RadioButton both;
+    private String tarif="Gratuit";
+    private String modalite="En présentiel";
 
 
     @Override
@@ -48,7 +57,7 @@ public class ProposerAideActivity extends BaseNavigationActivity {
 
 
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.partage_ressources);
+        setContentView(R.layout.proposer_aide);
 
         db = FirebaseFirestore.getInstance();
         auth = FirebaseAuth.getInstance();
@@ -57,10 +66,11 @@ public class ProposerAideActivity extends BaseNavigationActivity {
         //recupere l'id de chaque element dans le xml
 
         etTitre = findViewById(R.id.editTitre);
-        etDescription = findViewById(R.id.editDescription);
+        etDescription = findViewById(R.id.editParcours);
         etMatiere = findViewById(R.id.spinnerDomaine);
         btnCategory = findViewById(R.id.btnChoisirCategorie);
         categorie = findViewById(R.id.Categorie);
+        etMat=findViewById(R.id.editMatieres);
 
 
         btnPublier = findViewById(R.id.btnPublier);
@@ -68,7 +78,11 @@ public class ProposerAideActivity extends BaseNavigationActivity {
         btnPublier.setOnClickListener(v -> publier());
 
         tvBack = findViewById(R.id.tvBack);
-
+        free=findViewById(R.id.radioGratuit);
+        notfree=findViewById(R.id.radioPayant);
+        online=findViewById(R.id.radioEnLigne);
+        present=findViewById(R.id.radioPresentiel);
+        both=findViewById(R.id.radioLesDeux);
         if (tvBack != null) {
             tvBack.setOnClickListener(v -> finish());
         }
@@ -107,7 +121,8 @@ public class ProposerAideActivity extends BaseNavigationActivity {
                             etMatiere.setHint(" " + year.toString() +"/"+ filiere.toString());
 
                         }
-                        categorySent = year + "/" +filiere;
+                        categorySent = year;
+                        filierSent=filiere;
 
                     }
                 });
@@ -115,6 +130,11 @@ public class ProposerAideActivity extends BaseNavigationActivity {
             Intent intent = new Intent(this, Category2Activity.class);
             filter.launch(intent);
         });
+        free.setOnClickListener(v -> tarif="Gratuit");
+        notfree.setOnClickListener(v -> tarif="Payant");
+        present.setOnClickListener(v -> modalite="En présentiel");
+        online.setOnClickListener(v -> modalite="En distanciel");
+        both.setOnClickListener(v -> modalite="En distanciel et présentiel");
 
     }
 
@@ -190,11 +210,12 @@ public class ProposerAideActivity extends BaseNavigationActivity {
 
         publication.setAuteurId(email);
         publication.setTitre(titre);
-        publication.setDescription(description);
+        String descriptif="Tarif :"+tarif+"\nModalité :"+modalite+"\nMatière(s): "+etMat.getText().toString()+"\nDescription :"+description;
+        publication.setDescription(descriptif);
         publication.setDatePublication(datePublication);
         //publication.setEvaluation("5/5");
-        publication.setFiliere(categorySent.split("/")[1]);
-        publication.setAnnee(categorySent.split("/")[0]);
+        publication.setFiliere(filierSent);
+        publication.setAnnee(categorySent);
         publication.setStatus("en_attente");
         publication.setType("Tutorat");
 

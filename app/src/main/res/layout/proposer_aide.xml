@@ -201,6 +201,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Gratuit"
+                        android:checked="true"
                         android:textColor="@color/textColorPrimary" />
 
                     <com.google.android.material.radiobutton.MaterialRadioButton
@@ -231,10 +232,11 @@
 
                     <com.google.android.material.radiobutton.MaterialRadioButton
                         android:id="@+id/radioPresentiel"
-                        android:layout_width="0dp"
+                        android:layout_width="10dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Présentiel"
+                        android:checked="true"
                         android:textColor="@color/textColorPrimary" />
 
                     <com.google.android.material.radiobutton.MaterialRadioButton
