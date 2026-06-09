@@ -73,6 +73,56 @@ public class PublicationProfileAdapter
 
         String categorie =
                 publication.getType();
+        ArrayList<String> fillyear=new ArrayList<String>();
+        String f;
+        if(publication.getAnnee().toString().contains(";")){
+            String[] years;
+            years=publication.getAnnee().toString().split(";");
+            for(String i:years){
+                if( i!=null) {
+                    if (!i.equals("none") && !fillyear.contains(i) && !i.equals("Aucun")) {
+                        fillyear.add(i);
+                    }
+                }
+            }
+        }else{
+
+            if(publication.getAnnee()!=null ) {
+                f=publication.getAnnee().toString();
+                if (!f.equals("none") && !fillyear.contains(f) && !f.equals("Aucun")) {
+                    fillyear.add(f);
+                }
+            }
+        }
+        if(publication.getFiliere().toString().contains(";")){
+            String[] filieres=publication.getFiliere().split(";");
+            for(String i:filieres){
+                if( i!=null) {
+                    if (!i.equals("none") && !fillyear.contains(i) && !i.equals("Aucun")) {
+                        fillyear.add(i);
+                    }
+                }
+            }
+        }else{
+
+            if(publication.getFiliere()!=null ) {
+                f=publication.getFiliere().toString();
+                if (!f.equals("none") && !fillyear.contains(f) && !f.equals("Aucun")) {
+                    fillyear.add(f);
+                }
+            }
+        }
+
+
+        if(!fillyear.isEmpty()) {
+            holder.tvFillYear.setText(
+                    fillyear.toString()
+            );
+        }else{
+            holder.tvFillYear.setText(
+                    "ET MERDE!!!"
+            );
+        }
 
         if(categorie == null) return;
 
@@ -119,6 +169,7 @@ public class PublicationProfileAdapter
         TextView tvDate;
         View colorBar;
         ImageButton btnDeletePublication;
+        TextView tvFillYear;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -140,6 +191,8 @@ public class PublicationProfileAdapter
 
             btnDeletePublication =
                     itemView.findViewById(R.id.btnDeletePublication);
+            tvFillYear=
+                    itemView.findViewById(R.id.tvFillYear);
         }
     }
     public interface OnDeleteClickListener {

@@ -5,6 +5,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
 
@@ -22,6 +23,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.ArrayList;
 
 import fr.ensisa.ensishare.models.Publication;
+import androidx.annotation.NonNull;
 
 public class AnnoncesActivity extends BaseNavigationActivity {
 
@@ -51,6 +53,9 @@ public class AnnoncesActivity extends BaseNavigationActivity {
     private ActivityResultLauncher<Intent> filterLauncher;
 
     private String categorieActuelle = "all";
+
+    private int nbAffichees = 10;
+    private TextView btnChargerPlus;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -122,6 +127,40 @@ public class AnnoncesActivity extends BaseNavigationActivity {
 
         rvPublications.setAdapter(adapter);
 
+        rvPublications.addOnScrollListener(
+                new RecyclerView.OnScrollListener() {
+
+                    @Override
+                    public void onScrolled(
+                            @NonNull RecyclerView recyclerView,
+                            int dx,
+                            int dy) {
+
+                        super.onScrolled(recyclerView, dx, dy);
+
+                        LinearLayoutManager layoutManager =
+                                (LinearLayoutManager) recyclerView.getLayoutManager();
+
+                        if (layoutManager == null) return;
+
+                        int lastVisible =
+                                layoutManager.findLastVisibleItemPosition();
+
+                        if (lastVisible >= publicationsFiltrees.size() - 1) {
+
+                            if (nbAffichees < publications.size()) {
+
+                                recyclerView.postDelayed(() -> {
+
+                                    nbAffichees += 10;
+                                    filtrerPublications();
+
+                                }, 1000); // 1 seconde
+                            }
+                        }
+                    }
+                });
+
         filterAll.setOnClickListener(v -> showCategory("all"));
         filterTutorat.setOnClickListener(v -> showCategory("tutorat"));
         filterRessources.setOnClickListener(v -> showCategory("ressources"));
@@ -167,7 +206,8 @@ public class AnnoncesActivity extends BaseNavigationActivity {
 
                         String filiere =
                                 data.getStringExtra("FILTER_FILIERE");
-                        filterActivation(year,filiere);
+
+                        filterActivation(year, filiere);
                     }
                 });
 
@@ -256,6 +296,8 @@ public class AnnoncesActivity extends BaseNavigationActivity {
 
     private void chargerPublications() {
 
+        nbAffichees = 10;
+
         db.collection("publications")
                 .get()
                 .addOnSuccessListener(documents -> {
@@ -299,6 +341,8 @@ public class AnnoncesActivity extends BaseNavigationActivity {
 
         publicationsFiltrees.clear();
 
+        int compteur = 0;
+
         for (Publication publication : publications) {
 
             boolean correspondRecherche = true;
@@ -338,9 +382,13 @@ public class AnnoncesActivity extends BaseNavigationActivity {
             if (correspondRecherche
                     && correspondCategorie) {
 
+                if (compteur >= nbAffichees) {
+                    break;
+                }
                 publicationsFiltrees.add(
                         publication
                 );
+                compteur++;
             }
         }
 
