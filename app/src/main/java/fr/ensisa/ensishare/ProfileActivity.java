@@ -32,6 +32,11 @@ import fr.ensisa.ensishare.models.Publication;
 
 public class ProfileActivity extends BaseNavigationActivity {
 
+    private static final String PROFILE_HEADER_PREFS = "profile_header_cache";
+    private static final String STATE_PROFILE_NAME = "state_profile_name";
+    private static final String STATE_PROFILE_META = "state_profile_meta";
+    private static final String STATE_PROFILE_INITIALS = "state_profile_initials";
+
     private EditText etNom;
     private EditText etPrenom;
     private EditText etEmail;
@@ -85,6 +90,8 @@ public class ProfileActivity extends BaseNavigationActivity {
         rvPublications = findViewById(R.id.rvPublications);
 
         tvCountAnnonces = findViewById(R.id.tvProfilePublicationCount);
+
+        restoreProfileHeader(savedInstanceState);
 
         makeReadOnly(etNom);
         makeReadOnly(etPrenom);
@@ -162,6 +169,14 @@ public class ProfileActivity extends BaseNavigationActivity {
         loadProfile();
         loadMyPublications();
         updateStats();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString(STATE_PROFILE_NAME, tvName.getText().toString());
+        outState.putString(STATE_PROFILE_META, tvMeta.getText().toString());
+        outState.putString(STATE_PROFILE_INITIALS, tvInitials.getText().toString());
     }
 
     private void setupSpinner(Spinner spinner, int arrayId) {
@@ -373,6 +388,60 @@ public class ProfileActivity extends BaseNavigationActivity {
         tvName.setText(fullName.isEmpty() ? "Étudiant EnsiShare" : fullName);
         tvMeta.setText(buildMeta(filiere, year));
         tvInitials.setText(buildInitials(safeNom, safePrenom));
+
+        if (!fullName.isEmpty()) {
+            cacheProfileHeader(
+                    fullName,
+                    tvMeta.getText().toString(),
+                    tvInitials.getText().toString()
+            );
+        }
+    }
+
+    private void restoreProfileHeader(Bundle savedInstanceState) {
+        String name = null;
+        String meta = null;
+        String initials = null;
+
+        if (savedInstanceState != null) {
+            name = savedInstanceState.getString(STATE_PROFILE_NAME);
+            meta = savedInstanceState.getString(STATE_PROFILE_META);
+            initials = savedInstanceState.getString(STATE_PROFILE_INITIALS);
+        }
+
+        if (isEmpty(name)) {
+            android.content.SharedPreferences preferences =
+                    getSharedPreferences(PROFILE_HEADER_PREFS, MODE_PRIVATE);
+            name = preferences.getString(profileCacheKey("name"), "");
+            meta = preferences.getString(profileCacheKey("meta"), "");
+            initials = preferences.getString(profileCacheKey("initials"), "");
+        }
+
+        if (!isEmpty(name)) {
+            tvName.setText(name);
+            tvMeta.setText(meta);
+            tvInitials.setText(initials);
+        }
+    }
+
+    private void cacheProfileHeader(String name, String meta, String initials) {
+        getSharedPreferences(PROFILE_HEADER_PREFS, MODE_PRIVATE)
+                .edit()
+                .putString(profileCacheKey("name"), name)
+                .putString(profileCacheKey("meta"), meta)
+                .putString(profileCacheKey("initials"), initials)
+                .apply();
+    }
+
+    private String profileCacheKey(String field) {
+        String email = currentUser == null || currentUser.getEmail() == null
+                ? "anonymous"
+                : currentUser.getEmail();
+        return email + "_" + field;
+    }
+
+    private boolean isEmpty(String value) {
+        return value == null || value.trim().isEmpty();
     }
 
     private String buildMeta(String filiere, String year) {
