@@ -89,7 +89,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="60dp"
                     android:hint="  Catégorie *"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    style="@style/EnsiShareFormField"
                     android:layout_marginBottom="8dp">
 
                     <AutoCompleteTextView
@@ -117,7 +117,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Filière *"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    style="@style/EnsiShareFormField"
                     android:layout_marginBottom="16dp"
                     android:visibility="gone">
 
@@ -134,7 +134,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Matière(s) que vous pouvez enseigner *"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    style="@style/EnsiShareFormField"
                     android:layout_marginBottom="16dp">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -151,7 +151,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Titre de l'annonce *"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    style="@style/EnsiShareFormField"
                     android:layout_marginBottom="16dp">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -184,76 +184,117 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Tarif *"
-                    android:textStyle="bold"
+                    android:fontFamily="@font/sora_bold"
                     android:textColor="@color/textColorPrimary"
+                    android:textSize="14sp"
                     android:layout_marginBottom="8dp" />
 
                 <RadioGroup
                     android:id="@+id/radioGroupeTarif"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="52dp"
                     android:orientation="horizontal"
                     android:layout_marginBottom="16dp">
 
                     <com.google.android.material.radiobutton.MaterialRadioButton
                         android:id="@+id/radioGratuit"
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:text="Gratuit"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/selector_tarif_option"
+                        android:button="@null"
                         android:checked="true"
-                        android:textColor="@color/textColorPrimary" />
+                        android:fontFamily="@font/manrope_semibold"
+                        android:gravity="center"
+                        android:text="🎓  Gratuit"
+                        android:textColor="@color/selector_tarif_text"
+                        android:textSize="15sp" />
 
                     <com.google.android.material.radiobutton.MaterialRadioButton
                         android:id="@+id/radioPayant"
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:text="Payant"
-                        android:textColor="@color/textColorPrimary" />
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/selector_tarif_option"
+                        android:button="@null"
+                        android:fontFamily="@font/manrope_semibold"
+                        android:gravity="center"
+                        android:text="💳  Payant"
+                        android:textColor="@color/selector_tarif_text"
+                        android:textSize="15sp" />
 
                 </RadioGroup>
 
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="@color/cardStroke" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Modalité *"
-                    android:textStyle="bold"
+                    android:text="Format *"
+                    android:fontFamily="@font/sora_bold"
                     android:textColor="@color/textColorPrimary"
+                    android:textSize="14sp"
                     android:layout_marginBottom="8dp" />
 
                 <RadioGroup
                     android:id="@+id/radioGroupeModalite"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="92dp"
                     android:orientation="horizontal"
                     android:layout_marginBottom="24dp">
 
                     <com.google.android.material.radiobutton.MaterialRadioButton
                         android:id="@+id/radioPresentiel"
-                        android:layout_width="10dp"
-                        android:layout_height="wrap_content"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:text="Présentiel"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/selector_format_option"
+                        android:button="@null"
                         android:checked="true"
-                        android:textColor="@color/textColorPrimary" />
+                        android:fontFamily="@font/manrope_semibold"
+                        android:gravity="center"
+                        android:text="📍&#10;Présentiel"
+                        android:textAlignment="center"
+                        android:textColor="@color/selector_format_text"
+                        android:textSize="14sp" />
 
                     <com.google.android.material.radiobutton.MaterialRadioButton
                         android:id="@+id/radioEnLigne"
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:text="En ligne"
-                        android:textColor="@color/textColorPrimary" />
+                        android:layout_marginStart="5dp"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/selector_format_option"
+                        android:button="@null"
+                        android:fontFamily="@font/manrope_semibold"
+                        android:gravity="center"
+                        android:text="💻&#10;En ligne"
+                        android:textAlignment="center"
+                        android:textColor="@color/selector_format_text"
+                        android:textSize="14sp" />
 
                     <com.google.android.material.radiobutton.MaterialRadioButton
                         android:id="@+id/radioLesDeux"
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:text="Les deux"
-                        android:textColor="@color/textColorPrimary" />
+                        android:layout_marginStart="5dp"
+                        android:background="@drawable/selector_format_option"
+                        android:button="@null"
+                        android:fontFamily="@font/manrope_semibold"
+                        android:gravity="center"
+                        android:text="🔄&#10;Les deux"
+                        android:textAlignment="center"
+                        android:textColor="@color/selector_format_text"
+                        android:textSize="14sp" />
 
                 </RadioGroup>
 
@@ -261,12 +302,14 @@
                 <Button
                     android:id="@+id/btnPublier"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:text="PUBLIER L'ANNONCE"
+                    android:layout_height="58dp"
+                    android:background="@drawable/bg_publish_announcement"
+                    android:fontFamily="@font/sora_bold"
+                    android:text="➤  Publier l’annonce"
                     android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="#FFFFFF"
-                    android:background="@drawable/bg_btn_connexion" />
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    app:backgroundTint="@null" />
 
             </LinearLayout>
 

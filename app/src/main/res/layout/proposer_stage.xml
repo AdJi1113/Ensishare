@@ -97,7 +97,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="60dp"
                     android:hint="  Catégorie *"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    style="@style/EnsiShareFormField"
                     android:layout_marginBottom="8dp">
 
                     <AutoCompleteTextView
@@ -111,10 +111,10 @@
                 <Button
                     android:id="@+id/btnChoisirCategorie"
                     android:layout_width="match_parent"
-                    android:layout_height="40dp"
+                    android:layout_height="46dp"
+                    android:fontFamily="@font/manrope_semibold"
                     android:text="Choisir une catégorie"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
+                    android:textSize="14sp"
                     android:textColor="#FFFFFF"
                     android:background="@drawable/bg_btn_categorie"
                     android:layout_marginBottom="16dp" />
@@ -123,7 +123,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Titre de l'annonce *"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    style="@style/EnsiShareFormField"
                     android:layout_marginBottom="16dp">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -139,7 +139,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Description détaillée *"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    style="@style/EnsiShareFormField"
                     app:counterEnabled="true"
                     app:counterMaxLength="500"
                     android:layout_marginBottom="24dp">
@@ -157,12 +157,14 @@
                 <Button
                     android:id="@+id/btnPublier"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:text="PUBLIER L'ANNONCE"
+                    android:layout_height="58dp"
+                    android:text="➤  Publier l’annonce"
                     android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="#FFFFFF"
-                    android:background="@drawable/bg_btn_green" />
+                    android:fontFamily="@font/sora_bold"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:background="@drawable/bg_publish_announcement"
+                    app:backgroundTint="@null" />
 
             </LinearLayout>
 

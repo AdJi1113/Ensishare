@@ -94,8 +94,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="55dp"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/edittext_bg"
-                    android:padding="10dp" />
+                    android:background="@drawable/bg_form_spinner"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -110,8 +111,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="55dp"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/edittext_bg"
-                    android:padding="10dp"
+                    android:background="@drawable/bg_form_spinner"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
                     android:layout_marginBottom="30dp"/>
 
 
@@ -120,7 +122,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Filière *"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    style="@style/EnsiShareFormField"
                     android:layout_marginBottom="16dp"
                     android:visibility="gone">
 
@@ -137,7 +139,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Titre de l'annonce *"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    style="@style/EnsiShareFormField"
                     android:layout_marginBottom="16dp">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -154,7 +156,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Description détaillée *"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    style="@style/EnsiShareFormField"
                     app:counterEnabled="true"
                     app:counterMaxLength="500"
                     android:layout_marginBottom="16dp">
@@ -185,12 +187,14 @@
                 <Button
                     android:id="@+id/btnPublier"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:text="PUBLIER L'ANNONCE"
+                    android:layout_height="58dp"
+                    android:text="➤  Publier l’annonce"
                     android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="#FFFFFF"
-                    android:background="@drawable/bg_btn_purple" />
+                    android:fontFamily="@font/sora_bold"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:background="@drawable/bg_publish_announcement"
+                    app:backgroundTint="@null" />
 
             </LinearLayout>
 
