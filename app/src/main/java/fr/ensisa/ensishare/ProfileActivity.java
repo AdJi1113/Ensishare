@@ -47,6 +47,8 @@ public class ProfileActivity extends BaseNavigationActivity {
     private TextView tvInitials;
     private TextView tabAnnonces;
     private TextView tabPublications;
+
+    private TextView tvCountAnnonces;
     private MaterialSwitch switchDarkMode;
 
     private FirebaseFirestore db;
@@ -81,6 +83,8 @@ public class ProfileActivity extends BaseNavigationActivity {
         tabPublications = findViewById(R.id.tabProfilePublications);
         switchDarkMode = findViewById(R.id.switchDarkMode);
         rvPublications = findViewById(R.id.rvPublications);
+
+        tvCountAnnonces = findViewById(R.id.tvProfilePublicationCount);
 
         makeReadOnly(etNom);
         makeReadOnly(etPrenom);
@@ -410,7 +414,7 @@ public class ProfileActivity extends BaseNavigationActivity {
 
                         publications.add(publication);
                     }
-
+                    updateStats();
                     publicationAdapter.notifyDataSetChanged();
                 })
                 .addOnFailureListener(e ->
@@ -420,5 +424,30 @@ public class ProfileActivity extends BaseNavigationActivity {
                                 Toast.LENGTH_SHORT
                         ).show()
                 );
+    }
+
+    private void updateStats() {
+
+        int annonces = 0;
+
+        for (Publication publication : publications) {
+
+            String type = publication.getType();
+
+            if (type == null) continue;
+
+            if (type.equalsIgnoreCase("tutorat")) {
+                annonces++;
+            }
+
+            if (type.equalsIgnoreCase("stages")) {
+                annonces++;
+            }
+            if (type.equalsIgnoreCase("ressources")) {
+                annonces++;
+            }
+        }
+
+        tvCountAnnonces.setText(String.valueOf(annonces));
     }
 }

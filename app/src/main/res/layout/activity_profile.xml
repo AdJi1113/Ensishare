@@ -203,34 +203,6 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/tvProfileAnnonceCount"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_bold"
-                    android:text="0"
-                    android:textColor="@color/accentText"
-                    android:textSize="20sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/manrope_semibold"
-                    android:text="Annonces"
-                    android:textColor="@color/textColorSecondary"
-                    android:textSize="11sp" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="76dp"
-                android:layout_marginEnd="9dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_profile_stat"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
                     android:id="@+id/tvProfilePublicationCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
