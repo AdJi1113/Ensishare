@@ -22,6 +22,7 @@ public class PublicationAdapter
     private OnDeleteClickListener deleteListener;
     private boolean adminMode = false;
 
+
     public PublicationAdapter(ArrayList<Publication> publications) {
         this.publications = publications;
     }
@@ -63,6 +64,9 @@ public class PublicationAdapter
 
         holder.tvDate.setText(
                 publication.getDatePublication()
+        );
+        holder.tvmail.setText(
+                "Mail : "+publication.getAuteurId()
         );
 
         if(adminMode){
@@ -199,6 +203,8 @@ public class PublicationAdapter
         TextView tvDate;
         View colorBar;
         TextView tvFillYear;
+        TextView tvmail;
+
         ImageButton btnDeletePublication;
 
         public ViewHolder(@NonNull View itemView) {
@@ -226,6 +232,7 @@ public class PublicationAdapter
                     itemView.findViewById(
                             R.id.btnDeletePublication
                     );
+            tvmail=itemView.findViewById((R.id.tvmail));
         }
     }
 }

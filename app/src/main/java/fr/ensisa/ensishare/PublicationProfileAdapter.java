@@ -57,6 +57,9 @@ public class PublicationProfileAdapter
         holder.tvCategorie.setText(
                 publication.getType()
         );
+        holder.tvmail.setText(
+                "Mail : "+publication.getAuteurId()
+        );
 
         holder.tvDate.setText(
                 publication.getDatePublication()
@@ -170,12 +173,15 @@ public class PublicationProfileAdapter
         View colorBar;
         ImageButton btnDeletePublication;
         TextView tvFillYear;
+        TextView tvmail;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
 
             tvTitre =
                     itemView.findViewById(R.id.tvTitre);
+            tvmail =
+                    itemView.findViewById(R.id.tvmail);
 
             tvDescription =
                     itemView.findViewById(R.id.tvDescription);

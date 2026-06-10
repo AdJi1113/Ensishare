@@ -101,6 +101,14 @@
                 android:text="Il y a 2h"
                 android:textColor="@color/textColorSecondary"
                 android:textSize="10sp" />
+            <TextView
+                android:id="@+id/tvmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="left"
+                android:text="Mail : prenom.nom@uha.fr"
+                android:textColor="@color/textColorSecondary"
+                android:textSize="10sp" />
 
 
         </LinearLayout>
