@@ -18,6 +18,15 @@ final class ProviderErrorParser {
             int statusCode,
             String responseBody
     ) {
+        return fromHttp(providerName, statusCode, responseBody, null);
+    }
+
+    static AIProviderException fromHttp(
+            String providerName,
+            int statusCode,
+            String responseBody,
+            String retryAfterHeader
+    ) {
         String apiMessage = extractMessage(responseBody);
         String normalized = apiMessage.toLowerCase(Locale.ROOT);
 
@@ -30,7 +39,8 @@ final class ProviderErrorParser {
                     type,
                     apiMessage,
                     statusCode,
-                    true
+                    true,
+                    parseRetryAfterMillis(retryAfterHeader)
             );
         }
 
@@ -74,6 +84,18 @@ final class ProviderErrorParser {
                 statusCode,
                 false
         );
+    }
+
+    private static long parseRetryAfterMillis(String value) {
+        if (value == null || value.trim().isEmpty()) {
+            return -1L;
+        }
+
+        try {
+            return Math.max(0L, Long.parseLong(value.trim()) * 1_000L);
+        } catch (NumberFormatException ignored) {
+            return -1L;
+        }
     }
 
     private static boolean containsRateLimit(String message) {

@@ -29,7 +29,7 @@ public class EnsiShareApplication extends Application {
                 .build();
 
         aiProviderManager = new AIProviderManager(
-                new GroqProvider(aiHttpClient, BuildConfig.GROQ_API_KEY),
+                new GroqProvider(aiHttpClient, readKeys(BuildConfig.GROQ_API_KEYS)),
                 new GeminiProvider(aiHttpClient, readGeminiKeys())
         );
     }
@@ -39,7 +39,11 @@ public class EnsiShareApplication extends Application {
     }
 
     private List<String> readGeminiKeys() {
-        String configuredKeys = BuildConfig.GEMINI_API_KEYS.trim();
+        return readKeys(BuildConfig.GEMINI_API_KEYS);
+    }
+
+    private List<String> readKeys(String value) {
+        String configuredKeys = value.trim();
         if (configuredKeys.isEmpty()) {
             return Collections.emptyList();
         }

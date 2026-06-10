@@ -5,6 +5,12 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLongArray;
 
 import fr.ensisa.ensishare.ai.callback.AIResultCallback;
 import fr.ensisa.ensishare.ai.config.AIConfig;
@@ -26,13 +32,23 @@ public final class GroqProvider implements AIProvider {
     private static final String NAME = "Groq";
     private static final String URL = "https://api.groq.com/openai/v1/chat/completions";
     private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
+    private static final long RATE_LIMIT_COOLDOWN_MS = 60_000L;
+    private static final long INVALID_KEY_COOLDOWN_MS = 24L * 60L * 60L * 1_000L;
 
     private final OkHttpClient httpClient;
-    private final String apiKey;
+    private final List<String> apiKeys;
+    private final AtomicInteger nextKeyIndex;
+    private final AtomicLongArray keyCooldownUntil;
 
     public GroqProvider(OkHttpClient httpClient, String apiKey) {
+        this(httpClient, Collections.singletonList(apiKey));
+    }
+
+    public GroqProvider(OkHttpClient httpClient, List<String> apiKeys) {
         this.httpClient = httpClient;
-        this.apiKey = cleanKey(apiKey);
+        this.apiKeys = sanitizeKeys(apiKeys);
+        this.nextKeyIndex = new AtomicInteger(randomStartIndex(this.apiKeys.size()));
+        this.keyCooldownUntil = new AtomicLongArray(this.apiKeys.size());
     }
 
     @Override
@@ -42,7 +58,7 @@ public final class GroqProvider implements AIProvider {
 
     @Override
     public boolean isConfigured() {
-        return !apiKey.isEmpty();
+        return !apiKeys.isEmpty();
     }
 
     @Override
@@ -51,7 +67,7 @@ public final class GroqProvider implements AIProvider {
             callback.onError(new AIProviderException(
                     NAME,
                     AIErrorType.CONFIGURATION,
-                    "La clé Groq est absente.",
+                    "Aucune cle Groq n'est configuree.",
                     -1,
                     true
             ));
@@ -65,16 +81,55 @@ public final class GroqProvider implements AIProvider {
             callback.onError(new AIProviderException(
                     NAME,
                     AIErrorType.INVALID_REQUEST,
-                    "Impossible de préparer la requête Groq.",
+                    "Impossible de preparer la requete Groq.",
                     false,
                     error
             ));
             return;
         }
 
+        int startIndex = Math.floorMod(nextKeyIndex.getAndIncrement(), apiKeys.size());
+        tryKey(requestJson, startIndex, 0, callback, null);
+    }
+
+    private void tryKey(
+            String requestJson,
+            int startIndex,
+            int attempt,
+            AIResultCallback callback,
+            AIProviderException previousError
+    ) {
+        if (attempt >= apiKeys.size()) {
+            if (previousError != null) {
+                callback.onError(new AIProviderException(
+                        NAME,
+                        previousError.getErrorType(),
+                        previousError.getMessage(),
+                        previousError.getStatusCode(),
+                        true,
+                        previousError.getRetryAfterMillis()
+                ));
+            } else {
+                callback.onError(new AIProviderException(
+                        NAME,
+                        AIErrorType.RATE_LIMIT,
+                        "Toutes les cles Groq sont temporairement indisponibles.",
+                        429,
+                        true
+                ));
+            }
+            return;
+        }
+
+        int keyIndex = (startIndex + attempt) % apiKeys.size();
+        if (keyCooldownUntil.get(keyIndex) > System.currentTimeMillis()) {
+            tryKey(requestJson, startIndex, attempt + 1, callback, previousError);
+            return;
+        }
+
         Request request = new Request.Builder()
                 .url(URL)
-                .header("Authorization", "Bearer " + apiKey)
+                .header("Authorization", "Bearer " + apiKeys.get(keyIndex))
                 .post(RequestBody.create(requestJson, JSON))
                 .build();
 
@@ -84,7 +139,7 @@ public final class GroqProvider implements AIProvider {
                 callback.onError(new AIProviderException(
                         NAME,
                         AIErrorType.NETWORK,
-                        "Groq est inaccessible à cause d'une erreur réseau.",
+                        "Groq est inaccessible a cause d'une erreur reseau.",
                         true,
                         error
                 ));
@@ -95,19 +150,38 @@ public final class GroqProvider implements AIProvider {
                 try (response) {
                     String body = response.body() != null ? response.body().string() : "";
                     if (!response.isSuccessful()) {
-                        callback.onError(
-                                ProviderErrorParser.fromHttp(NAME, response.code(), body)
+                        AIProviderException error = ProviderErrorParser.fromHttp(
+                                NAME,
+                                response.code(),
+                                body,
+                                response.header("Retry-After")
                         );
+                        if (shouldRotateKey(error)) {
+                            keyCooldownUntil.set(
+                                    keyIndex,
+                                    System.currentTimeMillis() + cooldownFor(error)
+                            );
+                            tryKey(
+                                    requestJson,
+                                    startIndex,
+                                    attempt + 1,
+                                    callback,
+                                    error
+                            );
+                        } else {
+                            callback.onError(error);
+                        }
                         return;
                     }
 
+                    keyCooldownUntil.set(keyIndex, 0L);
                     try {
                         callback.onSuccess(readResponse(body));
                     } catch (JSONException error) {
                         callback.onError(new AIProviderException(
                                 NAME,
                                 AIErrorType.EMPTY_RESPONSE,
-                                "La réponse de Groq n'a pas pu être lue.",
+                                "La reponse de Groq n'a pas pu etre lue.",
                                 false,
                                 error
                         ));
@@ -115,6 +189,19 @@ public final class GroqProvider implements AIProvider {
                 }
             }
         });
+    }
+
+    private boolean shouldRotateKey(AIProviderException error) {
+        return error.getErrorType() == AIErrorType.RATE_LIMIT
+                || error.getErrorType() == AIErrorType.QUOTA_EXCEEDED
+                || error.getErrorType() == AIErrorType.AUTHENTICATION;
+    }
+
+    private long cooldownFor(AIProviderException error) {
+        if (error.getErrorType() == AIErrorType.AUTHENTICATION) {
+            return INVALID_KEY_COOLDOWN_MS;
+        }
+        return Math.max(RATE_LIMIT_COOLDOWN_MS, error.getRetryAfterMillis());
     }
 
     private JSONObject createRequestJson(AIRequest request) throws JSONException {
@@ -155,7 +242,22 @@ public final class GroqProvider implements AIProvider {
         return new AIResponse(text, NAME, truncated);
     }
 
-    private String cleanKey(String value) {
-        return value == null ? "" : value.trim().replace("\"", "");
+    private List<String> sanitizeKeys(List<String> values) {
+        List<String> result = new ArrayList<>();
+        if (values == null) {
+            return result;
+        }
+
+        for (String value : values) {
+            String key = value == null ? "" : value.trim().replace("\"", "");
+            if (!key.isEmpty() && !result.contains(key)) {
+                result.add(key);
+            }
+        }
+        return result;
+    }
+
+    private int randomStartIndex(int keyCount) {
+        return keyCount > 1 ? ThreadLocalRandom.current().nextInt(keyCount) : 0;
     }
 }

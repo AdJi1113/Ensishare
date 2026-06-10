@@ -5,8 +5,8 @@ public final class AIConfig {
     public static final String GROQ_MODEL = "llama-3.3-70b-versatile";
     public static final String GEMINI_MODEL = "gemini-2.5-flash";
     public static final double TEMPERATURE = 0.6;
-    public static final int MAX_OUTPUT_TOKENS = 1600;
-    public static final int MAX_HISTORY_MESSAGES = 15;
+    public static final int MAX_OUTPUT_TOKENS = 700;
+    public static final int MAX_HISTORY_MESSAGES = 6;
 
     public static final String SYSTEM_INSTRUCTION =
             "IDENTITÉ ET MISSION\n"

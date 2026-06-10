@@ -7,7 +7,9 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLongArray;
 
 import fr.ensisa.ensishare.ai.callback.AIResultCallback;
 import fr.ensisa.ensishare.ai.config.AIConfig;
@@ -32,14 +34,19 @@ public final class GeminiProvider implements AIProvider {
                     + AIConfig.GEMINI_MODEL
                     + ":generateContent";
     private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
+    private static final long RATE_LIMIT_COOLDOWN_MS = 60_000L;
+    private static final long INVALID_KEY_COOLDOWN_MS = 24L * 60L * 60L * 1_000L;
 
     private final OkHttpClient httpClient;
     private final List<String> apiKeys;
-    private final AtomicInteger preferredKeyIndex = new AtomicInteger(0);
+    private final AtomicInteger nextKeyIndex;
+    private final AtomicLongArray keyCooldownUntil;
 
     public GeminiProvider(OkHttpClient httpClient, List<String> apiKeys) {
         this.httpClient = httpClient;
         this.apiKeys = sanitizeKeys(apiKeys);
+        this.nextKeyIndex = new AtomicInteger(randomStartIndex(this.apiKeys.size()));
+        this.keyCooldownUntil = new AtomicLongArray(this.apiKeys.size());
     }
 
     @Override
@@ -79,7 +86,7 @@ public final class GeminiProvider implements AIProvider {
             return;
         }
 
-        int startIndex = Math.floorMod(preferredKeyIndex.get(), apiKeys.size());
+        int startIndex = Math.floorMod(nextKeyIndex.getAndIncrement(), apiKeys.size());
         tryKey(requestJson, startIndex, 0, callback, null);
     }
 
@@ -102,6 +109,11 @@ public final class GeminiProvider implements AIProvider {
         }
 
         int keyIndex = (startIndex + attempt) % apiKeys.size();
+        if (keyCooldownUntil.get(keyIndex) > System.currentTimeMillis()) {
+            tryKey(requestJson, startIndex, attempt + 1, callback, previousError);
+            return;
+        }
+
         Request request = new Request.Builder()
                 .url(URL)
                 .header("x-goog-api-key", apiKeys.get(keyIndex))
@@ -126,10 +138,18 @@ public final class GeminiProvider implements AIProvider {
                     String body = response.body() != null ? response.body().string() : "";
                     if (!response.isSuccessful()) {
                         AIProviderException error =
-                                ProviderErrorParser.fromHttp(NAME, response.code(), body);
+                                ProviderErrorParser.fromHttp(
+                                        NAME,
+                                        response.code(),
+                                        body,
+                                        response.header("Retry-After")
+                                );
 
                         if (shouldRotateKey(error)) {
-                            preferredKeyIndex.set((keyIndex + 1) % apiKeys.size());
+                            keyCooldownUntil.set(
+                                    keyIndex,
+                                    System.currentTimeMillis() + cooldownFor(error)
+                            );
                             tryKey(
                                     requestJson,
                                     startIndex,
@@ -143,7 +163,7 @@ public final class GeminiProvider implements AIProvider {
                         return;
                     }
 
-                    preferredKeyIndex.set(keyIndex);
+                    keyCooldownUntil.set(keyIndex, 0L);
                     try {
                         callback.onSuccess(readResponse(body));
                     } catch (JSONException error) {
@@ -164,6 +184,13 @@ public final class GeminiProvider implements AIProvider {
         return error.getErrorType() == AIErrorType.RATE_LIMIT
                 || error.getErrorType() == AIErrorType.QUOTA_EXCEEDED
                 || error.getErrorType() == AIErrorType.AUTHENTICATION;
+    }
+
+    private long cooldownFor(AIProviderException error) {
+        if (error.getErrorType() == AIErrorType.AUTHENTICATION) {
+            return INVALID_KEY_COOLDOWN_MS;
+        }
+        return Math.max(RATE_LIMIT_COOLDOWN_MS, error.getRetryAfterMillis());
     }
 
     private JSONObject createRequestJson(AIRequest request) throws JSONException {
@@ -239,5 +266,9 @@ public final class GeminiProvider implements AIProvider {
             }
         }
         return result;
+    }
+
+    private int randomStartIndex(int keyCount) {
+        return keyCount > 1 ? ThreadLocalRandom.current().nextInt(keyCount) : 0;
     }
 }

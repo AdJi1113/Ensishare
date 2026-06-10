@@ -6,7 +6,7 @@ public final class AllProvidersUnavailableException extends AIProviderException 
         super(
                 "AIProviderManager",
                 AIErrorType.UNAVAILABLE,
-                "Tous les services IA sont temporairement indisponibles ou leurs quotas sont atteints. Réessaie plus tard.",
+                "EnsiMini est très sollicité pour le moment. Réessaie dans quelques secondes.",
                 false,
                 cause
         );
