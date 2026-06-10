@@ -284,7 +284,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:fontFamily="@font/manrope_regular"
-                        android:text="Publier des cours, TD, fiches ou exercices"
+                        android:text="Publier du contenu pédagogique utile aux étudiants"
                         android:textColor="@color/textColorSecondary"
                         android:textSize="12sp" />
 
@@ -299,7 +299,7 @@
                         android:maxLines="1"
                         android:paddingHorizontal="9dp"
                         android:paddingVertical="3dp"
-                        android:text="PDF  •  Fiches  •  Corrigés"
+                        android:text="Cours  •  TD  •  Exercices"
                         android:textColor="@color/publishBlue"
                         android:textSize="10sp" />
                 </LinearLayout>
