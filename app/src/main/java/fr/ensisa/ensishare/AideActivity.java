@@ -1,5 +1,7 @@
 package fr.ensisa.ensishare;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -17,6 +19,13 @@ import android.widget.TextView;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -32,6 +41,16 @@ import fr.ensisa.ensishare.ai.model.AIResponse;
 
 public class AideActivity extends BaseNavigationActivity {
 
+    private static final String CONVERSATION_PREFS = "assistant_conversations";
+    private static final String CONVERSATION_KEY_PREFIX = "messages_";
+    private static final String JSON_ROLE = "role";
+    private static final String JSON_CONTENT = "content";
+    private static final Pattern MARKDOWN_BULLET_PATTERN =
+            Pattern.compile("(?m)^\\s*[-*+]\\s+");
+    private static final Pattern MARKDOWN_HEADING_PATTERN =
+            Pattern.compile("(?m)^\\s*#{1,6}\\s+(.+)$");
+    private static final Pattern MARKDOWN_ITALIC_PATTERN =
+            Pattern.compile("(?<!\\*)\\*([^*\\n]+)\\*(?!\\*)");
     private static final Pattern IMPORTANT_TEXT_PATTERN =
             Pattern.compile("\\*\\*(.+?)\\*\\*");
 
@@ -42,7 +61,9 @@ public class AideActivity extends BaseNavigationActivity {
     private ScrollView chatScroll;
     private EditText editMessage;
     private ImageButton btnSend;
+    private ImageButton btnClearConversation;
     private TextView loadingBubble;
+    private int initialChatChildCount;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,6 +76,10 @@ public class AideActivity extends BaseNavigationActivity {
         chatScroll = findViewById(R.id.chatScroll);
         editMessage = findViewById(R.id.editMessage);
         btnSend = findViewById(R.id.btnSend);
+        btnClearConversation = findViewById(R.id.btnClearConversation);
+        initialChatChildCount = chatMessages.getChildCount();
+
+        restoreConversation();
 
         bindSuggestion(R.id.suggestionCours, "Comment faire une demande de bourse ?");
         bindSuggestion(R.id.suggestionRevision, "Aide-moi à trouver un stage");
@@ -64,6 +89,8 @@ public class AideActivity extends BaseNavigationActivity {
         );
 
         btnSend.setOnClickListener(v -> sendMessage());
+        btnClearConversation.setOnClickListener(v -> confirmClearConversation());
+        updateClearButton();
     }
 
     private void bindSuggestion(int viewId, String message) {
@@ -159,11 +186,115 @@ public class AideActivity extends BaseNavigationActivity {
         while (conversationHistory.size() > AIConfig.MAX_HISTORY_MESSAGES) {
             conversationHistory.remove(0);
         }
+
+        saveConversation();
+        updateClearButton();
+    }
+
+    private void confirmClearConversation() {
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Supprimer la conversation ?")
+                .setMessage(
+                        "Tous les messages de cette conversation seront "
+                                + "définitivement supprimés."
+                )
+                .setNegativeButton("Annuler", null)
+                .setPositiveButton(
+                        "Supprimer",
+                        (dialog, which) -> clearConversation()
+                )
+                .show();
+    }
+
+    private void clearConversation() {
+        conversationHistory.clear();
+        getSharedPreferences(CONVERSATION_PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .remove(getConversationKey())
+                .apply();
+
+        while (chatMessages.getChildCount() > initialChatChildCount) {
+            chatMessages.removeViewAt(chatMessages.getChildCount() - 1);
+        }
+
+        loadingBubble = null;
+        updateClearButton();
+        chatScroll.post(() -> chatScroll.fullScroll(ScrollView.FOCUS_UP));
+    }
+
+    private void updateClearButton() {
+        boolean hasConversation = !conversationHistory.isEmpty();
+        btnClearConversation.setEnabled(hasConversation);
+        btnClearConversation.setAlpha(hasConversation ? 1f : 0.35f);
+    }
+
+    private void restoreConversation() {
+        SharedPreferences preferences = getSharedPreferences(
+                CONVERSATION_PREFS,
+                Context.MODE_PRIVATE
+        );
+        String savedConversation = preferences.getString(
+                getConversationKey(),
+                null
+        );
+        if (savedConversation == null || savedConversation.isEmpty()) {
+            return;
+        }
+
+        try {
+            JSONArray messages = new JSONArray(savedConversation);
+            for (int index = 0; index < messages.length(); index++) {
+                JSONObject savedMessage = messages.getJSONObject(index);
+                AIMessage.Role role = AIMessage.Role.valueOf(
+                        savedMessage.getString(JSON_ROLE)
+                );
+                String content = savedMessage.getString(JSON_CONTENT);
+
+                AIMessage message = new AIMessage(role, content);
+                conversationHistory.add(message);
+                addBubble(content, role == AIMessage.Role.USER);
+            }
+            scrollToBottom();
+            updateClearButton();
+        } catch (JSONException | IllegalArgumentException error) {
+            conversationHistory.clear();
+            preferences.edit().remove(getConversationKey()).apply();
+            updateClearButton();
+        }
+    }
+
+    private void saveConversation() {
+        JSONArray messages = new JSONArray();
+
+        try {
+            for (AIMessage message : conversationHistory) {
+                JSONObject savedMessage = new JSONObject();
+                savedMessage.put(JSON_ROLE, message.getRole().name());
+                savedMessage.put(JSON_CONTENT, message.getContent());
+                messages.put(savedMessage);
+            }
+        } catch (JSONException error) {
+            return;
+        }
+
+        getSharedPreferences(CONVERSATION_PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .putString(getConversationKey(), messages.toString())
+                .apply();
+    }
+
+    private String getConversationKey() {
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        String userId = currentUser == null ? "guest" : currentUser.getUid();
+        return CONVERSATION_KEY_PREFIX + userId;
     }
 
     private void setLoading(boolean loading) {
         btnSend.setEnabled(!loading);
         editMessage.setEnabled(!loading);
+        btnClearConversation.setEnabled(
+                !loading && !conversationHistory.isEmpty()
+        );
 
         if (loading) {
             loadingBubble = addBubble("EnsiMini réfléchit...", false);
@@ -178,11 +309,16 @@ public class AideActivity extends BaseNavigationActivity {
         TextView bubble = new TextView(this);
         bubble.setText(userMessage ? message : formatAssistantText(message));
         bubble.setTextSize(14);
-        bubble.setTypeface(ResourcesCompat.getFont(this, R.font.manrope_regular));
+        bubble.setTypeface(ResourcesCompat.getFont(
+                this,
+                userMessage ? R.font.sora_semibold : R.font.poppins_regular
+        ));
         bubble.setTextColor(userMessage
                 ? Color.WHITE
                 : ContextCompat.getColor(this, R.color.aiResponseText));
         bubble.setPadding(dp(15), dp(12), dp(15), dp(12));
+        bubble.setIncludeFontPadding(false);
+        bubble.setLineSpacing(dp(4), 1.05f);
 
         GradientDrawable background = new GradientDrawable();
         background.setColor(userMessage
@@ -215,12 +351,22 @@ public class AideActivity extends BaseNavigationActivity {
     }
 
     private CharSequence formatAssistantText(String message) {
+        String normalizedMessage = MARKDOWN_BULLET_PATTERN
+                .matcher(message)
+                .replaceAll("• ");
+        normalizedMessage = MARKDOWN_HEADING_PATTERN
+                .matcher(normalizedMessage)
+                .replaceAll("**$1**");
+        normalizedMessage = MARKDOWN_ITALIC_PATTERN
+                .matcher(normalizedMessage)
+                .replaceAll("$1");
+
         SpannableStringBuilder formatted = new SpannableStringBuilder();
-        Matcher matcher = IMPORTANT_TEXT_PATTERN.matcher(message);
+        Matcher matcher = IMPORTANT_TEXT_PATTERN.matcher(normalizedMessage);
         int lastEnd = 0;
 
         while (matcher.find()) {
-            formatted.append(message, lastEnd, matcher.start());
+            formatted.append(normalizedMessage, lastEnd, matcher.start());
 
             int start = formatted.length();
             formatted.append(matcher.group(1));
@@ -241,7 +387,11 @@ public class AideActivity extends BaseNavigationActivity {
             lastEnd = matcher.end();
         }
 
-        formatted.append(message, lastEnd, message.length());
+        formatted.append(
+                normalizedMessage,
+                lastEnd,
+                normalizedMessage.length()
+        );
         return formatted;
     }
 

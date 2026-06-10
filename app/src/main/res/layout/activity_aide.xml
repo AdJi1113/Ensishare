@@ -87,12 +87,21 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
-                    android:fontFamily="@font/manrope_regular"
+                    android:fontFamily="@font/poppins_regular"
                     android:text="Assistant disponible"
                     android:textColor="@color/textColorSecondary"
                     android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnClearConversation"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Supprimer la conversation"
+            android:padding="9dp"
+            android:src="@drawable/ic_delete_conversation" />
     </LinearLayout>
 
     <ScrollView
@@ -124,7 +133,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:background="@drawable/bg_ai_date"
-                android:fontFamily="@font/manrope_semibold"
+                android:fontFamily="@font/sora_semibold"
                 android:paddingStart="12dp"
                 android:paddingTop="5dp"
                 android:paddingEnd="12dp"
@@ -162,7 +171,8 @@
                     android:layout_marginEnd="42dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_ai_bubble"
-                    android:fontFamily="@font/manrope_regular"
+                    android:fontFamily="@font/poppins_regular"
+                    android:includeFontPadding="false"
                     android:lineSpacingExtra="3dp"
                     android:padding="15dp"
                     android:text="Bonjour ! Je peux t'aider pour tes etudes, les demarches etudiantes, l'ENSISA, les bourses, le logement, les stages et les alternances."
@@ -241,7 +251,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:fontFamily="@font/manrope_regular"
+                        android:fontFamily="@font/poppins_regular"
                         android:lineSpacingExtra="4dp"
                         android:text="• Comment chercher un logement etudiant ?\n• Aide-moi a rediger un mail de candidature\n• Quels contacts officiels dois-je verifier pour ma demarche ?"
                         android:textColor="@color/textColorSecondary"
@@ -281,7 +291,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:fontFamily="@font/manrope_regular"
+                android:fontFamily="@font/poppins_regular"
                 android:hint="Pose ta question..."
                 android:inputType="textCapSentences|textMultiLine"
                 android:maxLines="3"
@@ -305,7 +315,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:fontFamily="@font/manrope_regular"
+            android:fontFamily="@font/poppins_regular"
             android:gravity="center"
             android:text="Les reponses peuvent contenir des erreurs. Verifie les informations importantes."
             android:textColor="@color/aiMutedText"
