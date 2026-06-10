@@ -1,10 +1,6 @@
 package fr.ensisa.ensishare;
 
 import android.content.Intent;
-<<<<<<< Updated upstream
-=======
-import android.os.Bundle;
->>>>>>> Stashed changes
 import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
@@ -83,6 +79,8 @@ public class AnnoncesActivity extends BaseNavigationActivity {
         tvCountStages = findViewById(R.id.tvCountStages);
 
         db = FirebaseFirestore.getInstance();
+        restaurerUtilisateurEnCache();
+        chargerUtilisateur();
 
         publications = new ArrayList<>();
         publicationsFiltrees = new ArrayList<>();
@@ -172,7 +170,6 @@ public class AnnoncesActivity extends BaseNavigationActivity {
         filterRessources.setOnClickListener(v -> showCategory("ressources"));
         filterStages.setOnClickListener(v -> showCategory("stages"));
 
-<<<<<<< Updated upstream
         searchAnnonces.addTextChangedListener(new TextWatcher() {
 
             @Override
@@ -231,6 +228,11 @@ public class AnnoncesActivity extends BaseNavigationActivity {
 
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        chargerUtilisateur();
+    }
 
 
     private void chargerUtilisateur() {
@@ -281,18 +283,61 @@ public class AnnoncesActivity extends BaseNavigationActivity {
 
         if (!fullName.isEmpty()) {
             tvUserName.setText(fullName);
+            mettreUtilisateurEnCache(
+                    fullName,
+                    initialsFrom(safeNom, safePrenom)
+            );
         }
 
+        String initials = initialsFrom(safeNom, safePrenom);
+        if (!initials.isEmpty()) {
+            tvUserInitials.setText(initials);
+        }
+    }
+
+    private String initialsFrom(String nom, String prenom) {
         StringBuilder initials = new StringBuilder();
-        if (!safePrenom.isEmpty()) {
-            initials.append(Character.toUpperCase(safePrenom.charAt(0)));
+        if (!prenom.isEmpty()) {
+            initials.append(Character.toUpperCase(prenom.charAt(0)));
         }
-        if (!safeNom.isEmpty()) {
-            initials.append(Character.toUpperCase(safeNom.charAt(0)));
+        if (!nom.isEmpty()) {
+            initials.append(Character.toUpperCase(nom.charAt(0)));
         }
-        if (initials.length() > 0) {
-            tvUserInitials.setText(initials.toString());
+        return initials.toString();
+    }
+
+    private void restaurerUtilisateurEnCache() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null || user.getEmail() == null) {
+            return;
         }
+
+        android.content.SharedPreferences preferences =
+                getSharedPreferences("profile_header_cache", MODE_PRIVATE);
+        String prefix = user.getEmail() + "_";
+        String name = preferences.getString(prefix + "name", "");
+        String initials = preferences.getString(prefix + "initials", "");
+
+        if (!name.isEmpty()) {
+            tvUserName.setText(name);
+        }
+        if (!initials.isEmpty()) {
+            tvUserInitials.setText(initials);
+        }
+    }
+
+    private void mettreUtilisateurEnCache(String name, String initials) {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null || user.getEmail() == null) {
+            return;
+        }
+
+        String prefix = user.getEmail() + "_";
+        getSharedPreferences("profile_header_cache", MODE_PRIVATE)
+                .edit()
+                .putString(prefix + "name", name)
+                .putString(prefix + "initials", initials)
+                .apply();
     }
 
     private void chargerPublications() {
@@ -456,11 +501,6 @@ public class AnnoncesActivity extends BaseNavigationActivity {
         }
 
         adapter.notifyDataSetChanged();
-=======
-        findViewById(R.id.navProfile).setOnClickListener(v ->
-                startActivity(new Intent(this, ProfileActivity.class))
-        );
->>>>>>> Stashed changes
     }
 
     private void showCategory(String category) {
