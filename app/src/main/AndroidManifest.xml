@@ -17,7 +17,13 @@
 
         <activity android:name=".AideActivity" />
         <activity android:name=".ActualitesActivity" />
+<<<<<<< Updated upstream
         <activity android:name=".StageActivity" />
+=======
+        <activity android:name=".ConnectionActivity" />
+        <activity android:name=".ProfileActivity" />
+
+>>>>>>> Stashed changes
         <activity
             android:name=".ConnectionActivity"
             android:exported="true">

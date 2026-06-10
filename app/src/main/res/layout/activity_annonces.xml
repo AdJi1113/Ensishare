@@ -56,8 +56,13 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_bold"
+<<<<<<< Updated upstream
                         android:text="Bob K"
                         android:textColor="@color/textColorPrimary"
+=======
+                        android:text="Db K"
+                        android:textColor="#17152E"
+>>>>>>> Stashed changes
                         android:textSize="16sp" />
 
                 </LinearLayout>
@@ -221,6 +226,7 @@
                     android:textColor="@color/textColorPrimary"
                     android:textSize="15sp" />
 
+<<<<<<< Updated upstream
                 <TextView
                     android:id="@+id/filterOption"
                     android:layout_width="wrap_content"
@@ -230,6 +236,8 @@
                     android:textColor="@color/accentText"
                     android:textSize="14sp" />
 
+=======
+>>>>>>> Stashed changes
             </LinearLayout>
 
             <HorizontalScrollView
@@ -321,5 +329,118 @@
 
         </LinearLayout>
 
+<<<<<<< Updated upstream
+=======
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="66dp"
+        android:background="#FFFFFF"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_home_line" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_bold"
+                android:text="Accueil"
+                android:textColor="#5B4FCF"
+                android:textSize="9sp" />
+
+            <View
+                android:layout_width="20dp"
+                android:layout_height="3dp"
+                android:layout_marginTop="2dp"
+                android:background="#5B4FCF" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_book_line" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_bold"
+                android:text="Ressources"
+                android:textColor="#C0BCE0"
+                android:textSize="9sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_school_line" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_bold"
+                android:text="Tutorat"
+                android:textColor="#C0BCE0"
+                android:textSize="9sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navProfile"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_profile_line" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_bold"
+                android:text="Profil"
+                android:textColor="#C0BCE0"
+                android:textSize="9sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+>>>>>>> Stashed changes
 </LinearLayout>
 

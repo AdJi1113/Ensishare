@@ -1,6 +1,10 @@
 package fr.ensisa.ensishare;
 
 import android.content.Intent;
+<<<<<<< Updated upstream
+=======
+import android.os.Bundle;
+>>>>>>> Stashed changes
 import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
@@ -168,6 +172,7 @@ public class AnnoncesActivity extends BaseNavigationActivity {
         filterRessources.setOnClickListener(v -> showCategory("ressources"));
         filterStages.setOnClickListener(v -> showCategory("stages"));
 
+<<<<<<< Updated upstream
         searchAnnonces.addTextChangedListener(new TextWatcher() {
 
             @Override
@@ -451,6 +456,11 @@ public class AnnoncesActivity extends BaseNavigationActivity {
         }
 
         adapter.notifyDataSetChanged();
+=======
+        findViewById(R.id.navProfile).setOnClickListener(v ->
+                startActivity(new Intent(this, ProfileActivity.class))
+        );
+>>>>>>> Stashed changes
     }
 
     private void showCategory(String category) {
