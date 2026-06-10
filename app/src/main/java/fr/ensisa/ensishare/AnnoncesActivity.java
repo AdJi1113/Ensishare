@@ -167,7 +167,7 @@ public class AnnoncesActivity extends BaseNavigationActivity {
                                     filtrerPublications();
                                     filterActivation(year,filiere);
 
-                                }, 1000); // 1 seconde
+                                }, 250); // 1 seconde
                             }
                         }
                     }
