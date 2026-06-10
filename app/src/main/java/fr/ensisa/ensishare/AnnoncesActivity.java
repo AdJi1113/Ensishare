@@ -22,6 +22,11 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.ArrayList;
 
+import fr.ensisa.ensishare.BaseNavigationActivity;
+import fr.ensisa.ensishare.FilterActivity;
+import fr.ensisa.ensishare.FirestoreProfileValues;
+import fr.ensisa.ensishare.PublicationAdapter;
+import fr.ensisa.ensishare.R;
 import fr.ensisa.ensishare.models.Publication;
 import androidx.annotation.NonNull;
 
@@ -56,6 +61,9 @@ public class AnnoncesActivity extends BaseNavigationActivity {
 
     private int nbAffichees = 10;
     private TextView btnChargerPlus;
+    private String filiere;
+    private String year;
+    private TextView tvFiltre;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,10 +85,9 @@ public class AnnoncesActivity extends BaseNavigationActivity {
         tvCountAnnonces = findViewById(R.id.tvCountAnnonces);
         tvCountTutorat = findViewById(R.id.tvCountTutorat);
         tvCountStages = findViewById(R.id.tvCountStages);
+        tvFiltre=findViewById(R.id.tvFiltre);
 
         db = FirebaseFirestore.getInstance();
-        restaurerUtilisateurEnCache();
-        chargerUtilisateur();
 
         publications = new ArrayList<>();
         publicationsFiltrees = new ArrayList<>();
@@ -158,6 +165,7 @@ public class AnnoncesActivity extends BaseNavigationActivity {
 
                                     nbAffichees += 10;
                                     filtrerPublications();
+                                    filterActivation(year,filiere);
 
                                 }, 1000); // 1 seconde
                             }
@@ -193,6 +201,7 @@ public class AnnoncesActivity extends BaseNavigationActivity {
             @Override
             public void afterTextChanged(Editable s) {
                 filtrerPublications();
+                filterActivation(year,filiere);
             }
         });
 
@@ -205,10 +214,10 @@ public class AnnoncesActivity extends BaseNavigationActivity {
 
                         Intent data = result.getData();
 
-                        String year =
+                        year =
                                 data.getStringExtra("FILTER_YEAR");
 
-                        String filiere =
+                        filiere =
                                 data.getStringExtra("FILTER_FILIERE");
 
                         filterActivation(year, filiere);
@@ -232,8 +241,9 @@ public class AnnoncesActivity extends BaseNavigationActivity {
     protected void onResume() {
         super.onResume();
         chargerUtilisateur();
+        chargerPublications();
+        filterActivation(year, filiere);
     }
-
 
     private void chargerUtilisateur() {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
@@ -283,61 +293,18 @@ public class AnnoncesActivity extends BaseNavigationActivity {
 
         if (!fullName.isEmpty()) {
             tvUserName.setText(fullName);
-            mettreUtilisateurEnCache(
-                    fullName,
-                    initialsFrom(safeNom, safePrenom)
-            );
         }
 
-        String initials = initialsFrom(safeNom, safePrenom);
-        if (!initials.isEmpty()) {
-            tvUserInitials.setText(initials);
-        }
-    }
-
-    private String initialsFrom(String nom, String prenom) {
         StringBuilder initials = new StringBuilder();
-        if (!prenom.isEmpty()) {
-            initials.append(Character.toUpperCase(prenom.charAt(0)));
+        if (!safePrenom.isEmpty()) {
+            initials.append(Character.toUpperCase(safePrenom.charAt(0)));
         }
-        if (!nom.isEmpty()) {
-            initials.append(Character.toUpperCase(nom.charAt(0)));
+        if (!safeNom.isEmpty()) {
+            initials.append(Character.toUpperCase(safeNom.charAt(0)));
         }
-        return initials.toString();
-    }
-
-    private void restaurerUtilisateurEnCache() {
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-        if (user == null || user.getEmail() == null) {
-            return;
+        if (initials.length() > 0) {
+            tvUserInitials.setText(initials.toString());
         }
-
-        android.content.SharedPreferences preferences =
-                getSharedPreferences("profile_header_cache", MODE_PRIVATE);
-        String prefix = user.getEmail() + "_";
-        String name = preferences.getString(prefix + "name", "");
-        String initials = preferences.getString(prefix + "initials", "");
-
-        if (!name.isEmpty()) {
-            tvUserName.setText(name);
-        }
-        if (!initials.isEmpty()) {
-            tvUserInitials.setText(initials);
-        }
-    }
-
-    private void mettreUtilisateurEnCache(String name, String initials) {
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-        if (user == null || user.getEmail() == null) {
-            return;
-        }
-
-        String prefix = user.getEmail() + "_";
-        getSharedPreferences("profile_header_cache", MODE_PRIVATE)
-                .edit()
-                .putString(prefix + "name", name)
-                .putString(prefix + "initials", initials)
-                .apply();
     }
 
     private void chargerPublications() {
@@ -374,6 +341,7 @@ public class AnnoncesActivity extends BaseNavigationActivity {
                     }
                     updateStats();
                     filtrerPublications();
+                    filterActivation(year,filiere);
                 });
     }
 
@@ -442,9 +410,21 @@ public class AnnoncesActivity extends BaseNavigationActivity {
     }
     private void filterActivation(String year, String filiere) {
 
+        String year1;
+        String filiere1;
+        String affichey="Toutes";
+        String affichef="Toutes";
+        if(year==null){
+            year1="none";
+        }else {
+            year1 = year.toLowerCase();
+        }
+        if(filiere==null){
+            filiere1="none";
 
-        String year1=year.toLowerCase();
-        String filiere1=filiere.toLowerCase();
+        }else {
+            filiere1 = filiere.toLowerCase();
+        }
 
         for (Publication publication : publications) {
 
@@ -468,6 +448,8 @@ public class AnnoncesActivity extends BaseNavigationActivity {
                             (filiere_goal.toLowerCase()
                                     .contains(filiere1))
                     ;
+                    affichey="Toutes";
+                    affichef=filiere;
 
                 }
                 else if(filiere1.equals("toutes")) {
@@ -476,6 +458,10 @@ public class AnnoncesActivity extends BaseNavigationActivity {
                             (year_goal.toLowerCase()
                                     .contains(year1))
                     ;
+                    affichef="Toutes";
+                    affichey=year;
+
+
                 }
                 else{
                     correspondRecherche =
@@ -484,12 +470,17 @@ public class AnnoncesActivity extends BaseNavigationActivity {
                                     &&
                                     (filiere_goal.toLowerCase()
                                             .contains(filiere1));
-
+                    affichey=year;
+                    affichef=filiere;
                 }
 
             }
             else  {
                 correspondRecherche =true;
+                affichey="Toutes";
+
+                affichef="Toutes";
+
             }
 
             if (!correspondRecherche && publicationsFiltrees.contains(publication)) {
@@ -499,6 +490,7 @@ public class AnnoncesActivity extends BaseNavigationActivity {
                 );
             }
         }
+        tvFiltre.setText("Année: "+affichey.split(";")[0]+" / Filière: "+affichef.split(";")[0]);
 
         adapter.notifyDataSetChanged();
     }
@@ -528,6 +520,7 @@ public class AnnoncesActivity extends BaseNavigationActivity {
         );
 
         filtrerPublications();
+        filterActivation(year,filiere);
     }
 
     private void updateFilterStyle(
