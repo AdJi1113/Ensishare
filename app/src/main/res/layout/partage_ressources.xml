@@ -60,7 +60,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Donnez une seconde vie à vos matériels"
+                android:text="Partagez du contenu avec les autres étudiants"
                 android:textSize="14sp"
                 android:textColor="@color/textColorSecondary"
                 android:layout_marginTop="4dp" />
@@ -70,7 +70,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="💡 Astuce : Plus votre description est claire et complète, plus vite vous trouverez preneur"
+            android:text="💡 Astuce : Expliquez clairement la notion et ajoutez un exemple concret pour aider les autres étudiants"
             android:textSize="12sp"
             android:textColor="@color/tipText"
             android:background="@color/tipBackground"
