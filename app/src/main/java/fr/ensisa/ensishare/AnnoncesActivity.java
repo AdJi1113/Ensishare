@@ -126,6 +126,8 @@ public class AnnoncesActivity extends BaseNavigationActivity {
         );
 
         rvPublications.setAdapter(adapter);
+        chargerPublications();
+
 
         rvPublications.addOnScrollListener(
                 new RecyclerView.OnScrollListener() {
@@ -222,15 +224,9 @@ public class AnnoncesActivity extends BaseNavigationActivity {
             filterLauncher.launch(intent);
         });
 
-        chargerPublications();
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        chargerUtilisateur();
-        chargerPublications();
-    }
+
 
     private void chargerUtilisateur() {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
